@@ -1,0 +1,11 @@
+{
+  "arm": "flint-40b",
+  "rc": 0,
+  "wall_s": 22.3,
+  "diff": "mathy.py | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)",
+  "pytest": "/usr/local/bin/python: No module named pytest",
+  "calls": 10,
+  "output": 957,
+  "errors": [],
+  "stderr_tail": ""
+}

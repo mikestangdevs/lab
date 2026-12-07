@@ -1,0 +1,11 @@
+{
+  "arm": "tinsel-alpha",
+  "rc": 0,
+  "wall_s": 18.6,
+  "diff": "mathy.py | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)",
+  "pytest": "/usr/local/bin/python: No module named pytest",
+  "calls": 5,
+  "output": 170,
+  "errors": [],
+  "stderr_tail": ""
+}

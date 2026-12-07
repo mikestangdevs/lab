@@ -1,0 +1,13 @@
+{
+  "arm": "tidepool-alpha",
+  "rc": 1,
+  "wall_s": 67.9,
+  "diff": "",
+  "pytest": "/usr/local/bin/python: No module named pytest",
+  "calls": 0,
+  "output": 0,
+  "errors": [
+    "{\"name\": \"APIError\", \"data\": {\"message\": \"Upstream request failed: Model is unavailable.\", \"statusCode\": 400, \"isRetryable\": false, \"responseHeaders\": {\"cf-placement\": \"remote-IAD\", \"cf-ray\": \"a664cf56781a145e-AUS\", \"connection\": \"keep-alive\", \"content-length\": \"92\", \"content-type\": \"application/jso"
+  ],
+  "stderr_tail": ""
+}
