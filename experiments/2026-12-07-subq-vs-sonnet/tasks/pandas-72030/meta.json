@@ -1,0 +1,122 @@
+{
+ "spec": {
+  "id": "pandas-72030",
+  "repo": "pandas-dev/pandas",
+  "pr": 72030,
+  "issue": 12499,
+  "merge": "1fcc6c442b",
+  "tests": [
+   "pandas/tests/frame/indexing/test_coercion.py"
+  ],
+  "targets": [
+   "pandas/tests/frame/indexing/test_coercion.py"
+  ],
+  "install": "pip install --no-cache-dir 'meson-python>=0.13.1' 'meson>=1.2.1' ninja 'cython~=3.1' 'numpy>=2' 'versioneer[toml]' python-dateutil tzdata pytest hypothesis pytz && pip install --no-cache-dir --no-build-isolation -v -e . -Cbuilddir=/work/build 2>&1 | tail -5 && python -c 'import pandas; print(pandas.__version__)'",
+  "drop": [
+   "doc/source/whatsnew/v3.2.0.rst"
+  ]
+ },
+ "merge": "1fcc6c442baab1d978365258ab40ba2274faba56",
+ "base": "ed8a39496c072828a2dc1f223acb60f67ab81aab",
+ "changed": [
+  "doc/source/whatsnew/v3.2.0.rst",
+  "pandas/core/frame.py",
+  "pandas/core/indexing.py",
+  "pandas/tests/frame/indexing/test_coercion.py"
+ ],
+ "src": [
+  "pandas/core/frame.py",
+  "pandas/core/indexing.py"
+ ],
+ "hidden": [
+  "pandas/tests/frame/indexing/test_coercion.py"
+ ],
+ "dropped": [
+  "doc/source/whatsnew/v3.2.0.rst"
+ ],
+ "build_secs": 0.6,
+ "prep_secs": 0.2,
+ "validation": {
+  "f2p": [
+   "pandas.tests.frame.indexing.test_coercion::test_12499[array-1]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499[list-1]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499[tuple-1]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_extension_columns",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_large_int_not_rounded",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_object_column[row0-expected0]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_object_column[row1-expected1]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_row_expansion_not_fragmented[dict]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_row_expansion_not_fragmented[list]"
+  ],
+  "p2p": [
+   "pandas.tests.frame.indexing.test_coercion.TestDataFrameSetitemCoercion::test_loc_setitem_multiindex_columns[False]",
+   "pandas.tests.frame.indexing.test_coercion.TestDataFrameSetitemCoercion::test_loc_setitem_multiindex_columns[True]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499[array-indexer1]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499[list-indexer1]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499[tuple-indexer1]",
+   "pandas.tests.frame.indexing.test_coercion::test_15231",
+   "pandas.tests.frame.indexing.test_coercion::test_20476",
+   "pandas.tests.frame.indexing.test_coercion::test_26395[at]",
+   "pandas.tests.frame.indexing.test_coercion::test_26395[loc]",
+   "pandas.tests.frame.indexing.test_coercion::test_37477",
+   "pandas.tests.frame.indexing.test_coercion::test_6942[at]",
+   "pandas.tests.frame.indexing.test_coercion::test_6942[loc]",
+   "pandas.tests.frame.indexing.test_coercion::test_iloc_setitem_unnecesssary_float_upcasting",
+   "pandas.tests.frame.indexing.test_coercion::test_setitem_midx_subframe_keeps_mixed_dtypes"
+  ],
+  "broken_by_gold": [],
+  "flaky": [],
+  "runs": [
+   {
+    "rc": 1,
+    "secs": 3.2,
+    "tail": "ct row must not leave one block per column\n        df = pd.DataFrame({0: [1.5], 1: [2.5], 2: [1], 3: [2]})\n        df.loc[1] = box([3.5, 4.5, 3, 4])\n    \n        expected = pd.DataFrame({0: [1.5, 3.5], 1: [2.5, 4.5], 2: [1, 3], 3: [2, 4]})\n        tm.assert_frame_equal(df, expected)\n>       assert df._mgr.nblocks == 2\n               ^^^^^^^^^^^^^^^^^^^^\nE       AssertionError\n\npandas/tests/frame/indexing/test_coercion.py:193: AssertionError\n============================= slowest 30 durations =============================\n\n(30 durations < 0.005s hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499[list-1] - pan...\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499[tuple-1] - pa...\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499[array-1] - pa...\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_extension_columns\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_object_column[row0-expected0]\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_object_column[row1-expected1]\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_large_int_not_rounded\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_row_expansion_not_fragmented[list]\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_row_expansion_not_fragmented[dict]\n9 failed, 14 passed in 0.49s\n"
+   },
+   {
+    "rc": 1,
+    "secs": 3.1,
+    "tail": "ct row must not leave one block per column\n        df = pd.DataFrame({0: [1.5], 1: [2.5], 2: [1], 3: [2]})\n        df.loc[1] = box([3.5, 4.5, 3, 4])\n    \n        expected = pd.DataFrame({0: [1.5, 3.5], 1: [2.5, 4.5], 2: [1, 3], 3: [2, 4]})\n        tm.assert_frame_equal(df, expected)\n>       assert df._mgr.nblocks == 2\n               ^^^^^^^^^^^^^^^^^^^^\nE       AssertionError\n\npandas/tests/frame/indexing/test_coercion.py:193: AssertionError\n============================= slowest 30 durations =============================\n\n(30 durations < 0.005s hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499[list-1] - pan...\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499[tuple-1] - pa...\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499[array-1] - pa...\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_extension_columns\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_object_column[row0-expected0]\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_object_column[row1-expected1]\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_large_int_not_rounded\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_row_expansion_not_fragmented[list]\nFAILED pandas/tests/frame/indexing/test_coercion.py::test_12499_row_expansion_not_fragmented[dict]\n9 failed, 14 passed in 1.03s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 2.9,
+    "tail": ".......................\n============================= slowest 30 durations =============================\n\n(30 durations < 0.005s hidden.  Use -vv to show these durations.)\n23 passed in 0.78s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 2.2,
+    "tail": ".......................\n============================= slowest 30 durations =============================\n\n(30 durations < 0.005s hidden.  Use -vv to show these durations.)\n23 passed in 0.38s\n"
+   }
+  ],
+  "counts": {
+   "A1": {
+    "passed": 14,
+    "failed": 9,
+    "error": 0,
+    "skipped": 0
+   },
+   "A2": {
+    "passed": 14,
+    "failed": 9,
+    "error": 0,
+    "skipped": 0
+   },
+   "B1": {
+    "passed": 23,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "B2": {
+    "passed": 23,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   }
+  }
+ },
+ "valid": true,
+ "total_setup_secs": 21.1,
+ "pr_url": "https://github.com/pandas-dev/pandas/pull/72030",
+ "issue_url": "https://github.com/pandas-dev/pandas/issues/12499"
+}

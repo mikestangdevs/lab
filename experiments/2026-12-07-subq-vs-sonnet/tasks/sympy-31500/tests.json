@@ -1,0 +1,49 @@
+{
+ "targets": [
+  "sympy/polys/tests/test_rootoftools.py"
+ ],
+ "hidden_files": [
+  "sympy/polys/tests/test_rootoftools.py"
+ ],
+ "pytest_args": [],
+ "fail_to_pass": [
+  "sympy.polys.tests.test_rootoftools::test_RootSum_rational_symbol_names"
+ ],
+ "pass_to_pass": [
+  "sympy.polys.tests.test_rootoftools::test_CRootOf___eq__",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf___eval_Eq__",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf___new__",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_attributes",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_diff",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_eval_rational",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_evalf_caching_bug",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_is_algebraic",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_is_complex",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_is_real",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_lazy",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_real_roots",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_srepr_roundtrip",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_subs",
+  "sympy.polys.tests.test_rootoftools::test_CRootOf_xreplace",
+  "sympy.polys.tests.test_rootoftools::test_Poly_with_CRootOf",
+  "sympy.polys.tests.test_rootoftools::test_RootOf_is_imaginary",
+  "sympy.polys.tests.test_rootoftools::test_RootSum___eq__",
+  "sympy.polys.tests.test_rootoftools::test_RootSum___new__",
+  "sympy.polys.tests.test_rootoftools::test_RootSum_diff",
+  "sympy.polys.tests.test_rootoftools::test_RootSum_doit",
+  "sympy.polys.tests.test_rootoftools::test_RootSum_evalf",
+  "sympy.polys.tests.test_rootoftools::test_RootSum_free_symbols",
+  "sympy.polys.tests.test_rootoftools::test_RootSum_independent",
+  "sympy.polys.tests.test_rootoftools::test_RootSum_rational",
+  "sympy.polys.tests.test_rootoftools::test_RootSum_subs",
+  "sympy.polys.tests.test_rootoftools::test__imag_count",
+  "sympy.polys.tests.test_rootoftools::test_is_disjoint",
+  "sympy.polys.tests.test_rootoftools::test_issue_15920",
+  "sympy.polys.tests.test_rootoftools::test_issue_19113",
+  "sympy.polys.tests.test_rootoftools::test_issue_24978",
+  "sympy.polys.tests.test_rootoftools::test_issue_31498",
+  "sympy.polys.tests.test_rootoftools::test_issue_7876",
+  "sympy.polys.tests.test_rootoftools::test_issue_8316",
+  "sympy.polys.tests.test_rootoftools::test_pure_key_dict"
+ ]
+}

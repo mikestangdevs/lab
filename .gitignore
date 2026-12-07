@@ -39,3 +39,8 @@ build/
 nohup.out
 RUNNING
 *.log
+
+# subq-vs-sonnet raw dirs + duplicate of the free gauntlet models snapshot (same sha256 47a86075c60ccc93...)
+svwork/
+runs-sv/
+experiments/2026-12-07-subq-vs-sonnet/configs/models-snapshot-2026-12-07.json

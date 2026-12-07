@@ -1,0 +1,59 @@
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+index cadbf060d2..2cdfb3f04a 100644
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -286,6 +286,11 @@ class DeferredAttribute:
+                     )
+ 
+                 instance._state.fetch_mode.fetch(self, instance)
++                if field_name not in data:
++                    # FETCH_PEERS may not load the field if the instance's row
++                    # was deleted after the queryset was evaluated.
++                    msg = f"{instance._meta.object_name} matching query does not exist."
++                    raise instance._meta.model.DoesNotExist(msg)
+             else:
+                 data[field_name] = val
+         return data[field_name]
+@@ -308,13 +313,17 @@ class DeferredAttribute:
+     def fetch_many(self, instances):
+         attname = self.field.attname
+         db = instances[0]._state.db
+-        value_by_pk = (
+-            self.field.model._base_manager.using(db)
+-            .values_list(attname, flat=True)
+-            .in_bulk({i.pk for i in instances})
+-        )
+-        for instance in instances:
+-            setattr(instance, attname, value_by_pk[instance.pk])
++        if to_fetch := [
++            i for i in instances if attname not in i.__dict__ and i._is_pk_set()
++        ]:
++            value_by_pk = (
++                self.field.model._base_manager.using(db)
++                .values_list(attname, flat=True)
++                .in_bulk([i.pk for i in to_fetch])
++            )
++            for instance in to_fetch:
++                if instance.pk in value_by_pk:
++                    setattr(instance, attname, value_by_pk[instance.pk])
+ 
+ 
+ class class_or_instance_method:
+diff --git a/docs/releases/6.1.3.txt b/docs/releases/6.1.3.txt
+index 517fcd7717..34efe4dded 100644
+--- a/docs/releases/6.1.3.txt
++++ b/docs/releases/6.1.3.txt
+@@ -11,6 +11,13 @@ with Python 3.15.
+ Bugfixes
+ ========
+ 
++* Fixed a bug in Django 6.1 where accessing a deferred field with the
++  :attr:`~django.db.models.FETCH_PEERS` fetch mode overwrote values that
++  peer instances had already modified locally or loaded via
++  :meth:`~django.db.models.Model.refresh_from_db` with an explicit ``fields``
++  argument. The fix also addresses a ``KeyError`` when a peer's row had been
++  deleted (:ticket:`37436`).
++
+ * Fixed a regression in Django 6.1 where the YAML serializer crashed if passed
+   the ``sort_keys`` option (:ticket:`37405`).
+ 

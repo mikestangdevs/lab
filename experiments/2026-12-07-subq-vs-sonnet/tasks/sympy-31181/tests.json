@@ -1,0 +1,16 @@
+{
+ "targets": [
+  "sympy/ntheory/tests/test_modular.py"
+ ],
+ "hidden_files": [
+  "sympy/ntheory/tests/test_modular.py"
+ ],
+ "pytest_args": [],
+ "fail_to_pass": [
+  "sympy.ntheory.tests.test_modular::test_crt_noncoprime_and_edge_cases"
+ ],
+ "pass_to_pass": [
+  "sympy.ntheory.tests.test_modular::test_crt",
+  "sympy.ntheory.tests.test_modular::test_modular"
+ ]
+}

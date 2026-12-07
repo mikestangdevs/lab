@@ -1,0 +1,130 @@
+{
+ "spec": {
+  "id": "sympy-31500",
+  "repo": "sympy/sympy",
+  "pr": 31500,
+  "issue": 31499,
+  "merge": "d8cd966f64",
+  "tests": [
+   "sympy/polys/tests/test_rootoftools.py"
+  ],
+  "targets": [
+   "sympy/polys/tests/test_rootoftools.py"
+  ],
+  "install": "pip install --no-cache-dir -e . pytest mpmath hypothesis && printf '__version__ = \"1.15.0.dev0\"\\n__commit_id__ = None\\n' > sympy/_version.py && python -c 'import sympy; print(sympy.__version__)'",
+  "env": {
+   "SETUPTOOLS_SCM_PRETEND_VERSION": "1.15.0.dev0"
+  }
+ },
+ "merge": "d8cd966f641d900f63cd0b2c7c56796bfcf263d3",
+ "base": "7c969bc4bf5d5e3d85ebcded7823fb861506f5e5",
+ "changed": [
+  "sympy/polys/rootoftools.py",
+  "sympy/polys/tests/test_rootoftools.py"
+ ],
+ "src": [
+  "sympy/polys/rootoftools.py"
+ ],
+ "hidden": [
+  "sympy/polys/tests/test_rootoftools.py"
+ ],
+ "dropped": [],
+ "build_secs": 26.4,
+ "prep_secs": 0.4,
+ "validation": {
+  "f2p": [
+   "sympy.polys.tests.test_rootoftools::test_RootSum_rational_symbol_names"
+  ],
+  "p2p": [
+   "sympy.polys.tests.test_rootoftools::test_CRootOf___eq__",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf___eval_Eq__",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf___new__",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_attributes",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_diff",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_eval_rational",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_evalf_caching_bug",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_is_algebraic",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_is_complex",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_is_real",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_lazy",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_real_roots",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_srepr_roundtrip",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_subs",
+   "sympy.polys.tests.test_rootoftools::test_CRootOf_xreplace",
+   "sympy.polys.tests.test_rootoftools::test_Poly_with_CRootOf",
+   "sympy.polys.tests.test_rootoftools::test_RootOf_is_imaginary",
+   "sympy.polys.tests.test_rootoftools::test_RootSum___eq__",
+   "sympy.polys.tests.test_rootoftools::test_RootSum___new__",
+   "sympy.polys.tests.test_rootoftools::test_RootSum_diff",
+   "sympy.polys.tests.test_rootoftools::test_RootSum_doit",
+   "sympy.polys.tests.test_rootoftools::test_RootSum_evalf",
+   "sympy.polys.tests.test_rootoftools::test_RootSum_free_symbols",
+   "sympy.polys.tests.test_rootoftools::test_RootSum_independent",
+   "sympy.polys.tests.test_rootoftools::test_RootSum_rational",
+   "sympy.polys.tests.test_rootoftools::test_RootSum_subs",
+   "sympy.polys.tests.test_rootoftools::test__imag_count",
+   "sympy.polys.tests.test_rootoftools::test_is_disjoint",
+   "sympy.polys.tests.test_rootoftools::test_issue_15920",
+   "sympy.polys.tests.test_rootoftools::test_issue_19113",
+   "sympy.polys.tests.test_rootoftools::test_issue_24978",
+   "sympy.polys.tests.test_rootoftools::test_issue_31498",
+   "sympy.polys.tests.test_rootoftools::test_issue_7876",
+   "sympy.polys.tests.test_rootoftools::test_issue_8316",
+   "sympy.polys.tests.test_rootoftools::test_pure_key_dict"
+  ],
+  "broken_by_gold": [],
+  "flaky": [],
+  "runs": [
+   {
+    "rc": 1,
+    "secs": 4.5,
+    "tail": ".........................F..........                                     [100%]\n=================================== FAILURES ===================================\n______________________ test_RootSum_rational_symbol_names ______________________\n\n    def test_RootSum_rational_symbol_names():\n        r0 = Symbol('r0')\n>       assert RootSum(x**3 + x + 1, Lambda(z, z**2 + r0*z)) == -2\nE       assert -3 == -2\nE        +  where -3 = RootSum((((x ** 3) + x) + 1), Lambda(z, r0*z + z**2))\nE        +    where Lambda(z, r0*z + z**2) = Lambda(z, ((z ** 2) + (r0 * z)))\n\nsympy/polys/tests/test_rootoftools.py:576: AssertionError\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/polys/tests/test_rootoftools.py::test_RootSum_rational_symbol_names\n1 failed, 35 passed, 3 deselected in 2.38s\n"
+   },
+   {
+    "rc": 1,
+    "secs": 4.4,
+    "tail": ".........................F..........                                     [100%]\n=================================== FAILURES ===================================\n______________________ test_RootSum_rational_symbol_names ______________________\n\n    def test_RootSum_rational_symbol_names():\n        r0 = Symbol('r0')\n>       assert RootSum(x**3 + x + 1, Lambda(z, z**2 + r0*z)) == -2\nE       assert -3 == -2\nE        +  where -3 = RootSum((((x ** 3) + x) + 1), Lambda(z, r0*z + z**2))\nE        +    where Lambda(z, r0*z + z**2) = Lambda(z, ((z ** 2) + (r0 * z)))\n\nsympy/polys/tests/test_rootoftools.py:576: AssertionError\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/polys/tests/test_rootoftools.py::test_RootSum_rational_symbol_names\n1 failed, 35 passed, 3 deselected in 2.37s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 2.3,
+    "tail": "....................................                                     [100%]\n36 passed, 3 deselected in 1.10s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 4.5,
+    "tail": "....................................                                     [100%]\n36 passed, 3 deselected in 2.43s\n"
+   }
+  ],
+  "counts": {
+   "A1": {
+    "passed": 35,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "A2": {
+    "passed": 35,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "B1": {
+    "passed": 36,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "B2": {
+    "passed": 36,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   }
+  }
+ },
+ "valid": true,
+ "total_setup_secs": 46.5,
+ "pr_url": "https://github.com/sympy/sympy/pull/31500",
+ "issue_url": "https://github.com/sympy/sympy/issues/31499"
+}

@@ -1,0 +1,63 @@
+{
+ "summary": {},
+ "grid": {
+  "django-37436": {
+   "subq": "",
+   "sonnet": ""
+  },
+  "sympy-31087": {
+   "subq": "",
+   "sonnet": ""
+  },
+  "pandas-72030": {
+   "subq": "",
+   "sonnet": ""
+  },
+  "pylint-11527": {
+   "subq": "",
+   "sonnet": ""
+  },
+  "django-37474": {
+   "subq": "",
+   "sonnet": ""
+  },
+  "sympy-31500": {
+   "subq": "",
+   "sonnet": ""
+  },
+  "pandas-72220": {
+   "subq": "",
+   "sonnet": ""
+  },
+  "sympy-31248": {
+   "subq": "",
+   "sonnet": ""
+  },
+  "django-37438": {
+   "subq": "",
+   "sonnet": ""
+  },
+  "sympy-31181": {
+   "subq": "",
+   "sonnet": ""
+  }
+ },
+ "clean_tasks": [
+  "django-37474",
+  "sympy-31248",
+  "sympy-31181"
+ ],
+ "flags": {
+  "django-37436": "ticket covers local edits being overwritten and deleted peers; hidden tests also require a peer whose pk was set to None to be skipped (with a specific AttributeError message) and pin exact query counts with assertNumQueries",
+  "django-37474": null,
+  "django-37438": "ticket reports only the negated-XOR case and the wrong rows; hidden tests also cover plain (non-negated) XOR and assert the exact number of LEFT OUTER / INNER JOINs in the SQL",
+  "sympy-31087": "issue is about Dummy vs Symbol leaking into free_symbols; hidden test_Subs also adds Subs(x + Symbol('_0'), x, 0) != Subs(2*x, x, 0), a Subs-equality case the issue does not mention",
+  "sympy-31500": "issue names symbols r0..r(n-1); hidden test also checks a coefficient symbol named s2 (RootSum(x**3 + s2*x**2 + x + 1, Lambda(z, z), x) == -s2), which the issue does not mention",
+  "sympy-31248": null,
+  "sympy-31181": null,
+  "pandas-72030": "issue is the NaN/NaT row-assignment coercion; hidden tests also cover extension-dtype columns, large ints not being rounded, object columns, and no PerformanceWarning/fragmentation on row expansion",
+  "pandas-72220": "issue is about Series.value_counts(bins=, dropna=False); hidden tests also cover DataFrameGroupBy/SeriesGroupBy value_counts(bins=, dropna=False)",
+  "pylint-11527": "issue asks for possibly-used-before-assignment; the hidden functional test expects used-before-assignment (a different message) at exact lines/columns, plus try/finally cases and several must-not-warn cases"
+ },
+ "runs": []
+}

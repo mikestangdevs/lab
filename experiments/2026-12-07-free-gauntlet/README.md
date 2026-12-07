@@ -1,5 +1,15 @@
 # Free gauntlet: every free OpenCode model vs the 10 real bugs from the hard shootout
 
+> **Paused 2026-12-07 at Michael's request for the SubQ vs Sonnet run** (`experiments/2026-12-07-subq-vs-sonnet`).
+> Stopped scheduling at ~10:45 CT; the 3 in-flight runs were left to finish (graded, result.json written), last at 11:00 CT.
+> State at pause: 10 of 300 counted runs done = rep 1 of tomlkit-716 for all 10 models; nothing aborted, nothing deleted,
+> no half-done run dirs. Resume with `python3 scripts/run_fg.py` (resumable; it skips runs with result.json).
+> How it was stopped: run_fg.py has no stop switch, so `fgwork/logs/run_fg.log` was swapped for a directory; `say()` then
+> raised on open, so each worker thread exited right after its in-flight run wrote result.json, and the runner exited.
+> (A first attempt with a FIFO let 3 more runs start, because something read the FIFO; those 3 ran to completion normally.)
+> The live log lines from 10:36 on were reconstructed from result.json into run_fg.log (marked "reconstructed");
+> the gate dir is kept as `fgwork/logs/run_fg.log.pause-gate/`. Before resuming, nothing needs undoing.
+
 Pre-registered 2026-12-07 (America/Chicago) before any counted run. Smoke runs (trivial task) never count.
 
 ## Question

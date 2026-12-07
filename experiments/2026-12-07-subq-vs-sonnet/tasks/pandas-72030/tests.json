@@ -1,0 +1,36 @@
+{
+ "targets": [
+  "pandas/tests/frame/indexing/test_coercion.py"
+ ],
+ "hidden_files": [
+  "pandas/tests/frame/indexing/test_coercion.py"
+ ],
+ "pytest_args": [],
+ "fail_to_pass": [
+  "pandas.tests.frame.indexing.test_coercion::test_12499[array-1]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499[list-1]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499[tuple-1]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499_extension_columns",
+  "pandas.tests.frame.indexing.test_coercion::test_12499_large_int_not_rounded",
+  "pandas.tests.frame.indexing.test_coercion::test_12499_object_column[row0-expected0]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499_object_column[row1-expected1]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499_row_expansion_not_fragmented[dict]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499_row_expansion_not_fragmented[list]"
+ ],
+ "pass_to_pass": [
+  "pandas.tests.frame.indexing.test_coercion.TestDataFrameSetitemCoercion::test_loc_setitem_multiindex_columns[False]",
+  "pandas.tests.frame.indexing.test_coercion.TestDataFrameSetitemCoercion::test_loc_setitem_multiindex_columns[True]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499[array-indexer1]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499[list-indexer1]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499[tuple-indexer1]",
+  "pandas.tests.frame.indexing.test_coercion::test_15231",
+  "pandas.tests.frame.indexing.test_coercion::test_20476",
+  "pandas.tests.frame.indexing.test_coercion::test_26395[at]",
+  "pandas.tests.frame.indexing.test_coercion::test_26395[loc]",
+  "pandas.tests.frame.indexing.test_coercion::test_37477",
+  "pandas.tests.frame.indexing.test_coercion::test_6942[at]",
+  "pandas.tests.frame.indexing.test_coercion::test_6942[loc]",
+  "pandas.tests.frame.indexing.test_coercion::test_iloc_setitem_unnecesssary_float_upcasting",
+  "pandas.tests.frame.indexing.test_coercion::test_setitem_midx_subframe_keeps_mixed_dtypes"
+ ]
+}

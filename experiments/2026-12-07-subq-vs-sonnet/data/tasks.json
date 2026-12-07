@@ -1,0 +1,520 @@
+{
+ "django-37436": {
+  "valid": true,
+  "repo": "django/django",
+  "pr_url": "https://github.com/django/django/pull/22177",
+  "issue_url": "https://code.djangoproject.com/ticket/37436",
+  "merge": "6b212c29e7dfa94f92110d5be034033f449a0cf2",
+  "base": "308b6d6ac0927d2095d380c84d9c7d101c851d4f",
+  "gold_files": [
+   "django/db/models/query_utils.py",
+   "docs/releases/6.1.3.txt"
+  ],
+  "hidden_files": [
+   "tests/defer/tests.py"
+  ],
+  "f2p": [
+   "defer.tests.DeferTests::test_fetch_peers_accessed_instance_deleted",
+   "defer.tests.DeferTests::test_fetch_peers_deleted_peer_does_not_cause_keyerror",
+   "defer.tests.DeferTests::test_fetch_peers_preserves_local_modification",
+   "defer.tests.DeferTests::test_fetch_peers_skips_peer_without_pk"
+  ],
+  "n_p2p": 47,
+  "counts": {
+   "A1": {
+    "passed": 47,
+    "failed": 1,
+    "error": 3,
+    "skipped": 0
+   },
+   "A2": {
+    "passed": 47,
+    "failed": 1,
+    "error": 3,
+    "skipped": 0
+   },
+   "B1": {
+    "passed": 51,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "B2": {
+    "passed": 51,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   }
+  },
+  "build_secs": 61.5
+ },
+ "django-37438": {
+  "valid": true,
+  "repo": "django/django",
+  "pr_url": "https://github.com/django/django/pull/22169",
+  "issue_url": "https://code.djangoproject.com/ticket/37438",
+  "merge": "77eea99b455396145188305c31284720751df6f5",
+  "base": "e9414948e9660ee4c167eebb187710ee3031d9d8",
+  "gold_files": [
+   "django/db/models/sql/query.py"
+  ],
+  "hidden_files": [
+   "tests/queries/tests.py"
+  ],
+  "f2p": [
+   "queries.tests.NullJoinPromotionOrTest::test_negated_xor_promotion",
+   "queries.tests.NullJoinPromotionOrTest::test_xor_promotion"
+  ],
+  "n_p2p": 311,
+  "counts": {
+   "A1": {
+    "passed": 311,
+    "failed": 2,
+    "error": 0,
+    "skipped": 3
+   },
+   "A2": {
+    "passed": 311,
+    "failed": 2,
+    "error": 0,
+    "skipped": 3
+   },
+   "B1": {
+    "passed": 313,
+    "failed": 0,
+    "error": 0,
+    "skipped": 3
+   },
+   "B2": {
+    "passed": 313,
+    "failed": 0,
+    "error": 0,
+    "skipped": 3
+   }
+  },
+  "build_secs": 57.3
+ },
+ "django-37474": {
+  "valid": true,
+  "repo": "django/django",
+  "pr_url": "https://github.com/django/django/pull/22247",
+  "issue_url": "https://code.djangoproject.com/ticket/37474",
+  "merge": "29d2c0ba4ec475d355f7a18a1a6ab47ddea4a7ca",
+  "base": "bafcd3390d48a4cb7fb135948ec10f4fd421a303",
+  "gold_files": [
+   "django/db/models/sql/query.py"
+  ],
+  "hidden_files": [
+   "tests/queries/test_qs_combinators.py"
+  ],
+  "f2p": [
+   "queries.test_qs_combinators.QuerySetSetOperationTests::test_order_by_unselected_field_cloned_values"
+  ],
+  "n_p2p": 67,
+  "counts": {
+   "A1": {
+    "passed": 67,
+    "failed": 0,
+    "error": 1,
+    "skipped": 7
+   },
+   "A2": {
+    "passed": 67,
+    "failed": 0,
+    "error": 1,
+    "skipped": 7
+   },
+   "B1": {
+    "passed": 68,
+    "failed": 0,
+    "error": 0,
+    "skipped": 7
+   },
+   "B2": {
+    "passed": 68,
+    "failed": 0,
+    "error": 0,
+    "skipped": 7
+   }
+  },
+  "build_secs": 51.5
+ },
+ "django-37505": {
+  "valid": false,
+  "repo": "django/django",
+  "pr_url": "https://github.com/django/django/pull/22296",
+  "issue_url": "https://code.djangoproject.com/ticket/37505",
+  "merge": "10b25774fabaed05fd400968ba6a01b15318bdea",
+  "base": "0eae0b2584ed1e13d696ae1a5d8016a5c2dc7149",
+  "gold_files": [
+   "django/db/models/sql/compiler.py",
+   "docs/releases/6.1.4.txt"
+  ],
+  "hidden_files": [
+   "tests/queries/test_qs_combinators.py"
+  ],
+  "f2p": [],
+  "n_p2p": 67,
+  "counts": {
+   "A1": {
+    "passed": 67,
+    "failed": 0,
+    "error": 0,
+    "skipped": 7
+   },
+   "A2": {
+    "passed": 67,
+    "failed": 0,
+    "error": 0,
+    "skipped": 7
+   },
+   "B1": {
+    "passed": 67,
+    "failed": 0,
+    "error": 0,
+    "skipped": 7
+   },
+   "B2": {
+    "passed": 67,
+    "failed": 0,
+    "error": 0,
+    "skipped": 7
+   }
+  },
+  "build_secs": 41.8
+ },
+ "pandas-72030": {
+  "valid": true,
+  "repo": "pandas-dev/pandas",
+  "pr_url": "https://github.com/pandas-dev/pandas/pull/72030",
+  "issue_url": "https://github.com/pandas-dev/pandas/issues/12499",
+  "merge": "1fcc6c442baab1d978365258ab40ba2274faba56",
+  "base": "ed8a39496c072828a2dc1f223acb60f67ab81aab",
+  "gold_files": [
+   "pandas/core/frame.py",
+   "pandas/core/indexing.py"
+  ],
+  "hidden_files": [
+   "pandas/tests/frame/indexing/test_coercion.py"
+  ],
+  "f2p": [
+   "pandas.tests.frame.indexing.test_coercion::test_12499[array-1]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499[list-1]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499[tuple-1]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_extension_columns",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_large_int_not_rounded",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_object_column[row0-expected0]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_object_column[row1-expected1]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_row_expansion_not_fragmented[dict]",
+   "pandas.tests.frame.indexing.test_coercion::test_12499_row_expansion_not_fragmented[list]"
+  ],
+  "n_p2p": 14,
+  "counts": {
+   "A1": {
+    "passed": 14,
+    "failed": 9,
+    "error": 0,
+    "skipped": 0
+   },
+   "A2": {
+    "passed": 14,
+    "failed": 9,
+    "error": 0,
+    "skipped": 0
+   },
+   "B1": {
+    "passed": 23,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "B2": {
+    "passed": 23,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   }
+  },
+  "build_secs": 0.6
+ },
+ "pandas-72220": {
+  "valid": true,
+  "repo": "pandas-dev/pandas",
+  "pr_url": "https://github.com/pandas-dev/pandas/pull/72220",
+  "issue_url": "https://github.com/pandas-dev/pandas/issues/25970",
+  "merge": "6da4f02c59f8650d77728173961a89d54baae12b",
+  "base": "6132000915c8ac4de4e646711ed06ff7635469b1",
+  "gold_files": [
+   "pandas/core/algorithms.py",
+   "pandas/core/groupby/generic.py"
+  ],
+  "hidden_files": [
+   "pandas/tests/base/test_value_counts.py",
+   "pandas/tests/groupby/methods/test_value_counts.py"
+  ],
+  "f2p": [
+   "pandas.tests.base.test_value_counts::test_value_counts_bins_dropna_false[index-False]",
+   "pandas.tests.base.test_value_counts::test_value_counts_bins_dropna_false[index-True]",
+   "pandas.tests.base.test_value_counts::test_value_counts_bins_dropna_false[series-False]",
+   "pandas.tests.base.test_value_counts::test_value_counts_bins_dropna_false[series-True]",
+   "pandas.tests.groupby.methods.test_value_counts::test_value_counts_with_bins_dropna_false"
+  ],
+  "n_p2p": 1967,
+  "counts": {
+   "A1": {
+    "passed": 1967,
+    "failed": 5,
+    "error": 0,
+    "skipped": 60
+   },
+   "A2": {
+    "passed": 1967,
+    "failed": 5,
+    "error": 0,
+    "skipped": 60
+   },
+   "B1": {
+    "passed": 1972,
+    "failed": 0,
+    "error": 0,
+    "skipped": 60
+   },
+   "B2": {
+    "passed": 1972,
+    "failed": 0,
+    "error": 0,
+    "skipped": 60
+   }
+  },
+  "build_secs": 0.4
+ },
+ "pylint-11527": {
+  "valid": true,
+  "repo": "pylint-dev/pylint",
+  "pr_url": "https://github.com/pylint-dev/pylint/pull/11527",
+  "issue_url": "https://github.com/pylint-dev/pylint/issues/10847",
+  "merge": "13972382d73b606509672bf30bba16e9842ab01b",
+  "base": "05ccf090d7180d3620eb6cb3ecf2df5aa1a3ec95",
+  "gold_files": [
+   "doc/whatsnew/fragments/10847.false_negative",
+   "pylint/checkers/variables.py"
+  ],
+  "hidden_files": [
+   "tests/functional/u/used/used_before_assignment_type_annotations.py",
+   "tests/functional/u/used/used_before_assignment_type_annotations.txt"
+  ],
+  "f2p": [
+   "tests.test_functional::test_functional[used_before_assignment_type_annotations]"
+  ],
+  "n_p2p": 22,
+  "counts": {
+   "A1": {
+    "passed": 22,
+    "failed": 3,
+    "error": 0,
+    "skipped": 2
+   },
+   "A2": {
+    "passed": 22,
+    "failed": 3,
+    "error": 0,
+    "skipped": 2
+   },
+   "B1": {
+    "passed": 23,
+    "failed": 2,
+    "error": 0,
+    "skipped": 2
+   },
+   "B2": {
+    "passed": 23,
+    "failed": 2,
+    "error": 0,
+    "skipped": 2
+   }
+  },
+  "build_secs": 38.8
+ },
+ "sympy-31087": {
+  "valid": true,
+  "repo": "sympy/sympy",
+  "pr_url": "https://github.com/sympy/sympy/pull/31087",
+  "issue_url": "https://github.com/sympy/sympy/issues/29714",
+  "merge": "d41110f35552d6eae4dae7206cb692d992f17ffa",
+  "base": "bad9365d788889cdf450cd9a24a734004b876e2b",
+  "gold_files": [
+   ".mailmap",
+   "sympy/core/function.py"
+  ],
+  "hidden_files": [
+   "sympy/core/tests/test_function.py"
+  ],
+  "f2p": [
+   "sympy.core.tests.test_function::test_Subs",
+   "sympy.core.tests.test_function::test_Subs_composite_arguments_derivative"
+  ],
+  "n_p2p": 159,
+  "counts": {
+   "A1": {
+    "passed": 159,
+    "failed": 2,
+    "error": 0,
+    "skipped": 2
+   },
+   "A2": {
+    "passed": 159,
+    "failed": 2,
+    "error": 0,
+    "skipped": 2
+   },
+   "B1": {
+    "passed": 161,
+    "failed": 0,
+    "error": 0,
+    "skipped": 2
+   },
+   "B2": {
+    "passed": 161,
+    "failed": 0,
+    "error": 0,
+    "skipped": 2
+   }
+  },
+  "build_secs": 30.5
+ },
+ "sympy-31181": {
+  "valid": true,
+  "repo": "sympy/sympy",
+  "pr_url": "https://github.com/sympy/sympy/pull/31181",
+  "issue_url": "https://github.com/sympy/sympy/issues/31177",
+  "merge": "18ea603fd60690c0409e90a78fe2f65388121329",
+  "base": "70145823b48fec69f83a3e793ea544843d15e06f",
+  "gold_files": [
+   "sympy/ntheory/modular.py"
+  ],
+  "hidden_files": [
+   "sympy/ntheory/tests/test_modular.py"
+  ],
+  "f2p": [
+   "sympy.ntheory.tests.test_modular::test_crt_noncoprime_and_edge_cases"
+  ],
+  "n_p2p": 2,
+  "counts": {
+   "A1": {
+    "passed": 2,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "A2": {
+    "passed": 2,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "B1": {
+    "passed": 3,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "B2": {
+    "passed": 3,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   }
+  },
+  "build_secs": 17.9
+ },
+ "sympy-31248": {
+  "valid": true,
+  "repo": "sympy/sympy",
+  "pr_url": "https://github.com/sympy/sympy/pull/31248",
+  "issue_url": "https://github.com/sympy/sympy/issues/31242",
+  "merge": "e72447f01eca957820de723f37900c52b77c9c0d",
+  "base": "3adc8f530808e104b09e8d8668355d85bff5c45a",
+  "gold_files": [
+   "sympy/matrices/inverse.py"
+  ],
+  "hidden_files": [
+   "sympy/matrices/tests/test_matrixbase.py"
+  ],
+  "f2p": [
+   "sympy.matrices.tests.test_matrixbase::test_pinv_diagonalization_repeated_eigenvalues"
+  ],
+  "n_p2p": 6,
+  "counts": {
+   "A1": {
+    "passed": 6,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "A2": {
+    "passed": 6,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "B1": {
+    "passed": 7,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "B2": {
+    "passed": 7,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   }
+  },
+  "build_secs": 26.6
+ },
+ "sympy-31500": {
+  "valid": true,
+  "repo": "sympy/sympy",
+  "pr_url": "https://github.com/sympy/sympy/pull/31500",
+  "issue_url": "https://github.com/sympy/sympy/issues/31499",
+  "merge": "d8cd966f641d900f63cd0b2c7c56796bfcf263d3",
+  "base": "7c969bc4bf5d5e3d85ebcded7823fb861506f5e5",
+  "gold_files": [
+   "sympy/polys/rootoftools.py"
+  ],
+  "hidden_files": [
+   "sympy/polys/tests/test_rootoftools.py"
+  ],
+  "f2p": [
+   "sympy.polys.tests.test_rootoftools::test_RootSum_rational_symbol_names"
+  ],
+  "n_p2p": 35,
+  "counts": {
+   "A1": {
+    "passed": 35,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "A2": {
+    "passed": 35,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "B1": {
+    "passed": 36,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "B2": {
+    "passed": 36,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   }
+  },
+  "build_secs": 26.4
+ }
+}

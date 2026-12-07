@@ -1,0 +1,97 @@
+{
+ "spec": {
+  "id": "sympy-31181",
+  "repo": "sympy/sympy",
+  "pr": 31181,
+  "issue": 31177,
+  "merge": "18ea603fd6",
+  "tests": [
+   "sympy/ntheory/tests/test_modular.py"
+  ],
+  "targets": [
+   "sympy/ntheory/tests/test_modular.py"
+  ],
+  "install": "pip install --no-cache-dir -e . pytest mpmath hypothesis && printf '__version__ = \"1.15.0.dev0\"\\n__commit_id__ = None\\n' > sympy/_version.py && python -c 'import sympy; print(sympy.__version__)'",
+  "env": {
+   "SETUPTOOLS_SCM_PRETEND_VERSION": "1.15.0.dev0"
+  }
+ },
+ "merge": "18ea603fd60690c0409e90a78fe2f65388121329",
+ "base": "70145823b48fec69f83a3e793ea544843d15e06f",
+ "changed": [
+  "sympy/ntheory/modular.py",
+  "sympy/ntheory/tests/test_modular.py"
+ ],
+ "src": [
+  "sympy/ntheory/modular.py"
+ ],
+ "hidden": [
+  "sympy/ntheory/tests/test_modular.py"
+ ],
+ "dropped": [],
+ "build_secs": 17.9,
+ "prep_secs": 0.3,
+ "validation": {
+  "f2p": [
+   "sympy.ntheory.tests.test_modular::test_crt_noncoprime_and_edge_cases"
+  ],
+  "p2p": [
+   "sympy.ntheory.tests.test_modular::test_crt",
+   "sympy.ntheory.tests.test_modular::test_modular"
+  ],
+  "broken_by_gold": [],
+  "flaky": [],
+  "runs": [
+   {
+    "rc": 1,
+    "secs": 1.4,
+    "tail": ".F.                                                                      [100%]\n=================================== FAILURES ===================================\n______________________ test_crt_noncoprime_and_edge_cases ______________________\n\n    def test_crt_noncoprime_and_edge_cases():\n        # Issue #31177: non-coprime moduli where gf_crt satisfies all congruences\n>       assert crt([3, 6], [0, 3]) == (3, 6)\nE       assert (9, 18) == (3, 6)\nE         \nE         At index 0 diff: 9 != 3\nE         Use -v to get more diff\n\nsympy/ntheory/tests/test_modular.py:23: AssertionError\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/ntheory/tests/test_modular.py::test_crt_noncoprime_and_edge_cases\n1 failed, 2 passed in 0.09s\n"
+   },
+   {
+    "rc": 1,
+    "secs": 2.8,
+    "tail": ".F.                                                                      [100%]\n=================================== FAILURES ===================================\n______________________ test_crt_noncoprime_and_edge_cases ______________________\n\n    def test_crt_noncoprime_and_edge_cases():\n        # Issue #31177: non-coprime moduli where gf_crt satisfies all congruences\n>       assert crt([3, 6], [0, 3]) == (3, 6)\nE       assert (9, 18) == (3, 6)\nE         \nE         At index 0 diff: 9 != 3\nE         Use -v to get more diff\n\nsympy/ntheory/tests/test_modular.py:23: AssertionError\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/ntheory/tests/test_modular.py::test_crt_noncoprime_and_edge_cases\n1 failed, 2 passed in 0.17s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 1.1,
+    "tail": "...                                                                      [100%]\n3 passed in 0.06s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 1.4,
+    "tail": "...                                                                      [100%]\n3 passed in 0.06s\n"
+   }
+  ],
+  "counts": {
+   "A1": {
+    "passed": 2,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "A2": {
+    "passed": 2,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "B1": {
+    "passed": 3,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "B2": {
+    "passed": 3,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   }
+  }
+ },
+ "valid": true,
+ "total_setup_secs": 27.9,
+ "pr_url": "https://github.com/sympy/sympy/pull/31181",
+ "issue_url": "https://github.com/sympy/sympy/issues/31177"
+}

@@ -1,0 +1,1285 @@
+[
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31295,
+  "url": "https://github.com/sympy/sympy/pull/31295",
+  "title": "Pr polys misc fixes",
+  "merged": "2026-12-06T22:34:13Z",
+  "merge_sha": "1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [
+   "polys"
+  ],
+  "n_src": 27,
+  "src_lines": 367,
+  "n_test": 13,
+  "files_total": 40,
+  "src": [
+   "sympy/polys/compatibility.py",
+   "sympy/polys/densearith.py",
+   "sympy/polys/densebasic.py",
+   "sympy/polys/densetools.py",
+   "sympy/polys/domains/complexfield.py",
+   "sympy/polys/domains/cyclotomicfield.py",
+   "sympy/polys/domains/domain.py",
+   "sympy/polys/domains/finitefield.py",
+   "sympy/polys/domains/gaussiandomains.py",
+   "sympy/polys/domains/integerring.py",
+   "sympy/polys/domains/old_fractionfield.py",
+   "sympy/polys/domains/polynomialring.py",
+   "sympy/polys/domains/powerseriesring.py",
+   "sympy/polys/domains/rationalfield.py",
+   "sympy/polys/domains/realfield.py",
+   "sympy/polys/euclidtools.py",
+   "sympy/polys/matrices/domainmatrix.py",
+   "sympy/polys/matrices/normalforms.py",
+   "sympy/polys/matrices/sdm.py",
+   "sympy/polys/multivariate_resultants.py",
+   "sympy/polys/numberfields/modules.py",
+   "sympy/polys/numberfields/primes.py",
+   "sympy/polys/polytools.py",
+   "sympy/polys/polyutils.py",
+   "sympy/polys/rings.py",
+   "sympy/polys/sqfreetools.py",
+   "sympy/polys/subresultants_qq_zz.py"
+  ],
+  "tests": [
+   "sympy/polys/domains/tests/test_domains.py",
+   "sympy/polys/matrices/tests/test_domainmatrix.py",
+   "sympy/polys/matrices/tests/test_normalforms.py",
+   "sympy/polys/matrices/tests/test_sdm.py",
+   "sympy/polys/numberfields/tests/test_primes.py",
+   "sympy/polys/tests/test_densearith.py",
+   "sympy/polys/tests/test_densetools.py",
+   "sympy/polys/tests/test_euclidtools.py",
+   "sympy/polys/tests/test_multivariate_resultants.py",
+   "sympy/polys/tests/test_polytools.py",
+   "sympy/polys/tests/test_rings.py",
+   "sympy/polys/tests/test_sqfreetools.py",
+   "sympy/polys/tests/test_subresultants_qq_zz.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31563,
+  "url": "https://github.com/sympy/sympy/pull/31563",
+  "title": "fix: preserve Fibonacci continuation in closed-form rewrites",
+  "merged": "2026-12-06T07:05:39Z",
+  "merge_sha": "ca1d613d21c10f567e3253f6a3ff3f7eb6331eca",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 22,
+  "n_test": 3,
+  "files_total": 5,
+  "src": [
+   "sympy/functions/combinatorial/numbers.py"
+  ],
+  "tests": [
+   "sympy/functions/combinatorial/tests/test_comb_numbers.py",
+   "sympy/printing/tests/test_c.py",
+   "sympy/printing/tests/test_maple.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31566,
+  "url": "https://github.com/sympy/sympy/pull/31566",
+  "title": "Fix/quaternion log negative real axis",
+  "merged": "2026-12-06T06:17:21Z",
+  "merge_sha": "10be7e71a56d43d880e4a89e651cc3c0aefe164e",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 8,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/algebras/quaternion.py"
+  ],
+  "tests": [
+   "sympy/algebras/tests/test_quaternion.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31413,
+  "url": "https://github.com/sympy/sympy/pull/31413",
+  "title": "Fix duplicate relational handling in Equivalent",
+  "merged": "2026-12-06T00:20:41Z",
+  "merge_sha": "df65e155943b81798890d08bae116405465c3729",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 23,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/logic/boolalg.py"
+  ],
+  "tests": [
+   "sympy/logic/tests/test_boolalg.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31385,
+  "url": "https://github.com/sympy/sympy/pull/31385",
+  "title": "Fix refine_Pow crash after simplification",
+  "merged": "2026-12-04T22:40:37Z",
+  "merge_sha": "c4dce6f98bbbfedc1c082fddda0f6ba3e1d7d46e",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 2,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/assumptions/refine.py"
+  ],
+  "tests": [
+   "sympy/assumptions/tests/test_refine.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31559,
+  "url": "https://github.com/sympy/sympy/pull/31559",
+  "title": "Fix and improve matrix determinant and inverse routines",
+  "merged": "2026-12-05T12:00:13Z",
+  "merge_sha": "9238d2737d246cc87a84703da2c205ff6d94a025",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [
+   "solvers",
+   "matrices"
+  ],
+  "n_src": 3,
+  "src_lines": 15,
+  "n_test": 3,
+  "files_total": 6,
+  "src": [
+   "sympy/matrices/determinant.py",
+   "sympy/matrices/inverse.py",
+   "sympy/solvers/solvers.py"
+  ],
+  "tests": [
+   "sympy/matrices/tests/test_determinant.py",
+   "sympy/matrices/tests/test_matrixbase.py",
+   "sympy/solvers/tests/test_solvers.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31525,
+  "url": "https://github.com/sympy/sympy/pull/31525",
+  "title": "\ud83e\udd16 functions: fix alpha-derivative of assoc_laguerre",
+  "merged": "2026-12-04T18:31:07Z",
+  "merge_sha": "d559de69ab4528e5dcbbed12181b5487c613488b",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 4,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/functions/special/polynomials.py"
+  ],
+  "tests": [
+   "sympy/functions/special/tests/test_spec_polynomials.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31532,
+  "url": "https://github.com/sympy/sympy/pull/31532",
+  "title": "\ud83e\udd16 ntheory: fix multiplicity(1/q, n) ignoring the numerator of n",
+  "merged": "2026-12-04T18:22:25Z",
+  "merge_sha": "0ffb2fb3f3a71568152b72d23bfbb58cc815d22f",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 2,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/ntheory/factor_.py"
+  ],
+  "tests": [
+   "sympy/ntheory/tests/test_factor_.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31529,
+  "url": "https://github.com/sympy/sympy/pull/31529",
+  "title": "\ud83e\udd16 functions: fix conjugate of spherical Hankel functions",
+  "merged": "2026-12-04T18:13:26Z",
+  "merge_sha": "66eeab008e07122a11f5e41fc32211fa16db1761",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 10,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/functions/special/bessel.py"
+  ],
+  "tests": [
+   "sympy/functions/special/tests/test_bessel.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31526,
+  "url": "https://github.com/sympy/sympy/pull/31526",
+  "title": "\ud83e\udd16 functions: fix off-by-one in motzkin(n)",
+  "merged": "2026-12-04T16:18:17Z",
+  "merge_sha": "5e7a86c47ce2dca32d65ef178bdc955bbe321945",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 10,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/functions/combinatorial/numbers.py"
+  ],
+  "tests": [
+   "sympy/functions/combinatorial/tests/test_comb_numbers.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31500,
+  "url": "https://github.com/sympy/sympy/pull/31500",
+  "title": "\ud83e\udd16 polys: RootSum fix for symbols named r0, r1, etc.",
+  "merged": "2026-12-03T17:17:17Z",
+  "merge_sha": "d8cd966f641d900f63cd0b2c7c56796bfcf263d3",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/31499"
+  ],
+  "issue_titles": [
+   "`RootSum` gives wrong results when a symbol is named `r0` (wrong derivative of an integral)"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 5,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/polys/rootoftools.py"
+  ],
+  "tests": [
+   "sympy/polys/tests/test_rootoftools.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31501,
+  "url": "https://github.com/sympy/sympy/pull/31501",
+  "title": "Fix hang in complex root isolation (#31498)",
+  "merged": "2026-12-03T13:03:29Z",
+  "merge_sha": "8ad83882d2eb6f01594c8fbf91d1f480ff69808a",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/31498"
+  ],
+  "issue_titles": [
+   "`Poly.all_roots()` and `rootof` never return for `(8*x**2 + 12*x + 9)*(x - 1)`"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 4,
+  "n_test": 2,
+  "files_total": 3,
+  "src": [
+   "sympy/polys/rootisolation.py"
+  ],
+  "tests": [
+   "sympy/polys/tests/test_polytools.py",
+   "sympy/polys/tests/test_rootoftools.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31328,
+  "url": "https://github.com/sympy/sympy/pull/31328",
+  "title": "Fix Number.__divmod__ and Integer // Rational when exact quotient is negative integer",
+  "merged": "2026-12-03T07:43:19Z",
+  "merge_sha": "db88e21291aeabc2ec3ca58953e3ad9669f867cb",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 14,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/core/numbers.py"
+  ],
+  "tests": [
+   "sympy/core/tests/test_numbers.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31472,
+  "url": "https://github.com/sympy/sympy/pull/31472",
+  "title": "polys: raise OptionError if extension is an empty iterable",
+  "merged": "2026-12-03T07:19:25Z",
+  "merge_sha": "bcd7832bd325d9c76e7d8639377a44035a5e1231",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 11,
+  "n_test": 2,
+  "files_total": 3,
+  "src": [
+   "sympy/polys/polyoptions.py"
+  ],
+  "tests": [
+   "sympy/polys/tests/test_polyoptions.py",
+   "sympy/polys/tests/test_polytools.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31432,
+  "url": "https://github.com/sympy/sympy/pull/31432",
+  "title": "polys: Fix `DMP.__truediv__` when dividing by ground elements",
+  "merged": "2026-11-30T21:46:35Z",
+  "merge_sha": "c188b71b02ee7a03dd633710f1904e76c59d2fbc",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 3,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/polys/polyclasses.py"
+  ],
+  "tests": [
+   "sympy/polys/tests/test_polyclasses.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31407,
+  "url": "https://github.com/sympy/sympy/pull/31407",
+  "title": "\ud83e\udd16 Fix reducible minpoly results for products involving roots of unity",
+  "merged": "2026-11-29T13:18:06Z",
+  "merge_sha": "f1e93aadeed73e1cbfe34a82687b857707e3f140",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [
+   "polys"
+  ],
+  "n_src": 1,
+  "src_lines": 20,
+  "n_test": 2,
+  "files_total": 3,
+  "src": [
+   "sympy/polys/numberfields/minpoly.py"
+  ],
+  "tests": [
+   "sympy/polys/domains/tests/test_domains.py",
+   "sympy/polys/numberfields/tests/test_minpoly.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31374,
+  "url": "https://github.com/sympy/sympy/pull/31374",
+  "title": "Fix Minisat22 model generator exhaustion",
+  "merged": "2026-11-28T14:17:25Z",
+  "merge_sha": "5900d4a85367e3a0137a34d9bca644304ece3949",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 1,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/logic/algorithms/minisat22_wrapper.py"
+  ],
+  "tests": [
+   "sympy/logic/tests/test_inference.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31349,
+  "url": "https://github.com/sympy/sympy/pull/31349",
+  "title": "Fix OrdinalOmega hash bug (#31288 F10)",
+  "merged": "2026-11-26T23:42:36Z",
+  "merge_sha": "e5bace11b60ac65153dc0f568aa163bbed0e721a",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [
+   "sets"
+  ],
+  "n_src": 1,
+  "src_lines": 15,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/sets/ordinals.py"
+  ],
+  "tests": [
+   "sympy/sets/tests/test_ordinals.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 30147,
+  "url": "https://github.com/sympy/sympy/pull/30147",
+  "title": "Fix parse_expr(evaluate=False) for factorial",
+  "merged": "2026-10-22T15:43:24Z",
+  "merge_sha": "ff210462342acdce06138465b34882c191bcafaa",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/27770"
+  ],
+  "issue_titles": [
+   "Different behaviour of 'parse_expr' for different types"
+  ],
+  "labels": [
+   "parsing"
+  ],
+  "n_src": 1,
+  "src_lines": 2,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/parsing/sympy_parser.py"
+  ],
+  "tests": [
+   "sympy/parsing/tests/test_sympy_parser.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31334,
+  "url": "https://github.com/sympy/sympy/pull/31334",
+  "title": "sets: fix index bounds for finite and right-infinite ranges in Range.__getitem__",
+  "merged": "2026-11-25T19:08:02Z",
+  "merge_sha": "41cd04802e61a70c1a9feba45781c70d9a88f12b",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 3,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/sets/fancysets.py"
+  ],
+  "tests": [
+   "sympy/sets/tests/test_fancysets.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31335,
+  "url": "https://github.com/sympy/sympy/pull/31335",
+  "title": "polys: fix infinite recursion when gens is passed by keyword in horner",
+  "merged": "2026-11-25T19:07:10Z",
+  "merge_sha": "ed59bde027a017c6a11fbd47282f86975cb59245",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 3,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/polys/polyfuncs.py"
+  ],
+  "tests": [
+   "sympy/polys/tests/test_polyfuncs.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31333,
+  "url": "https://github.com/sympy/sympy/pull/31333",
+  "title": "simplify: fix product_simplify dropping factors when merging three or more Products",
+  "merged": "2026-11-25T19:06:00Z",
+  "merge_sha": "261788f30bab8b7a54fa842302ded528cddbc5b1",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 6,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/simplify/simplify.py"
+  ],
+  "tests": [
+   "sympy/concrete/tests/test_products.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31332,
+  "url": "https://github.com/sympy/sympy/pull/31332",
+  "title": "\ud83e\udd16 printing: fix 'catch,' typo in C++ reserved words",
+  "merged": "2026-11-25T16:16:00Z",
+  "merge_sha": "520a99755a829d530c389e87267361ca40347aae",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 2,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/printing/cxx.py"
+  ],
+  "tests": [
+   "sympy/printing/tests/test_cxx.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 30540,
+  "url": "https://github.com/sympy/sympy/pull/30540",
+  "title": "Fix denominator restrictions in nonlinsolve",
+  "merged": "2026-09-23T20:12:52Z",
+  "merge_sha": "597e4865c754aa5a6d892ee2a6b8e2be60729b0b",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/30521",
+   "https://github.com/sympy/sympy/issues/30522"
+  ],
+  "issue_titles": [
+   "wrong result: `nonlinsolve([(x*y - x)/(x - 1) - y], [x, y])`",
+   "wrong result: `nonlinsolve([(x**2 - 1)/(x - 1) - x - 1, y - 1], [x, y])`"
+  ],
+  "labels": [
+   "solvers.nonlinsolve"
+  ],
+  "n_src": 1,
+  "src_lines": 223,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/solvers/solveset.py"
+  ],
+  "tests": [
+   "sympy/solvers/tests/test_solveset.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31248,
+  "url": "https://github.com/sympy/sympy/pull/31248",
+  "title": "Fix ED pseudoinverse for repeated eigenvalues",
+  "merged": "2026-11-24T23:17:32Z",
+  "merge_sha": "e72447f01eca957820de723f37900c52b77c9c0d",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/31242"
+  ],
+  "issue_titles": [
+   "Matrix.pinv(method=\"ED\") gives an incorrect pseudoinverse for repeated eigenvalues"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 15,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/matrices/inverse.py"
+  ],
+  "tests": [
+   "sympy/matrices/tests/test_matrixbase.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31311,
+  "url": "https://github.com/sympy/sympy/pull/31311",
+  "title": "matrices: fix PermutationMatrix._eval_power for non-integer and symbolic exponents",
+  "merged": "2026-11-24T22:12:11Z",
+  "merge_sha": "3adc8f530808e104b09e8d8668355d85bff5c45a",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 4,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/matrices/expressions/permutation.py"
+  ],
+  "tests": [
+   "sympy/matrices/expressions/tests/test_permutation.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31290,
+  "url": "https://github.com/sympy/sympy/pull/31290",
+  "title": "Fix parentheses for negated UnevaluatedExp",
+  "merged": "2026-11-24T17:51:40Z",
+  "merge_sha": "9b056230e0dba5ba4b2ce3dd4f8bea513a0963dc",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 2,
+  "n_test": 2,
+  "files_total": 3,
+  "src": [
+   "sympy/printing/precedence.py"
+  ],
+  "tests": [
+   "sympy/printing/tests/test_latex.py",
+   "sympy/printing/tests/test_precedence.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31270,
+  "url": "https://github.com/sympy/sympy/pull/31270",
+  "title": "geometry: fix collinear point reduction in Triangle",
+  "merged": "2026-11-24T05:10:46Z",
+  "merge_sha": "fa192dfba3ee045f99aa4cca9993e1c8811f62ea",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 29,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/geometry/polygon.py"
+  ],
+  "tests": [
+   "sympy/geometry/tests/test_polygon.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31141,
+  "url": "https://github.com/sympy/sympy/pull/31141",
+  "title": "sets: Fixed a bug where `Ordinal` can produce non-canonical output.",
+  "merged": "2026-11-17T11:31:37Z",
+  "merge_sha": "4b7a09b555041a21d15fafbe2e1f381238616362",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [
+   "sets"
+  ],
+  "n_src": 1,
+  "src_lines": 2,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/sets/ordinals.py"
+  ],
+  "tests": [
+   "sympy/sets/tests/test_ordinals.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31277,
+  "url": "https://github.com/sympy/sympy/pull/31277",
+  "title": "Fixed two small errors.",
+  "merged": "2026-11-23T11:33:42Z",
+  "merge_sha": "5a7668b84f6d4e3818feb3a9e05929601a3e0bbf",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [
+   "integrals.transforms"
+  ],
+  "n_src": 1,
+  "src_lines": 10,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/integrals/laplace.py"
+  ],
+  "tests": [
+   "sympy/integrals/tests/test_laplace.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31266,
+  "url": "https://github.com/sympy/sympy/pull/31266",
+  "title": "core: fix subs() type hints",
+  "merged": "2026-11-22T22:03:08Z",
+  "merge_sha": "89cdf22cb75679616196c053aadbd6071443ee31",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 2,
+  "src_lines": 10,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/core/expr.py",
+   "sympy/logic/boolalg.py"
+  ],
+  "tests": [
+   "sympy/core/tests/test_typing_subs.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31226,
+  "url": "https://github.com/sympy/sympy/pull/31226",
+  "title": "matrices: fix SparseMatrix.applyfunc on zero entries",
+  "merged": "2026-11-22T10:52:50Z",
+  "merge_sha": "bde09f8434500f4534bd8ba006345864c78640e3",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [
+   "matrices"
+  ],
+  "n_src": 1,
+  "src_lines": 32,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/matrices/sparse.py"
+  ],
+  "tests": [
+   "sympy/matrices/tests/test_sparse.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31221,
+  "url": "https://github.com/sympy/sympy/pull/31221",
+  "title": "fix(matrices): use self.H instead of self.T in SparseMatrix.solve_lea\u2026",
+  "merged": "2026-11-21T17:05:09Z",
+  "merge_sha": "42ce150f2f36b6e6043c6fe95a2e0fcde144c2c3",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 2,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/matrices/sparse.py"
+  ],
+  "tests": [
+   "sympy/matrices/tests/test_sparse.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31231,
+  "url": "https://github.com/sympy/sympy/pull/31231",
+  "title": "matrices: fix determinant and inverse evaluation for 0x0 ZeroMatrix and OneMatrix",
+  "merged": "2026-11-21T20:22:43Z",
+  "merge_sha": "453f9ca27a55ace3d9f934508476467d5e2397fc",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 12,
+  "n_test": 3,
+  "files_total": 4,
+  "src": [
+   "sympy/matrices/expressions/special.py"
+  ],
+  "tests": [
+   "sympy/matrices/expressions/tests/test_determinant.py",
+   "sympy/matrices/expressions/tests/test_inverse.py",
+   "sympy/matrices/expressions/tests/test_special.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31229,
+  "url": "https://github.com/sympy/sympy/pull/31229",
+  "title": " Fix IPython printing of modular integers",
+  "merged": "2026-11-21T16:16:28Z",
+  "merge_sha": "55cd3dd899d517f3e3657a3add38aa1ae2284dcd",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/19609"
+  ],
+  "issue_titles": [
+   "unicode printing of modular integers"
+  ],
+  "labels": [
+   "polys",
+   "printing.pretty"
+  ],
+  "n_src": 1,
+  "src_lines": 6,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/interactive/printing.py"
+  ],
+  "tests": [
+   "sympy/interactive/tests/test_ipython.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31197,
+  "url": "https://github.com/sympy/sympy/pull/31197",
+  "title": "Fix factor_list/sqf_list sorting.",
+  "merged": "2026-11-21T16:11:03Z",
+  "merge_sha": "62e9cfc7f1d9598508720310f4f4717e9716721c",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/31119"
+  ],
+  "issue_titles": [
+   "factor_list and sqf_list raise TypeError for factors with symbolic exponents"
+  ],
+  "labels": [
+   "polys",
+   "polys"
+  ],
+  "n_src": 1,
+  "src_lines": 5,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/polys/polytools.py"
+  ],
+  "tests": [
+   "sympy/polys/tests/test_polytools.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 30981,
+  "url": "https://github.com/sympy/sympy/pull/30981",
+  "title": "Fixed CTMC limiting distribution for MatrixSymbol-type generators",
+  "merged": "2026-11-20T09:43:31Z",
+  "merge_sha": "787f4910219c5d70c06a3f6303b7a0d67123bcae",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/30980"
+  ],
+  "issue_titles": [
+   "Symbolic continuous-time Markov chain limiting distribution uses discrete formula"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 4,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/stats/stochastic_process_types.py"
+  ],
+  "tests": [
+   "sympy/stats/tests/test_stochastic_process.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31203,
+  "url": "https://github.com/sympy/sympy/pull/31203",
+  "title": "printing: fix Boolean Not spacing in SymPyPrinter",
+  "merged": "2026-11-19T12:13:45Z",
+  "merge_sha": "f5084ccc9da1bd11590a4f2dd360fa1d01e71e14",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 8,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/printing/pycode.py"
+  ],
+  "tests": [
+   "sympy/printing/tests/test_pycode.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31125,
+  "url": "https://github.com/sympy/sympy/pull/31125",
+  "title": "Preserve TypeError exceptions with non-string messages in cacheit",
+  "merged": "2026-11-19T09:21:02Z",
+  "merge_sha": "a0c54d8ff9ebdce445982f46e8c75c69068c7c12",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 3,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/core/cache.py"
+  ],
+  "tests": [
+   "sympy/core/tests/test_cache.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31181,
+  "url": "https://github.com/sympy/sympy/pull/31181",
+  "title": "ntheory: fix crt() returning wrong residue and modulus for non-coprime moduli",
+  "merged": "2026-11-19T08:51:32Z",
+  "merge_sha": "18ea603fd60690c0409e90a78fe2f65388121329",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/31177"
+  ],
+  "issue_titles": [
+   "crt() silently returns wrong residue and wrong modulus (prod(m) instead of lcm(m)) for non-coprime moduli"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 33,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/ntheory/modular.py"
+  ],
+  "tests": [
+   "sympy/ntheory/tests/test_modular.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31182,
+  "url": "https://github.com/sympy/sympy/pull/31182",
+  "title": "matrices.expressions: fix block_collapse() dropping Inverse on BlockDiagMatrix",
+  "merged": "2026-11-18T15:28:17Z",
+  "merge_sha": "2ba918afd3689e09fcbe4c2efdc0197c0453d6d9",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/31178"
+  ],
+  "issue_titles": [
+   "block_collapse() silently drops Inverse on BlockDiagMatrix (bc_inverse returns M instead of M**(-1))"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 2,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/matrices/expressions/blockmatrix.py"
+  ],
+  "tests": [
+   "sympy/matrices/expressions/tests/test_blockmatrix.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31148,
+  "url": "https://github.com/sympy/sympy/pull/31148",
+  "title": "printing: fix IndexError for empty NDimArray in LaTeX and pretty printers",
+  "merged": "2026-11-17T12:06:27Z",
+  "merge_sha": "73f626dc9d62690cc1c0d50f7b561c17b434d416",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 2,
+  "src_lines": 6,
+  "n_test": 2,
+  "files_total": 5,
+  "src": [
+   "sympy/printing/latex.py",
+   "sympy/printing/pretty/pretty.py"
+  ],
+  "tests": [
+   "sympy/printing/pretty/tests/test_pretty.py",
+   "sympy/printing/tests/test_latex.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31135,
+  "url": "https://github.com/sympy/sympy/pull/31135",
+  "title": "fix(core): keep args in argset when evaluate=False",
+  "merged": "2026-11-16T19:20:32Z",
+  "merge_sha": "48070617c9e974ebb90fdb393da4fc6a39f8b4c6",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/31133"
+  ],
+  "issue_titles": [
+   "`atoms()` broken for And/Or with `evaluate=False`"
+  ],
+  "labels": [
+   "logic",
+   "evaluate",
+   "core",
+   "unevaluated"
+  ],
+  "n_src": 1,
+  "src_lines": 1,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/core/operations.py"
+  ],
+  "tests": [
+   "sympy/logic/tests/test_boolalg.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31132,
+  "url": "https://github.com/sympy/sympy/pull/31132",
+  "title": "algebras: fix Quaternion.from_rotation_matrix for 180-degree rotations",
+  "merged": "2026-11-16T19:09:44Z",
+  "merge_sha": "8261008e1c6188c346ba557ed37b45f78bf761a5",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/31130"
+  ],
+  "issue_titles": [
+   "algebras: Quaternion.from_rotation_matrix returns zero quaternion for 180-degree rotations"
+  ],
+  "labels": [
+   "algebras"
+  ],
+  "n_src": 1,
+  "src_lines": 30,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/algebras/quaternion.py"
+  ],
+  "tests": [
+   "sympy/algebras/tests/test_quaternion.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31090,
+  "url": "https://github.com/sympy/sympy/pull/31090",
+  "title": "raise TypeError for non-Number Expr initial guess in nsolve",
+  "merged": "2026-11-15T19:03:48Z",
+  "merge_sha": "0f6197ee72b661b9c3efbcfdcc109dbf750b30ef",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/31039"
+  ],
+  "issue_titles": [
+   "`nsolve(sin(x), x, pi)`"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 9,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/solvers/solvers.py"
+  ],
+  "tests": [
+   "sympy/solvers/tests/test_numeric.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31012,
+  "url": "https://github.com/sympy/sympy/pull/31012",
+  "title": "fix: keep the function argument in elementwise derivative rules",
+  "merged": "2026-11-09T20:03:24Z",
+  "merge_sha": "1eb78783576c1b7e4d4a8539bfd9d60dfc773daf",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 2,
+  "src_lines": 10,
+  "n_test": 2,
+  "files_total": 5,
+  "src": [
+   "sympy/matrices/expressions/applyfunc.py",
+   "sympy/tensor/array/expressions/array_expressions.py"
+  ],
+  "tests": [
+   "sympy/matrices/expressions/tests/test_applyfunc.py",
+   "sympy/tensor/array/expressions/tests/test_arrayexpr_derivatives.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31077,
+  "url": "https://github.com/sympy/sympy/pull/31077",
+  "title": "fix(matrices): refine unitary matrices to Adjoint and simplify products",
+  "merged": "2026-11-15T13:06:20Z",
+  "merge_sha": "530b96df17237dbdb81fb08aa734e82b18122873",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 3,
+  "src_lines": 32,
+  "n_test": 3,
+  "files_total": 6,
+  "src": [
+   "sympy/assumptions/handlers/matrices.py",
+   "sympy/matrices/expressions/inverse.py",
+   "sympy/matrices/expressions/matmul.py"
+  ],
+  "tests": [
+   "sympy/assumptions/tests/test_matrices.py",
+   "sympy/matrices/expressions/tests/test_inverse.py",
+   "sympy/matrices/expressions/tests/test_matmul.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31087,
+  "url": "https://github.com/sympy/sympy/pull/31087",
+  "title": "Fix Subs symbol handling for derivatives with composite arguments",
+  "merged": "2026-11-15T06:54:00Z",
+  "merge_sha": "d41110f35552d6eae4dae7206cb692d992f17ffa",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/29714"
+  ],
+  "issue_titles": [
+   "Derivative of function with composite arguments creates non-Dummy symbols with expression names"
+  ],
+  "labels": [
+   "core"
+  ],
+  "n_src": 1,
+  "src_lines": 19,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/core/function.py"
+  ],
+  "tests": [
+   "sympy/core/tests/test_function.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31105,
+  "url": "https://github.com/sympy/sympy/pull/31105",
+  "title": "Fix PolificationFailed in trigsimp groebner",
+  "merged": "2026-11-15T02:18:39Z",
+  "merge_sha": "bad9365d788889cdf450cd9a24a734004b876e2b",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/31083"
+  ],
+  "issue_titles": [
+   "trigsimp with method='groebner' or 'combined' raises PolificationFailed for y + sin(x)**2 + cos(x)**2"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 5,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "sympy/simplify/trigsimp.py"
+  ],
+  "tests": [
+   "sympy/simplify/tests/test_trigsimp.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31060,
+  "url": "https://github.com/sympy/sympy/pull/31060",
+  "title": "Fix missing parentheses around modulo divisors in pretty printing",
+  "merged": "2026-11-13T15:14:26Z",
+  "merge_sha": "a793dbedf35927bfbf6249c199c3f12ff81b8d8d",
+  "issues": [
+   "https://github.com/sympy/sympy/issues/23912"
+  ],
+  "issue_titles": [
+   "Modulo parenthesization"
+  ],
+  "labels": [
+   "printing"
+  ],
+  "n_src": 1,
+  "src_lines": 5,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/printing/pretty/pretty.py"
+  ],
+  "tests": [
+   "sympy/printing/pretty/tests/test_pretty.py"
+  ]
+ },
+ {
+  "repo": "sympy/sympy",
+  "stars": 15171,
+  "pr": 31010,
+  "url": "https://github.com/sympy/sympy/pull/31010",
+  "title": "matrices: fix trace evaluation and is_square for MatrixUnit",
+  "merged": "2026-11-12T15:09:49Z",
+  "merge_sha": "8b8ab203b6d54ae8a751eebf20c5273213dcdac7",
+  "issues": [],
+  "issue_titles": [],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 10,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "sympy/matrices/expressions/special.py"
+  ],
+  "tests": [
+   "sympy/matrices/expressions/tests/test_special.py"
+  ]
+ }
+]

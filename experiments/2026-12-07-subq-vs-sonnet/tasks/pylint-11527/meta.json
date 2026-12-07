@@ -1,0 +1,123 @@
+{
+ "spec": {
+  "id": "pylint-11527",
+  "repo": "pylint-dev/pylint",
+  "pr": 11527,
+  "issue": 10847,
+  "merge": "13972382d7",
+  "tests": [
+   "tests/functional/u/used/used_before_assignment_type_annotations.py",
+   "tests/functional/u/used/used_before_assignment_type_annotations.txt"
+  ],
+  "targets": [
+   "tests/test_functional.py"
+  ],
+  "pytest_args": [
+   "-k",
+   "used_before_assignment"
+  ],
+  "install": "pip install --no-cache-dir -e . pytest"
+ },
+ "merge": "13972382d73b606509672bf30bba16e9842ab01b",
+ "base": "05ccf090d7180d3620eb6cb3ecf2df5aa1a3ec95",
+ "changed": [
+  "doc/whatsnew/fragments/10847.false_negative",
+  "pylint/checkers/variables.py",
+  "tests/functional/u/used/used_before_assignment_type_annotations.py",
+  "tests/functional/u/used/used_before_assignment_type_annotations.txt"
+ ],
+ "src": [
+  "doc/whatsnew/fragments/10847.false_negative",
+  "pylint/checkers/variables.py"
+ ],
+ "hidden": [
+  "tests/functional/u/used/used_before_assignment_type_annotations.py",
+  "tests/functional/u/used/used_before_assignment_type_annotations.txt"
+ ],
+ "dropped": [],
+ "build_secs": 38.8,
+ "prep_secs": 5.2,
+ "validation": {
+  "f2p": [
+   "tests.test_functional::test_functional[used_before_assignment_type_annotations]"
+  ],
+  "p2p": [
+   "tests.test_functional::test_functional[used_before_assignment]",
+   "tests.test_functional::test_functional[used_before_assignment_488]",
+   "tests.test_functional::test_functional[used_before_assignment_class_nested_under_function]",
+   "tests.test_functional::test_functional[used_before_assignment_comprehension_homonyms]",
+   "tests.test_functional::test_functional[used_before_assignment_conditional]",
+   "tests.test_functional::test_functional[used_before_assignment_else_continue]",
+   "tests.test_functional::test_functional[used_before_assignment_else_return]",
+   "tests.test_functional::test_functional[used_before_assignment_except_handler_for_try_with_return]",
+   "tests.test_functional::test_functional[used_before_assignment_except_handler_for_try_with_return_py38]",
+   "tests.test_functional::test_functional[used_before_assignment_issue1081]",
+   "tests.test_functional::test_functional[used_before_assignment_issue2615]",
+   "tests.test_functional::test_functional[used_before_assignment_issue4761]",
+   "tests.test_functional::test_functional[used_before_assignment_issue626]",
+   "tests.test_functional::test_functional[used_before_assignment_issue853]",
+   "tests.test_functional::test_functional[used_before_assignment_issue85]",
+   "tests.test_functional::test_functional[used_before_assignment_nonlocal]",
+   "tests.test_functional::test_functional[used_before_assignment_postponed_evaluation]",
+   "tests.test_functional::test_functional[used_before_assignment_py312]",
+   "tests.test_functional::test_functional[used_before_assignment_py37]",
+   "tests.test_functional::test_functional[used_before_assignment_scoping]",
+   "tests.test_functional::test_functional[used_before_assignment_ternary]",
+   "tests.test_functional::test_functional[used_before_assignment_typing]"
+  ],
+  "broken_by_gold": [],
+  "flaky": [],
+  "runs": [
+   {
+    "rc": 1,
+    "secs": 5.1,
+    "tail": "times 1)\n\npylint/testutils/lint_module_test.py:145: AssertionError\n________________ test_functional[used_before_assignment_py311] _________________\n\nself = <pylint.testutils.lint_module_test.LintModuleTest object at 0xeabddbc025a0>\n\n    def runTest(self) -> None:\n>       self._runTest()\nE       AssertionError: Wrong message(s) raised for \"used_before_assignment_py311.py\":\nE       \nE       Unexpected in testdata:\nE          9: import-error (times 1)\n\npylint/testutils/lint_module_test.py:145: AssertionError\n___________ test_functional[used_before_assignment_type_annotations] ___________\n\nself = <pylint.testutils.lint_module_test.LintModuleTest object at 0xeabddb834f20>\n\n    def runTest(self) -> None:\n>       self._runTest()\nE       AssertionError: Wrong message(s) raised for \"used_before_assignment_type_annotations.py\":\nE       \nE       Expected in testdata:\nE        121: used-before-assignment (times 1)\nE        142: used-before-assignment (times 1)\nE        151: used-before-assignment (times 1)\nE        213: used-before-assignment (times 1)\n\npylint/testutils/lint_module_test.py:145: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_functional.py::test_functional[used_before_assignment_py310]\nFAILED tests/test_functional.py::test_functional[used_before_assignment_py311]\nFAILED tests/test_functional.py::test_functional[used_before_assignment_type_annotations]\n3 failed, 22 passed, 2 skipped, 956 deselected in 2.44s\n"
+   },
+   {
+    "rc": 1,
+    "secs": 7.2,
+    "tail": "times 1)\n\npylint/testutils/lint_module_test.py:145: AssertionError\n________________ test_functional[used_before_assignment_py311] _________________\n\nself = <pylint.testutils.lint_module_test.LintModuleTest object at 0xe1932f6625a0>\n\n    def runTest(self) -> None:\n>       self._runTest()\nE       AssertionError: Wrong message(s) raised for \"used_before_assignment_py311.py\":\nE       \nE       Unexpected in testdata:\nE          9: import-error (times 1)\n\npylint/testutils/lint_module_test.py:145: AssertionError\n___________ test_functional[used_before_assignment_type_annotations] ___________\n\nself = <pylint.testutils.lint_module_test.LintModuleTest object at 0xe1932f291070>\n\n    def runTest(self) -> None:\n>       self._runTest()\nE       AssertionError: Wrong message(s) raised for \"used_before_assignment_type_annotations.py\":\nE       \nE       Expected in testdata:\nE        121: used-before-assignment (times 1)\nE        142: used-before-assignment (times 1)\nE        151: used-before-assignment (times 1)\nE        213: used-before-assignment (times 1)\n\npylint/testutils/lint_module_test.py:145: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_functional.py::test_functional[used_before_assignment_py310]\nFAILED tests/test_functional.py::test_functional[used_before_assignment_py311]\nFAILED tests/test_functional.py::test_functional[used_before_assignment_type_annotations]\n3 failed, 22 passed, 2 skipped, 956 deselected in 3.75s\n"
+   },
+   {
+    "rc": 1,
+    "secs": 4.7,
+    "tail": ".................FF.s.....s                                              [100%]\n=================================== FAILURES ===================================\n________________ test_functional[used_before_assignment_py310] _________________\n\nself = <pylint.testutils.lint_module_test.LintModuleTest object at 0xf44f79cae330>\n\n    def runTest(self) -> None:\n>       self._runTest()\nE       AssertionError: Wrong message(s) raised for \"used_before_assignment_py310.py\":\nE       \nE       Unexpected in testdata:\nE         19: import-error (times 1)\n\npylint/testutils/lint_module_test.py:145: AssertionError\n________________ test_functional[used_before_assignment_py311] _________________\n\nself = <pylint.testutils.lint_module_test.LintModuleTest object at 0xf44f793d67b0>\n\n    def runTest(self) -> None:\n>       self._runTest()\nE       AssertionError: Wrong message(s) raised for \"used_before_assignment_py311.py\":\nE       \nE       Unexpected in testdata:\nE          9: import-error (times 1)\n\npylint/testutils/lint_module_test.py:145: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_functional.py::test_functional[used_before_assignment_py310]\nFAILED tests/test_functional.py::test_functional[used_before_assignment_py311]\n2 failed, 23 passed, 2 skipped, 956 deselected in 1.96s\n"
+   },
+   {
+    "rc": 1,
+    "secs": 4.7,
+    "tail": ".................FF.s.....s                                              [100%]\n=================================== FAILURES ===================================\n________________ test_functional[used_before_assignment_py310] _________________\n\nself = <pylint.testutils.lint_module_test.LintModuleTest object at 0xef80d28a1fa0>\n\n    def runTest(self) -> None:\n>       self._runTest()\nE       AssertionError: Wrong message(s) raised for \"used_before_assignment_py310.py\":\nE       \nE       Unexpected in testdata:\nE         19: import-error (times 1)\n\npylint/testutils/lint_module_test.py:145: AssertionError\n________________ test_functional[used_before_assignment_py311] _________________\n\nself = <pylint.testutils.lint_module_test.LintModuleTest object at 0xef80d20d66f0>\n\n    def runTest(self) -> None:\n>       self._runTest()\nE       AssertionError: Wrong message(s) raised for \"used_before_assignment_py311.py\":\nE       \nE       Unexpected in testdata:\nE          9: import-error (times 1)\n\npylint/testutils/lint_module_test.py:145: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_functional.py::test_functional[used_before_assignment_py310]\nFAILED tests/test_functional.py::test_functional[used_before_assignment_py311]\n2 failed, 23 passed, 2 skipped, 956 deselected in 2.15s\n"
+   }
+  ],
+  "counts": {
+   "A1": {
+    "passed": 22,
+    "failed": 3,
+    "error": 0,
+    "skipped": 2
+   },
+   "A2": {
+    "passed": 22,
+    "failed": 3,
+    "error": 0,
+    "skipped": 2
+   },
+   "B1": {
+    "passed": 23,
+    "failed": 2,
+    "error": 0,
+    "skipped": 2
+   },
+   "B2": {
+    "passed": 23,
+    "failed": 2,
+    "error": 0,
+    "skipped": 2
+   }
+  }
+ },
+ "valid": true,
+ "total_setup_secs": 73.2,
+ "pr_url": "https://github.com/pylint-dev/pylint/pull/11527",
+ "issue_url": "https://github.com/pylint-dev/pylint/issues/10847"
+}

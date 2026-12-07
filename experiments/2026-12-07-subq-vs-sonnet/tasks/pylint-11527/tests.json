@@ -1,0 +1,40 @@
+{
+ "targets": [
+  "tests/test_functional.py"
+ ],
+ "hidden_files": [
+  "tests/functional/u/used/used_before_assignment_type_annotations.py",
+  "tests/functional/u/used/used_before_assignment_type_annotations.txt"
+ ],
+ "pytest_args": [
+  "-k",
+  "used_before_assignment"
+ ],
+ "fail_to_pass": [
+  "tests.test_functional::test_functional[used_before_assignment_type_annotations]"
+ ],
+ "pass_to_pass": [
+  "tests.test_functional::test_functional[used_before_assignment]",
+  "tests.test_functional::test_functional[used_before_assignment_488]",
+  "tests.test_functional::test_functional[used_before_assignment_class_nested_under_function]",
+  "tests.test_functional::test_functional[used_before_assignment_comprehension_homonyms]",
+  "tests.test_functional::test_functional[used_before_assignment_conditional]",
+  "tests.test_functional::test_functional[used_before_assignment_else_continue]",
+  "tests.test_functional::test_functional[used_before_assignment_else_return]",
+  "tests.test_functional::test_functional[used_before_assignment_except_handler_for_try_with_return]",
+  "tests.test_functional::test_functional[used_before_assignment_except_handler_for_try_with_return_py38]",
+  "tests.test_functional::test_functional[used_before_assignment_issue1081]",
+  "tests.test_functional::test_functional[used_before_assignment_issue2615]",
+  "tests.test_functional::test_functional[used_before_assignment_issue4761]",
+  "tests.test_functional::test_functional[used_before_assignment_issue626]",
+  "tests.test_functional::test_functional[used_before_assignment_issue853]",
+  "tests.test_functional::test_functional[used_before_assignment_issue85]",
+  "tests.test_functional::test_functional[used_before_assignment_nonlocal]",
+  "tests.test_functional::test_functional[used_before_assignment_postponed_evaluation]",
+  "tests.test_functional::test_functional[used_before_assignment_py312]",
+  "tests.test_functional::test_functional[used_before_assignment_py37]",
+  "tests.test_functional::test_functional[used_before_assignment_scoping]",
+  "tests.test_functional::test_functional[used_before_assignment_ternary]",
+  "tests.test_functional::test_functional[used_before_assignment_typing]"
+ ]
+}

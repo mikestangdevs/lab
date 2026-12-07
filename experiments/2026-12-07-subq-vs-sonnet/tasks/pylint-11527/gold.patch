@@ -1,0 +1,69 @@
+diff --git a/doc/whatsnew/fragments/10847.false_negative b/doc/whatsnew/fragments/10847.false_negative
+new file mode 100644
+index 000000000..6878f02cf
+--- /dev/null
++++ b/doc/whatsnew/fragments/10847.false_negative
+@@ -0,0 +1,4 @@
++Report ``used-before-assignment`` when a bare type annotation masks assignments
++that may not execute in ``try``, ``except``, or ``finally`` control flow.
++
++Closes #10847
+diff --git a/pylint/checkers/variables.py b/pylint/checkers/variables.py
+index 7f36a3548..1652e8520 100644
+--- a/pylint/checkers/variables.py
++++ b/pylint/checkers/variables.py
+@@ -620,9 +620,13 @@ scope_type : {self.scope_type}
+                 or n.statement().parent_of(node)
+             ]
+ 
++        uncertain_nodes_from_if = []
++        uncertain_nodes_from_try = []
++
+         # Filter out assignments guarded by always false conditions
+         if found_nodes:
+             uncertain_nodes = self._uncertain_nodes_if_tests(found_nodes, node)
++            uncertain_nodes_from_if = uncertain_nodes
+             self.consumed_uncertain[node.name] += uncertain_nodes
+             uncertain_nodes_set = set(uncertain_nodes)
+             found_nodes = [n for n in found_nodes if n not in uncertain_nodes_set]
+@@ -634,6 +638,7 @@ scope_type : {self.scope_type}
+                 found_nodes, node, node_statement
+             )
+             self.consumed_uncertain[node.name] += uncertain_nodes
++            uncertain_nodes_from_try.extend(uncertain_nodes)
+             uncertain_nodes_set = set(uncertain_nodes)
+             found_nodes = [n for n in found_nodes if n not in uncertain_nodes_set]
+ 
+@@ -646,6 +651,7 @@ scope_type : {self.scope_type}
+                 )
+             )
+             self.consumed_uncertain[node.name] += uncertain_nodes
++            uncertain_nodes_from_try.extend(uncertain_nodes)
+             uncertain_nodes_set = set(uncertain_nodes)
+             found_nodes = [n for n in found_nodes if n not in uncertain_nodes_set]
+ 
+@@ -658,9 +664,24 @@ scope_type : {self.scope_type}
+                 )
+             )
+             self.consumed_uncertain[node.name] += uncertain_nodes
++            uncertain_nodes_from_try.extend(uncertain_nodes)
+             uncertain_nodes_set = set(uncertain_nodes)
+             found_nodes = [n for n in found_nodes if n not in uncertain_nodes_set]
+ 
++        # A bare annotation does not supply a value when all assignments may
++        # fail in try/except control flow. Preserve existing if/elif inference.
++        if (
++            uncertain_nodes_from_try
++            and not uncertain_nodes_from_if
++            and found_nodes
++            and all(
++                isinstance(n.parent, nodes.AnnAssign) and n.parent.value is None
++                for n in found_nodes
++            )
++        ):
++            self.consumed_uncertain[node.name] += found_nodes
++            found_nodes = []
++
+         return found_nodes
+ 
+     def _inferred_to_define_name_raise_or_return(

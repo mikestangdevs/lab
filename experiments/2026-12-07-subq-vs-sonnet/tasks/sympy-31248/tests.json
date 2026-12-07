@@ -1,0 +1,23 @@
+{
+ "targets": [
+  "sympy/matrices/tests/test_matrixbase.py"
+ ],
+ "hidden_files": [
+  "sympy/matrices/tests/test_matrixbase.py"
+ ],
+ "pytest_args": [
+  "-k",
+  "pinv or inv"
+ ],
+ "fail_to_pass": [
+  "sympy.matrices.tests.test_matrixbase::test_pinv_diagonalization_repeated_eigenvalues"
+ ],
+ "pass_to_pass": [
+  "sympy.matrices.tests.test_matrixbase::test_inv_block",
+  "sympy.matrices.tests.test_matrixbase::test_inv_iszerofunc",
+  "sympy.matrices.tests.test_matrixbase::test_inverse",
+  "sympy.matrices.tests.test_matrixbase::test_inverse_symbolic_float_issue_26821",
+  "sympy.matrices.tests.test_matrixbase::test_invertible_check",
+  "sympy.matrices.tests.test_matrixbase::test_pinv"
+ ]
+}
