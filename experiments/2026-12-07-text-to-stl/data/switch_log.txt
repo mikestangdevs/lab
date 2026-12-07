@@ -1,0 +1,5 @@
+12-07 15:52:37 SAFE MOMENT: sonnet duck-charger#1 98s ok; deepseek duo-gameboy#1 2s ok
+12-07 15:52:37 old runner pid 2331628 gone=True
+12-07 15:52:37 docker kill lab-cad-sonnet-duck-charger-1: rc=1
+12-07 15:52:37 docker kill lab-cad-deepseek-duo-gameboy-1: rc=1
+12-07 15:52:37 started lanes runner in tmux cadrunA: sonnet=3 deepseek=3
