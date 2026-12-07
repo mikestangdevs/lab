@@ -150,6 +150,7 @@ Computed by `scripts/cost_subq.py`; the output is in `data/cost_subq.json`.
 - `data/runs/<arm>/<task>/<rep>/`: result.json, agent.diff, grade output, timestamps, and gzipped agent logs.
 - `data/egress-*.jsonl.gz`
 - `data/run_sv.log`
+- `images/subq-vs-sonnet-poster-{1x1,16x9}.png`: typographic poster (their claim "20x cheaper per token" vs our 11x median output tokens; 13/30 vs 12/30; per-fix range), made by `scripts/viz-poster/mkposter.py`, which asserts every number against `data/results.json` and `data/cost_subq.json`.
 - `images/subq-vs-sonnet-grid-v2-{1x1,16x9}.png`: per-bug grid answering the "20x cheaper" claim with list-price cost per fix, made by `scripts/viz-grid/mkgrid_v2.py`; no speed numbers.
 - `images/subq-vs-sonnet-grid-{1x1,16x9}.png`: per-bug results grid (3 tries per contender, hung runs marked), made by `scripts/viz-grid/mkgrid.py`, which asserts every number against `data/results.json`.
 - `images/subq-vs-sonnet-scatter-{1x1,16x9}.png`: speed-vs-fixes scatter, made by `scripts/viz-scatter/mkscatter.py` from `data/results.json`.
