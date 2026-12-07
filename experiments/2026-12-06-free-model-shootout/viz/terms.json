@@ -1,0 +1,232 @@
+[
+  {
+    "id": "pass",
+    "caption": "Tinsel Alpha on t3_csv_quotes (run 1): PASS, hidden 16/16",
+    "command": "opencode run -m opencode/tinsel-alpha-free   # t3_csv_quotes run 1",
+    "cwd": "runs/tinsel/t3_csv_quotes/1/work  \u00b7  started 2026-12-06T17:22:37-06:00  \u00b7  wall 58.1 s",
+    "lines": [
+      {
+        "text": "agent: Fixing your CSV parser to handle quoted fields.",
+        "stream": "info"
+      },
+      {
+        "text": "[read] /work"
+      },
+      {
+        "text": "[read] /work/csvparse.py"
+      },
+      {
+        "text": "[read] /work/tests/test_visible.py"
+      },
+      {
+        "text": "[write] /work/csvparse.py"
+      },
+      {
+        "text": "$ python -m pytest -q && python - << 'PY'   \u2026 (+62 lines)"
+      },
+      {
+        "text": "  .                                                                        [100%]"
+      },
+      {
+        "text": "  1 passed in 0.01s"
+      },
+      {
+        "text": "  OK 'name,quote\\r\\n\"Smith, J\",\"He said \"\"hi\"\"\"\\n' -> [['name', 'quote'], ['Smith, J', 'He said \"hi\"']] expected [['name', 'quote'], ['Smith, J', 'He said \"hi\"']]"
+      },
+      {
+        "text": "  OK '' -> [] expected []"
+      },
+      {
+        "text": "  OK 'a,b\\n1,2\\n' -> [['a', 'b'], ['1', '2']] expected [['a', 'b'], ['1', '2']]"
+      },
+      {
+        "text": "  OK 'a,b' -> [['a', 'b']] expected [['a', 'b']]"
+      },
+      {
+        "text": "  \u2026 (41 more lines)"
+      },
+      {
+        "text": "agent: Parser rewritten and visible tests pass.",
+        "stream": "info"
+      },
+      {
+        "text": "",
+        "stream": "info"
+      },
+      {
+        "text": "\u2500\u2500 grader (fresh container, no network): python -m pytest -q tests _hidden \u2500\u2500",
+        "stream": "info"
+      },
+      {
+        "text": ".................                                                        [100%]",
+        "stream": "stdout"
+      },
+      {
+        "text": "17 passed in 0.02s",
+        "stream": "stdout"
+      }
+    ],
+    "status": "success",
+    "exitCode": 0,
+    "durationMs": 58104
+  },
+  {
+    "id": "fail",
+    "caption": "DeepSeek V4.1 Flash on t5_mutable_default (run 1): FAIL, hidden 4/6",
+    "command": "opencode run -m labgw/DeepSeek-V4.1-Flash-1017   # t5_mutable_default run 1",
+    "cwd": "runs/deepseek/t5_mutable_default/1/work  \u00b7  started 2026-12-06T17:23:05-06:00  \u00b7  wall 8.3 s",
+    "lines": [
+      {
+        "text": "$ ls -la /work && find /work -maxdepth 3 -type f | head -50"
+      },
+      {
+        "text": "  total 24"
+      },
+      {
+        "text": "  drwxr-xr-x 3 1003 1003 4096 Dec  6 23:16 ."
+      },
+      {
+        "text": "  drwxr-xr-x 1 root root 4096 Dec  6 23:23 .."
+      },
+      {
+        "text": "  -rw-r--r-- 1 1003 1003 1146 Dec  6 23:15 TASK.md"
+      },
+      {
+        "text": "  -rw-r--r-- 1 1003 1003  546 Dec  6 23:15 inventory.py"
+      },
+      {
+        "text": "  -rw-r--r-- 1 1003 1003   24 Dec  6 23:16 pytest.ini"
+      },
+      {
+        "text": "  \u2026 (5 more lines)"
+      },
+      {
+        "text": "[read] /work/inventory.py"
+      },
+      {
+        "text": "[read] /work/tests/test_visible.py"
+      },
+      {
+        "text": "[read] /work/TASK.md"
+      },
+      {
+        "text": "[write] /work/inventory.py"
+      },
+      {
+        "text": "$ python -m pytest -q"
+      },
+      {
+        "text": "  .                                                                        [100%]"
+      },
+      {
+        "text": "  1 passed in 0.01s"
+      },
+      {
+        "text": "agent: Fixed `inventory.py`:",
+        "stream": "info"
+      },
+      {
+        "text": "agent: - `Basket` copies incoming `items` and creates a fresh list by default.",
+        "stream": "info"
+      },
+      {
+        "text": "agent: - `tag` copies `tags`, never mutates caller input, and returns the new list.",
+        "stream": "info"
+      },
+      {
+        "text": "agent: \u2026 (3 more lines)",
+        "stream": "info"
+      },
+      {
+        "text": "",
+        "stream": "info"
+      },
+      {
+        "text": "\u2500\u2500 grader (fresh container, no network): python -m pytest -q tests _hidden \u2500\u2500",
+        "stream": "info"
+      },
+      {
+        "text": "E       TypeError: list indices must be integers or slices, not str",
+        "stream": "stderr"
+      },
+      {
+        "text": "_hidden/test_hidden.py:29: TypeError",
+        "stream": "stderr"
+      },
+      {
+        "text": "________________________ test_tag_does_not_mutate_given ________________________",
+        "stream": "stdout"
+      },
+      {
+        "text": "    def test_tag_does_not_mutate_given():",
+        "stream": "stdout"
+      },
+      {
+        "text": "        given = [\"a\"]",
+        "stream": "stdout"
+      },
+      {
+        "text": "        out = tag({\"id\": \"b\"}, given)",
+        "stream": "stdout"
+      },
+      {
+        "text": ">       assert out[\"tags\"] == [\"a\", \"b\"]",
+        "stream": "stdout"
+      },
+      {
+        "text": "               ^^^^^^^^^^^",
+        "stream": "stdout"
+      },
+      {
+        "text": "E       TypeError: list indices must be integers or slices, not str",
+        "stream": "stderr"
+      },
+      {
+        "text": "_hidden/test_hidden.py:36: TypeError",
+        "stream": "stderr"
+      },
+      {
+        "text": "=========================== short test summary info ============================",
+        "stream": "stdout"
+      },
+      {
+        "text": "FAILED _hidden/test_hidden.py::test_tag_default_fresh_each_call - TypeError: ...",
+        "stream": "stderr"
+      },
+      {
+        "text": "FAILED _hidden/test_hidden.py::test_tag_does_not_mutate_given - TypeError: li...",
+        "stream": "stderr"
+      },
+      {
+        "text": "2 failed, 5 passed in 0.02s",
+        "stream": "stderr"
+      }
+    ],
+    "status": "failed",
+    "exitCode": 1,
+    "durationMs": 8325
+  },
+  {
+    "id": "scoreboard",
+    "caption": "Final scoreboard: 72 graded runs (pilots excluded)",
+    "command": "python3 scripts/scoreboard.py",
+    "cwd": "~/lab/experiments/2026-12-06-free-model-shootout/scripts  \u00b7  graded 2026-12-06 ~18:00 CT",
+    "lines": [
+      {
+        "text": "arm       harness        passed   pass %  median s  wrong  t/o  429  crash"
+      },
+      {
+        "text": "tinsel    opencode        24/24   100.0%      85.3      0    0    0      0"
+      },
+      {
+        "text": "deepseek  opencode        20/24    83.3%      50.8      4    0    0      0"
+      },
+      {
+        "text": "opus      claude          24/24   100.0%      17.9      0    0    0      0"
+      }
+    ],
+    "status": "success",
+    "exitCode": 0,
+    "durationMs": 32
+  }
+]

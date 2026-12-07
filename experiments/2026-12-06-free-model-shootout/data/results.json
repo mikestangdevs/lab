@@ -1,0 +1,1183 @@
+{
+  "tasks": [
+    "t1_paginate",
+    "t2_parse_duration",
+    "t3_csv_quotes",
+    "t4_lru_ttl",
+    "t5_mutable_default",
+    "t6_slugify",
+    "t7_n_plus_one",
+    "t8_argparse_flag"
+  ],
+  "arms": [
+    {
+      "id": "tinsel",
+      "label": "Tinsel Alpha (free) \u00b7 OpenCode",
+      "harness": "opencode",
+      "model_ids": [
+        "opencode/tinsel-alpha-free"
+      ],
+      "total": 24,
+      "passes": 24,
+      "pass_rate": 1.0,
+      "median_wall_s": 85.2875,
+      "total_wall_s": 2300.552,
+      "median_steps": 7.0,
+      "median_tool_calls": 8.0,
+      "median_tokens_in": 20198.5,
+      "median_tokens_out": 1115.5,
+      "total_tokens_in": 565380,
+      "total_tokens_out": 29598,
+      "outcomes": {
+        "pass": 24,
+        "wrong": 0,
+        "timeout": 0,
+        "rate_limit": 0,
+        "crash": 0
+      },
+      "per_task": {
+        "t1_paginate": 3,
+        "t2_parse_duration": 3,
+        "t3_csv_quotes": 3,
+        "t4_lru_ttl": 3,
+        "t5_mutable_default": 3,
+        "t6_slugify": 3,
+        "t7_n_plus_one": 3,
+        "t8_argparse_flag": 3
+      },
+      "per_task_n": {
+        "t1_paginate": 3,
+        "t2_parse_duration": 3,
+        "t3_csv_quotes": 3,
+        "t4_lru_ttl": 3,
+        "t5_mutable_default": 3,
+        "t6_slugify": 3,
+        "t7_n_plus_one": 3,
+        "t8_argparse_flag": 3
+      },
+      "first_start_ct": "2026-12-06T17:20:13-06:00",
+      "last_end_ct": "2026-12-06T17:58:33-06:00",
+      "runs": [
+        {
+          "task": "t1_paginate",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 55.861,
+          "steps": 6,
+          "hidden": {
+            "passed": 12,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t2_parse_duration",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 88.432,
+          "steps": 7,
+          "hidden": {
+            "passed": 32,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t3_csv_quotes",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 58.104,
+          "steps": 5,
+          "hidden": {
+            "passed": 16,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t4_lru_ttl",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 128.056,
+          "steps": 9,
+          "hidden": {
+            "passed": 17,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t5_mutable_default",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 142.872,
+          "steps": 7,
+          "hidden": {
+            "passed": 6,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t6_slugify",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 83.519,
+          "steps": 8,
+          "hidden": {
+            "passed": 28,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t7_n_plus_one",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 93.964,
+          "steps": 8,
+          "hidden": {
+            "passed": 7,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t8_argparse_flag",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 65.902,
+          "steps": 7,
+          "hidden": {
+            "passed": 11,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t1_paginate",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 61.72,
+          "steps": 6,
+          "hidden": {
+            "passed": 12,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t2_parse_duration",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 103.273,
+          "steps": 7,
+          "hidden": {
+            "passed": 32,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t3_csv_quotes",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 69.406,
+          "steps": 5,
+          "hidden": {
+            "passed": 16,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t4_lru_ttl",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 87.424,
+          "steps": 6,
+          "hidden": {
+            "passed": 17,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t5_mutable_default",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 87.056,
+          "steps": 5,
+          "hidden": {
+            "passed": 6,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t6_slugify",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 122.051,
+          "steps": 6,
+          "hidden": {
+            "passed": 28,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t7_n_plus_one",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 231.99,
+          "steps": 13,
+          "hidden": {
+            "passed": 7,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t8_argparse_flag",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 70.948,
+          "steps": 9,
+          "hidden": {
+            "passed": 11,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t1_paginate",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 52.869,
+          "steps": 7,
+          "hidden": {
+            "passed": 12,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t2_parse_duration",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 62.477,
+          "steps": 8,
+          "hidden": {
+            "passed": 32,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t3_csv_quotes",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 87.407,
+          "steps": 5,
+          "hidden": {
+            "passed": 16,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t4_lru_ttl",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 64.605,
+          "steps": 6,
+          "hidden": {
+            "passed": 17,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t5_mutable_default",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 80.167,
+          "steps": 12,
+          "hidden": {
+            "passed": 6,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t6_slugify",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 68.235,
+          "steps": 10,
+          "hidden": {
+            "passed": 28,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t7_n_plus_one",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 170.647,
+          "steps": 14,
+          "hidden": {
+            "passed": 7,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t8_argparse_flag",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 163.567,
+          "steps": 7,
+          "hidden": {
+            "passed": 11,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek V4.1 Flash \u00b7 OpenCode",
+      "harness": "opencode",
+      "model_ids": [
+        "labgw/DeepSeek-V4.1-Flash-1017"
+      ],
+      "total": 24,
+      "passes": 20,
+      "pass_rate": 0.8333333333333334,
+      "median_wall_s": 50.8305,
+      "total_wall_s": 808.639,
+      "median_steps": 5.0,
+      "median_tool_calls": 6.0,
+      "median_tokens_in": 44024.0,
+      "median_tokens_out": 1846.0,
+      "total_tokens_in": 1212568,
+      "total_tokens_out": 55653,
+      "outcomes": {
+        "pass": 20,
+        "wrong": 4,
+        "timeout": 0,
+        "rate_limit": 0,
+        "crash": 0
+      },
+      "per_task": {
+        "t1_paginate": 3,
+        "t2_parse_duration": 3,
+        "t3_csv_quotes": 2,
+        "t4_lru_ttl": 3,
+        "t5_mutable_default": 0,
+        "t6_slugify": 3,
+        "t7_n_plus_one": 3,
+        "t8_argparse_flag": 3
+      },
+      "per_task_n": {
+        "t1_paginate": 3,
+        "t2_parse_duration": 3,
+        "t3_csv_quotes": 3,
+        "t4_lru_ttl": 3,
+        "t5_mutable_default": 3,
+        "t6_slugify": 3,
+        "t7_n_plus_one": 3,
+        "t8_argparse_flag": 3
+      },
+      "first_start_ct": "2026-12-06T17:20:13-06:00",
+      "last_end_ct": "2026-12-06T17:33:41-06:00",
+      "runs": [
+        {
+          "task": "t1_paginate",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 5.423,
+          "steps": 4,
+          "hidden": {
+            "passed": 12,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t2_parse_duration",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 58.478,
+          "steps": 6,
+          "hidden": {
+            "passed": 32,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t3_csv_quotes",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 54.992,
+          "steps": 4,
+          "hidden": {
+            "passed": 16,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t4_lru_ttl",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 53.136,
+          "steps": 4,
+          "hidden": {
+            "passed": 17,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t5_mutable_default",
+          "n": 1,
+          "outcome": "wrong",
+          "wall_s": 8.325,
+          "steps": 5,
+          "hidden": {
+            "passed": 4,
+            "failed": 2,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": [
+            "_hidden.test_hidden::test_tag_default_fresh_each_call",
+            "_hidden.test_hidden::test_tag_does_not_mutate_given"
+          ]
+        },
+        {
+          "task": "t6_slugify",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 57.888,
+          "steps": 7,
+          "hidden": {
+            "passed": 28,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t7_n_plus_one",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 50.913,
+          "steps": 6,
+          "hidden": {
+            "passed": 7,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t8_argparse_flag",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 6.558,
+          "steps": 5,
+          "hidden": {
+            "passed": 11,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t1_paginate",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 6.024,
+          "steps": 6,
+          "hidden": {
+            "passed": 12,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t2_parse_duration",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 61.748,
+          "steps": 12,
+          "hidden": {
+            "passed": 32,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t3_csv_quotes",
+          "n": 2,
+          "outcome": "wrong",
+          "wall_s": 53.933,
+          "steps": 5,
+          "hidden": {
+            "passed": 15,
+            "failed": 1,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": [
+            "_hidden.test_hidden::test_only_escaped_quotes"
+          ]
+        },
+        {
+          "task": "t4_lru_ttl",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 60.713,
+          "steps": 8,
+          "hidden": {
+            "passed": 17,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t5_mutable_default",
+          "n": 2,
+          "outcome": "wrong",
+          "wall_s": 6.107,
+          "steps": 5,
+          "hidden": {
+            "passed": 4,
+            "failed": 2,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": [
+            "_hidden.test_hidden::test_tag_default_fresh_each_call",
+            "_hidden.test_hidden::test_tag_does_not_mutate_given"
+          ]
+        },
+        {
+          "task": "t6_slugify",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 59.542,
+          "steps": 6,
+          "hidden": {
+            "passed": 28,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t7_n_plus_one",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 7.495,
+          "steps": 6,
+          "hidden": {
+            "passed": 7,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t8_argparse_flag",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 5.556,
+          "steps": 4,
+          "hidden": {
+            "passed": 11,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t1_paginate",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 4.728,
+          "steps": 4,
+          "hidden": {
+            "passed": 12,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t2_parse_duration",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 57.547,
+          "steps": 6,
+          "hidden": {
+            "passed": 32,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t3_csv_quotes",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 62.413,
+          "steps": 6,
+          "hidden": {
+            "passed": 16,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t4_lru_ttl",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 53.805,
+          "steps": 5,
+          "hidden": {
+            "passed": 17,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t5_mutable_default",
+          "n": 3,
+          "outcome": "wrong",
+          "wall_s": 6.363,
+          "steps": 5,
+          "hidden": {
+            "passed": 4,
+            "failed": 2,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": [
+            "_hidden.test_hidden::test_tag_default_fresh_each_call",
+            "_hidden.test_hidden::test_tag_does_not_mutate_given"
+          ]
+        },
+        {
+          "task": "t6_slugify",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 50.748,
+          "steps": 5,
+          "hidden": {
+            "passed": 28,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t7_n_plus_one",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 9.156,
+          "steps": 5,
+          "hidden": {
+            "passed": 7,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t8_argparse_flag",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 7.048,
+          "steps": 5,
+          "hidden": {
+            "passed": 11,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        }
+      ]
+    },
+    {
+      "id": "opus",
+      "label": "Claude Opus \u00b7 Claude Code",
+      "harness": "claude",
+      "model_ids": [
+        "claude-opus-5-5"
+      ],
+      "total": 24,
+      "passes": 24,
+      "pass_rate": 1.0,
+      "median_wall_s": 17.9375,
+      "total_wall_s": 447.34,
+      "median_steps": 3.0,
+      "median_tool_calls": 2.0,
+      "median_tokens_in": 60424.5,
+      "median_tokens_out": 1506.5,
+      "total_tokens_in": 1553907,
+      "total_tokens_out": 37988,
+      "outcomes": {
+        "pass": 24,
+        "wrong": 0,
+        "timeout": 0,
+        "rate_limit": 0,
+        "crash": 0
+      },
+      "per_task": {
+        "t1_paginate": 3,
+        "t2_parse_duration": 3,
+        "t3_csv_quotes": 3,
+        "t4_lru_ttl": 3,
+        "t5_mutable_default": 3,
+        "t6_slugify": 3,
+        "t7_n_plus_one": 3,
+        "t8_argparse_flag": 3
+      },
+      "per_task_n": {
+        "t1_paginate": 3,
+        "t2_parse_duration": 3,
+        "t3_csv_quotes": 3,
+        "t4_lru_ttl": 3,
+        "t5_mutable_default": 3,
+        "t6_slugify": 3,
+        "t7_n_plus_one": 3,
+        "t8_argparse_flag": 3
+      },
+      "first_start_ct": "2026-12-06T17:20:13-06:00",
+      "last_end_ct": "2026-12-06T17:27:40-06:00",
+      "runs": [
+        {
+          "task": "t1_paginate",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 12.649,
+          "steps": 3,
+          "hidden": {
+            "passed": 12,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t2_parse_duration",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 16.466,
+          "steps": 3,
+          "hidden": {
+            "passed": 32,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t3_csv_quotes",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 27.517,
+          "steps": 3,
+          "hidden": {
+            "passed": 16,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t4_lru_ttl",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 21.179,
+          "steps": 3,
+          "hidden": {
+            "passed": 17,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t5_mutable_default",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 21.021,
+          "steps": 4,
+          "hidden": {
+            "passed": 6,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t6_slugify",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 16.544,
+          "steps": 3,
+          "hidden": {
+            "passed": 28,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t7_n_plus_one",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 20.618,
+          "steps": 3,
+          "hidden": {
+            "passed": 7,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t8_argparse_flag",
+          "n": 1,
+          "outcome": "pass",
+          "wall_s": 16.416,
+          "steps": 3,
+          "hidden": {
+            "passed": 11,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t1_paginate",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 11.788,
+          "steps": 3,
+          "hidden": {
+            "passed": 12,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t2_parse_duration",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 16.452,
+          "steps": 3,
+          "hidden": {
+            "passed": 32,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t3_csv_quotes",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 23.33,
+          "steps": 4,
+          "hidden": {
+            "passed": 16,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t4_lru_ttl",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 19.719,
+          "steps": 3,
+          "hidden": {
+            "passed": 17,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t5_mutable_default",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 18.062,
+          "steps": 4,
+          "hidden": {
+            "passed": 6,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t6_slugify",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 17.16,
+          "steps": 3,
+          "hidden": {
+            "passed": 28,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t7_n_plus_one",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 29.098,
+          "steps": 4,
+          "hidden": {
+            "passed": 7,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t8_argparse_flag",
+          "n": 2,
+          "outcome": "pass",
+          "wall_s": 15.403,
+          "steps": 3,
+          "hidden": {
+            "passed": 11,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t1_paginate",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 11.194,
+          "steps": 3,
+          "hidden": {
+            "passed": 12,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t2_parse_duration",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 16.118,
+          "steps": 3,
+          "hidden": {
+            "passed": 32,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t3_csv_quotes",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 20.978,
+          "steps": 3,
+          "hidden": {
+            "passed": 16,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t4_lru_ttl",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 18.891,
+          "steps": 3,
+          "hidden": {
+            "passed": 17,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t5_mutable_default",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 17.603,
+          "steps": 4,
+          "hidden": {
+            "passed": 6,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t6_slugify",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 17.821,
+          "steps": 4,
+          "hidden": {
+            "passed": 28,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t7_n_plus_one",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 23.259,
+          "steps": 3,
+          "hidden": {
+            "passed": 7,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        },
+        {
+          "task": "t8_argparse_flag",
+          "n": 3,
+          "outcome": "pass",
+          "wall_s": 18.054,
+          "steps": 3,
+          "hidden": {
+            "passed": 11,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "not_passed": []
+        }
+      ]
+    }
+  ]
+}

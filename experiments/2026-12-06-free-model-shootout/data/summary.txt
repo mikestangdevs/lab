@@ -1,0 +1,22 @@
+| arm | passes | pass % | median wall (s) | total wall (s) | median steps | median tool calls | median tokens in (incl. cache) | median tokens out | wrong | timeout | rate limit | crash |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Tinsel Alpha (free) · OpenCode | 24/24 | 100.0% | 85.3 | 2300.6 | 7 | 8 | 20,198 | 1,116 | 0 | 0 | 0 | 0 |
+| DeepSeek V4.1 Flash · OpenCode | 20/24 | 83.3% | 50.8 | 808.6 | 5 | 6 | 44,024 | 1,846 | 4 | 0 | 0 | 0 |
+| Claude Opus · Claude Code | 24/24 | 100.0% | 17.9 | 447.3 | 3 | 2 | 60,424 | 1,506 | 0 | 0 | 0 | 0 |
+
+| task | tinsel | deepseek | opus |
+|---|---|---|---|
+| t1_paginate | 3/3 | 3/3 | 3/3 |
+| t2_parse_duration | 3/3 | 3/3 | 3/3 |
+| t3_csv_quotes | 3/3 | 2/3 | 3/3 |
+| t4_lru_ttl | 3/3 | 3/3 | 3/3 |
+| t5_mutable_default | 3/3 | 0/3 | 3/3 |
+| t6_slugify | 3/3 | 3/3 | 3/3 |
+| t7_n_plus_one | 3/3 | 3/3 | 3/3 |
+| t8_argparse_flag | 3/3 | 3/3 | 3/3 |
+
+Failed runs (arm, task, run, outcome, hidden passed/total, wall s, first failing tests):
+- deepseek t3_csv_quotes #2: wrong, hidden 15/16, wall 53.9, failing: test_only_escaped_quotes
+- deepseek t5_mutable_default #1: wrong, hidden 4/6, wall 8.3, failing: test_tag_default_fresh_each_call, test_tag_does_not_mutate_given
+- deepseek t5_mutable_default #2: wrong, hidden 4/6, wall 6.1, failing: test_tag_default_fresh_each_call, test_tag_does_not_mutate_given
+- deepseek t5_mutable_default #3: wrong, hidden 4/6, wall 6.4, failing: test_tag_default_fresh_each_call, test_tag_does_not_mutate_given
