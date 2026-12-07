@@ -4,6 +4,7 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@
 import { Badge } from "@/components/ui/badge";
 import { Leaderboard } from "./Leaderboard";
 import { CostCard } from "./CostCard";
+import { MythCard } from "./MythCard";
 
 type Arm = {
   arm: string; label: string; n: number; passed: number; rate: number; ci: [number, number];
@@ -209,6 +210,6 @@ export default function App() {
   const [r, setR] = useState<R | null>(null);
   useEffect(() => { fetch("/results.json").then((x) => x.json()).then(setR); }, []);
   if (!r) return null;
-  const body = view === "cost11" ? <CostCard r={r as never} wide={false} /> : view === "cost16" ? <CostCard r={r as never} wide={true} /> : view === "lb11" ? <Leaderboard r={r as never} wide={false} /> : view === "lb16" ? <Leaderboard r={r as never} wide={true} /> : <Dashboard r={r} />;
+  const body = view === "myth11" ? <MythCard r={r as never} wide={false} /> : view === "myth16" ? <MythCard r={r as never} wide={true} /> : view === "cost11" ? <CostCard r={r as never} wide={false} /> : view === "cost16" ? <CostCard r={r as never} wide={true} /> : view === "lb11" ? <Leaderboard r={r as never} wide={false} /> : view === "lb16" ? <Leaderboard r={r as never} wide={true} /> : <Dashboard r={r} />;
   return <div id="ready">{body}</div>;
 }
