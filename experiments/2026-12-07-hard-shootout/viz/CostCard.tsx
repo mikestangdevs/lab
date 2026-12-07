@@ -1,3 +1,4 @@
+import type React from "react";
 // "Cheap per token isn't cheap per fix". Arm numbers come from results.json; per-token prices are the ones the analysis used
 // (DeepSeek public list price, read 2026-12-06; Opus = the list price Claude Code's total_cost_usd is computed from).
 type Arm = { n: number; passed: number; median_wall_s: number; median_tokens: number; cost_per_fix: number; cache_est_per_fix: number };
@@ -25,12 +26,13 @@ export function CostCard({ r, wide }: { r: Record<string, Arm>; wide: boolean })
   const W = wide ? 1280 : 1024, H = wide ? 720 : 1024;
   const o = r["opus-claude"];
   const ds = ROWS.slice(1).map((x) => r[x.id]);
-  const tokX = ds.map((a) => a.median_tokens / o.median_tokens), costX = ds.map((a) => a.cost_per_fix / o.cost_per_fix);
+  const tokX = ds.map((a) => a.median_tokens / o.median_tokens), costX = ds.map((a) => a.cost_per_fix / o.cost_per_fix), cacheX = ds.map((a) => o.cost_per_fix / a.cache_est_per_fix);
+  const rng = (v: number[]) => `${Math.min(...v).toFixed(1)}–${Math.max(...v).toFixed(1)}×`;
   const s = wide
     ? { pad: "30px 36px", title: 36, sub: 14.5, pt: 14, pk: 11, lab: 13, labSub: 10.5, val: 13.5, small: 10.5, bar: 10, rowGap: 11, gap: 14, foot: 10.5, labW: 86 }
     : { pad: "36px 40px", title: 44, sub: 15.5, pt: 15, pk: 12, lab: 14, labSub: 11.5, val: 14.5, small: 11.5, bar: 12, rowGap: 10, gap: 14, foot: 11, labW: 100 };
   const panel = { border: "1px solid #262628", borderRadius: 16, padding: wide ? "14px 18px" : "18px 22px", boxSizing: "border-box" as const, overflow: "hidden" as const };
-  const Title = ({ n, t, k, kc }: { n: string; t: string; k: string; kc?: string }) => (
+  const Title = ({ n, t, k, kc }: { n: string; t: string; k: React.ReactNode; kc?: string }) => (
     <div style={{ marginBottom: wide ? 12 : 16 }}>
       <div style={{ fontFamily: MONO, fontSize: s.pk, color: dim(0.4) }}>{n}</div>
       <div style={{ fontSize: s.pt, fontWeight: 600, marginTop: 3 }}>{t}</div>
@@ -48,9 +50,9 @@ export function CostCard({ r, wide }: { r: Record<string, Arm>; wide: boolean })
           <div style={{ height: s.bar, width: `calc(${Math.max(frac, 0.008) * 100}% * ${wide ? 0.72 : 0.6})`, minWidth: 3, borderRadius: 4, background: color }} />
           <div className="whitespace-nowrap" style={{ fontFamily: MONO, fontSize: s.val, fontWeight: 600, color: hi ? C.salmon : "#fff" }}>{value}
             {mult && <span style={{ fontWeight: 400, color: dim(0.5), marginLeft: 7, fontSize: s.val - 1.5 }}>{mult}</span>}
-            {note && !wide && <span style={{ fontWeight: 400, color: dim(0.4), marginLeft: 14, fontSize: s.small }}>{note}</span>}</div>
+            {note && !wide && <span style={{ fontWeight: 400, color: note.startsWith("≈") ? "#fff" : dim(0.4), marginLeft: 14, fontSize: note.startsWith("≈") ? s.val - 1.5 : s.small }}>{note}</span>}</div>
         </div>
-        {note && wide && <div className="whitespace-nowrap" style={{ fontFamily: MONO, fontSize: s.small, color: dim(0.4), marginTop: 3 }}>{note}</div>}
+        {note && wide && <div className="whitespace-nowrap" style={{ fontFamily: MONO, fontSize: note.startsWith("≈") ? s.val - 1.5 : s.small, color: note.startsWith("≈") ? "#fff" : dim(0.4), marginTop: 3 }}>{note}</div>}
       </div>
     </div>
   );
@@ -82,8 +84,8 @@ export function CostCard({ r, wide }: { r: Record<string, Arm>; wide: boolean })
     </div>
   );
   const Cp = (
-    <div style={{ ...panel, border: `1px solid rgba(224,143,127,0.45)`, background: "rgba(224,143,127,0.04)" }}>
-      <Title n="3" t="Cost per bug fixed" k={`Opus is ${x1(Math.min(...costX))}–${x1(Math.max(...costX))} cheaper per fix`} kc={C.salmon} />
+    <div style={panel}>
+      <Title n="3" t="Cost per bug fixed" k={<><div>No DeepSeek cache: Opus {rng(costX)} cheaper</div><div style={{ marginTop: 2 }}>With prefix cache: DeepSeek {rng(cacheX)} cheaper</div></>} kc={dim(0.75)} />
       <div style={{ display: "flex", flexDirection: "column", gap: s.rowGap }}>
         {ROWS.map((x, i) => { const a = r[x.id]; return (
           <Bar key={x.id} label={x.name} sub={x.sub} color={x.color} frac={a.cost_per_fix / maxCost} hi={i === 0}
@@ -116,7 +118,7 @@ export function CostCard({ r, wide }: { r: Record<string, Arm>; wide: boolean })
   return (
     <div id="frame" style={{ width: W, height: H, background: "#000", color: "#fff", fontFamily: SANS, fontFeatureSettings: "'tnum' 1",
                               padding: s.pad, display: "flex", flexDirection: "column", boxSizing: "border-box" }}>
-      <div style={{ fontSize: s.title, fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1.05 }}>Cheap per token isn't cheap per fix</div>
+      <div style={{ fontSize: s.title, fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1.05 }}>{wide ? "Cheap per token. Cheap per fix? Depends on your cache." : "Is cheap per token cheap per fix?"}</div>
       <div style={{ fontSize: s.sub, color: dim(0.55), marginTop: wide ? 8 : 12 }}>Opus 5.5 vs DeepSeek V4.1 Flash · 10 real Python bugs · 150 runs · hidden tests</div>
       {wide ? (
         <div style={{ marginTop: 18, display: "grid", gridTemplateColumns: "0.82fr 1fr 1.12fr", gap: s.gap }}>{A}{B}{Cp}</div>
@@ -124,7 +126,7 @@ export function CostCard({ r, wide }: { r: Record<string, Arm>; wide: boolean })
         <div style={{ marginTop: 22, display: "grid", gridTemplateColumns: "1fr 1fr", gap: s.gap }}>{A}{B}<div style={{ gridColumn: "1 / 3" }}>{Cp}</div></div>
       )}
       <div style={{ marginTop: s.gap, display: "grid", gridTemplateColumns: wide ? "1.25fr 1fr" : "1fr 0.82fr", gap: s.gap }}>{Strip}{Cheat}</div>
-      <div style={{ marginTop: "auto", fontFamily: MONO, fontSize: s.foot, color: dim(0.42), lineHeight: 1.65 }}>
+      <div style={{ marginTop: "auto", paddingTop: 14, fontFamily: MONO, fontSize: s.foot, color: dim(0.42), lineHeight: 1.65 }}>
         <div>$ at list price. Opus $ is Claude Code's own estimate, prompt cache included. The DeepSeek gateway reported no cache hits,</div>
         <div>so every prompt token is billed as a miss; ≈ = prefix-cache estimate. Hidden tests · 3 runs/task · github.com/mikestangdevs/lab</div>
       </div>
