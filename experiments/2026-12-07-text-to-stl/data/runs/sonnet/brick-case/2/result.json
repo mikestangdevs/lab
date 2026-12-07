@@ -1,0 +1,99 @@
+{
+ "arm": "sonnet",
+ "harness": "claude-code 2.1.330",
+ "model": "claude-sonnet-5-5",
+ "spec": "brick-case",
+ "rep": 2,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T15:54:02-06:00",
+ "end_ct": "2026-12-07T15:54:44-06:00",
+ "wall_s": 42.4,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 3,
+  "tool_calls": 2,
+  "input": 5956,
+  "cache_read": 57245,
+  "output": 3403,
+  "reasoning": 0,
+  "errors": [],
+  "claude_cost_usd": 0.0635665,
+  "model": "claude-sonnet-5-5",
+  "results": 1,
+  "first_result_ms": 40869,
+  "billable_output": 3403,
+  "list_cost_usd": 0.0635665
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "brick-case",
+  "dir": "~/lab/runs-cad/sonnet/brick-case/2/out",
+  "G1": true,
+  "G1_note": "ok",
+  "agent_stl_volume_diff_pct": 0.0,
+  "bodies": 1,
+  "watertight": true,
+  "winding": true,
+  "volume_mm3": 48521.0,
+  "G2": true,
+  "extents": [
+   16.0,
+   79.7,
+   198.3
+  ],
+  "G3": true,
+  "search": {
+   "orientations_tried": 6,
+   "rejections": {
+    "device larger than part": 18
+   }
+  },
+  "G4": true,
+  "G5": true,
+  "G6": false,
+  "fit_detail": {
+   "pose": "face0/perm0",
+   "gaps_mm": {
+    "x+": 0.42,
+    "x-": 0.42,
+    "y+": 0.39,
+    "y-": 0.39
+   },
+   "loose_sides": [],
+   "inside": true,
+   "g6": {
+    "screen_occluded": 0.0,
+    "plateau_occluded": 0.173,
+    "lens_material_mm3": 0.0,
+    "screen_sign": 1,
+    "top": 1,
+    "cam_side": 1,
+    "pass": false,
+    "fail": "cameras covered"
+   },
+   "extra": {}
+  },
+  "FIT": false,
+  "fail_gate": "G6",
+  "fail_text": "cameras covered",
+  "C1_wall_p1_mm": 2.41,
+  "C1_pass": true,
+  "C2_overhang_pct": 29.8,
+  "C4_antenna_mm_beyond_phone": 48.3,
+  "C4_pass": true,
+  "grade_s": 23.6
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": [
+  "model.scad",
+  "model.stl",
+  "preview.png"
+ ]
+}

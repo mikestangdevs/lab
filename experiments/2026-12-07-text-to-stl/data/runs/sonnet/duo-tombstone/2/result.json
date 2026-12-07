@@ -1,0 +1,104 @@
+{
+ "arm": "sonnet",
+ "harness": "claude-code 2.1.330",
+ "model": "claude-sonnet-5-5",
+ "spec": "duo-tombstone",
+ "rep": 2,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T15:53:28-06:00",
+ "end_ct": "2026-12-07T15:54:08-06:00",
+ "wall_s": 39.8,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 8,
+  "tool_calls": 7,
+  "input": 7108,
+  "cache_read": 127219,
+  "output": 4147,
+  "reasoning": 0,
+  "errors": [],
+  "claude_cost_usd": 0.0825999,
+  "model": "claude-sonnet-5-5",
+  "results": 1,
+  "first_result_ms": 38753,
+  "billable_output": 4147,
+  "list_cost_usd": 0.0825999
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "duo-tombstone",
+  "dir": "~/lab/runs-cad/sonnet/duo-tombstone/2/out",
+  "G1": true,
+  "G1_note": "ok",
+  "agent_stl_volume_diff_pct": 0.0,
+  "bodies": 1,
+  "watertight": true,
+  "winding": true,
+  "volume_mm3": 1276414.4,
+  "G2": true,
+  "extents": [
+   94.0,
+   150.0,
+   178.0
+  ],
+  "G3": true,
+  "search": {
+   "orientations_tried": 7,
+   "rejections": {
+    "device does not go in": 200,
+    "falls through": 616
+   }
+  },
+  "G4": true,
+  "G5": false,
+  "G6": true,
+  "fit_detail": {
+   "pose": "wall6947mm2/tilt15",
+   "gaps_mm": {
+    "x+": 0.94,
+    "x-": 0.94,
+    "y+": 4.34,
+    "y-": 4.35
+   },
+   "loose_sides": [
+    "y+",
+    "y-"
+   ],
+   "inside": true,
+   "g6": {
+    "pass": true,
+    "note": "no G6 for this spec"
+   },
+   "extra": {
+    "wall": [
+     1.1847653623188348,
+     -5.709234071231457,
+     152.21847190457257
+    ],
+    "tilt": 14.999984045468633
+   }
+  },
+  "FIT": false,
+  "fail_gate": "G5",
+  "fail_text": "too loose",
+  "C1_wall_p1_mm": 8.0,
+  "C1_pass": true,
+  "C2_overhang_pct": 0.0,
+  "C3_stable": true,
+  "grade_s": 75.6
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": [
+  "model.scad",
+  "model.stl",
+  "preview.png",
+  "sec.png"
+ ]
+}

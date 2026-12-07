@@ -1,0 +1,112 @@
+{
+ "arm": "sonnet",
+ "harness": "claude-code 2.1.330",
+ "model": "claude-sonnet-5-5",
+ "spec": "duck-charger",
+ "rep": 2,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T16:22:29-06:00",
+ "end_ct": "2026-12-07T16:26:50-06:00",
+ "wall_s": 260.8,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 17,
+  "tool_calls": 16,
+  "input": 25354,
+  "cache_read": 321780,
+  "output": 17911,
+  "reasoning": 0,
+  "errors": [],
+  "claude_cost_usd": 0.31266400000000005,
+  "model": "claude-sonnet-5-5",
+  "results": 1,
+  "first_result_ms": 259571,
+  "billable_output": 17911,
+  "list_cost_usd": 0.31266400000000005
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "duck-charger",
+  "dir": "~/lab/runs-cad/sonnet/duck-charger/2/out",
+  "G1": true,
+  "G1_note": "ok",
+  "agent_stl_volume_diff_pct": 0.0,
+  "bodies": 1,
+  "watertight": true,
+  "winding": true,
+  "volume_mm3": 1573016.8,
+  "G2": true,
+  "extents": [
+   144.5,
+   165.4,
+   193.0
+  ],
+  "G3": true,
+  "search": {
+   "orientations_tried": 3,
+   "rejections": {}
+  },
+  "G4": false,
+  "G5": false,
+  "G6": true,
+  "fit_detail": {
+   "pose": "floor8403mm2/tilt65",
+   "gaps_mm": {
+    "x+": 6.01,
+    "x-": 6.01,
+    "y+": 6.01,
+    "y-": 6.01
+   },
+   "loose_sides": [
+    "x+",
+    "x-",
+    "y+",
+    "y-"
+   ],
+   "inside": false,
+   "g6": {
+    "pass": true,
+    "cable_path": "radial 0deg",
+    "fail": null
+   },
+   "extra": {
+    "floor": [
+     0.0290319620253089,
+     68.96581710838217,
+     60.80933715358098
+    ]
+   }
+  },
+  "FIT": false,
+  "fail_gate": "G4",
+  "fail_text": "device not held",
+  "C1_wall_p1_mm": 8.5,
+  "C1_pass": true,
+  "C2_overhang_pct": 3.3,
+  "C3_stable": true,
+  "grade_s": 39.9
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": [
+  "front.png",
+  "model.scad",
+  "model.stl",
+  "preview.png",
+  "s.scad",
+  "sec.png",
+  "side.png",
+  "t.scad",
+  "t.stl",
+  "v.scad",
+  "v1.png",
+  "v2.png",
+  "v3.png"
+ ]
+}

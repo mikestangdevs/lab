@@ -1,0 +1,42 @@
+{
+ "arm": "deepseek",
+ "harness": "opencode 1.19.6",
+ "model": "labgw/DeepSeek-V4.1-Flash-1017",
+ "spec": "duo-gameboy",
+ "rep": 2,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T16:29:36-06:00",
+ "end_ct": "2026-12-07T16:32:14-06:00",
+ "wall_s": 157.9,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 3,
+  "tool_calls": 2,
+  "input": 23325,
+  "cache_read": 0,
+  "output": 107,
+  "reasoning": 32528,
+  "errors": [],
+  "billable_output": 32635,
+  "list_cost_usd": 0.0462
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "duo-gameboy",
+  "dir": "~/lab/runs-cad/deepseek/duo-gameboy/2/out",
+  "G1": false,
+  "G1_note": "no model.scad",
+  "FIT": false,
+  "fail_gate": "G1",
+  "fail_text": "doesn't compile"
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": []
+}

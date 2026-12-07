@@ -1,0 +1,42 @@
+{
+ "arm": "deepseek",
+ "harness": "opencode 1.19.6",
+ "model": "labgw/DeepSeek-V4.1-Flash-1017",
+ "spec": "duck-charger",
+ "rep": 1,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T15:48:18-06:00",
+ "end_ct": "2026-12-07T15:50:59-06:00",
+ "wall_s": 160.4,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 1,
+  "tool_calls": 0,
+  "input": 7176,
+  "cache_read": 0,
+  "output": 0,
+  "reasoning": 32000,
+  "errors": [],
+  "billable_output": 32000,
+  "list_cost_usd": 0.0406
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "duck-charger",
+  "dir": "~/lab/runs-cad/deepseek/duck-charger/1/out",
+  "G1": false,
+  "G1_note": "no model.scad",
+  "FIT": false,
+  "fail_gate": "G1",
+  "fail_text": "doesn't compile"
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": []
+}

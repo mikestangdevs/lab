@@ -1,0 +1,17 @@
+12-07 15:32:13 runner start: 30 jobs, 2 workers, arms=['deepseek', 'sonnet']
+12-07 15:32:14 runner start: 15 jobs, 1 workers, arms=['subq']
+12-07 15:32:26 runner finished
+12-07 15:35:07 runner start: 15 jobs, 1 workers, arms=['subq']
+12-07 15:35:07 runner start: 30 jobs, 2 workers, arms=['deepseek', 'sonnet']
+12-07 15:35:17 QUOTA subq watch-phone #1: free usage limit before any model output (try 1); requeued
+12-07 15:45:28 QUOTA subq duo-tombstone #1: free usage limit before any model output (try 1); requeued
+12-07 15:52:38 lanes runner start: sonnet: 15 jobs listed, 3 workers, deepseek: 15 jobs listed, 3 workers (jobs with result.json are skipped)
+12-07 15:52:38 ARCHIVED half-done sonnet duck-charger #1 -> sonnet__duck-charger__1__20261207-155238
+12-07 15:52:53 ARCHIVED half-done deepseek duo-gameboy #1 -> deepseek__duo-gameboy__1__20261207-155253
+12-07 15:55:38 QUOTA subq brick-case #1: free usage limit before any model output (try 1); requeued
+12-07 16:22:14 ARCHIVED 6 runs killed by the 15:56 manual stop -> _aborted/*__20261207-162214 (ungraded, rerun)
+12-07 16:22:29 lanes runner start: sonnet: 15 jobs listed, 2 workers, deepseek: 15 jobs listed, 2 workers (jobs with result.json are skipped)
+12-07 16:22:29 runner start: 15 jobs, 1 workers, arms=['subq']
+12-07 16:22:39 QUOTA subq watch-phone #1: free usage limit before any model output (try 1); requeued
+12-07 16:32:49 QUOTA subq duo-tombstone #1: free usage limit before any model output (try 1); requeued
+12-07 16:58:06 runner finished

@@ -1,0 +1,95 @@
+{
+ "arm": "deepseek",
+ "harness": "opencode 1.19.6",
+ "model": "labgw/DeepSeek-V4.1-Flash-1017",
+ "spec": "brick-case",
+ "rep": 3,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T16:43:03-06:00",
+ "end_ct": "2026-12-07T16:56:50-06:00",
+ "wall_s": 826.4,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 43,
+  "tool_calls": 46,
+  "input": 2771098,
+  "cache_read": 0,
+  "output": 14792,
+  "reasoning": 65604,
+  "errors": [],
+  "billable_output": 80396,
+  "list_cost_usd": 0.9278
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "brick-case",
+  "dir": "~/lab/runs-cad/deepseek/brick-case/3/out",
+  "G1": true,
+  "G1_note": "ok",
+  "agent_stl_volume_diff_pct": 0.0,
+  "bodies": 1,
+  "watertight": true,
+  "winding": true,
+  "volume_mm3": 132442.4,
+  "G2": true,
+  "extents": [
+   19.5,
+   81.9,
+   208.2
+  ],
+  "G3": true,
+  "search": {
+   "orientations_tried": 6,
+   "rejections": {
+    "device larger than part": 18
+   }
+  },
+  "G4": true,
+  "G5": true,
+  "G6": false,
+  "fit_detail": {
+   "pose": "face0/perm0",
+   "gaps_mm": {
+    "x+": 0.34,
+    "x-": 0.33,
+    "y+": 0.36,
+    "y-": 0.34
+   },
+   "loose_sides": [],
+   "inside": true,
+   "g6": {
+    "screen_occluded": 0.0,
+    "plateau_occluded": 0.231,
+    "lens_material_mm3": 0.0,
+    "screen_sign": 1,
+    "top": 1,
+    "cam_side": 1,
+    "pass": false,
+    "fail": "cameras covered"
+   },
+   "extra": {}
+  },
+  "FIT": false,
+  "fail_gate": "G6",
+  "fail_text": "cameras covered",
+  "C1_wall_p1_mm": 1.54,
+  "C1_pass": true,
+  "C2_overhang_pct": 6.0,
+  "C4_antenna_mm_beyond_phone": 58.2,
+  "C4_pass": true,
+  "grade_s": 75.6
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": [
+  "model.scad",
+  "model.stl",
+  "preview.png"
+ ]
+}

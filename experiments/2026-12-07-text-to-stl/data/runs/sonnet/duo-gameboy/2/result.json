@@ -1,0 +1,93 @@
+{
+ "arm": "sonnet",
+ "harness": "claude-code 2.1.330",
+ "model": "claude-sonnet-5-5",
+ "spec": "duo-gameboy",
+ "rep": 2,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T16:22:34-06:00",
+ "end_ct": "2026-12-07T16:25:11-06:00",
+ "wall_s": 156.7,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 7,
+  "tool_calls": 6,
+  "input": 21253,
+  "cache_read": 107680,
+  "output": 17982,
+  "reasoning": 0,
+  "errors": [],
+  "claude_cost_usd": 0.275584,
+  "model": "claude-sonnet-5-5",
+  "results": 1,
+  "first_result_ms": 155288,
+  "billable_output": 17982,
+  "list_cost_usd": 0.275584
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "duo-gameboy",
+  "dir": "~/lab/runs-cad/sonnet/duo-gameboy/2/out",
+  "G1": true,
+  "G1_note": "ok",
+  "agent_stl_volume_diff_pct": 0.0,
+  "bodies": 1,
+  "watertight": true,
+  "winding": true,
+  "volume_mm3": 169247.4,
+  "G2": true,
+  "extents": [
+   30.0,
+   134.6,
+   209.6
+  ],
+  "G3": true,
+  "search": {
+   "orientations_tried": 2,
+   "rejections": {
+    "device larger than part": 1
+   }
+  },
+  "G4": true,
+  "G5": true,
+  "G6": true,
+  "fit_detail": {
+   "pose": "face1/perm0",
+   "gaps_mm": {
+    "x+": 0.49,
+    "x-": 0.49,
+    "y+": 1.18,
+    "y-": 1.17
+   },
+   "loose_sides": [],
+   "inside": true,
+   "g6": {
+    "pass": true,
+    "screen_occluded": 0.0,
+    "screen_sign": 1,
+    "fail": null
+   },
+   "extra": {}
+  },
+  "FIT": true,
+  "fail_gate": null,
+  "fail_text": null,
+  "C1_wall_p1_mm": 0.83,
+  "C1_pass": false,
+  "C2_overhang_pct": 4.0,
+  "grade_s": 9.1
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": [
+  "model.scad",
+  "model.stl",
+  "preview.png"
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "arm": "sonnet",
+ "harness": "claude-code 2.1.330",
+ "model": "claude-sonnet-5-5",
+ "spec": "watch-phone",
+ "rep": 2,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T15:52:48-06:00",
+ "end_ct": "2026-12-07T15:53:38-06:00",
+ "wall_s": 50.2,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 4,
+  "tool_calls": 3,
+  "input": 7287,
+  "cache_read": 58546,
+  "output": 4737,
+  "reasoning": 0,
+  "errors": [],
+  "claude_cost_usd": 0.08236059999999999,
+  "model": "claude-sonnet-5-5",
+  "results": 1,
+  "first_result_ms": 49018,
+  "billable_output": 4737,
+  "list_cost_usd": 0.08236059999999999
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "watch-phone",
+  "dir": "~/lab/runs-cad/sonnet/watch-phone/2/out",
+  "G1": true,
+  "G1_note": "ok",
+  "agent_stl_volume_diff_pct": 0.0,
+  "bodies": 1,
+  "watertight": true,
+  "winding": true,
+  "volume_mm3": 18509.5,
+  "G2": true,
+  "extents": [
+   14.4,
+   45.8,
+   87.5
+  ],
+  "G3": true,
+  "search": {
+   "orientations_tried": 6,
+   "rejections": {
+    "device larger than part": 18,
+    "device does not go in": 13
+   }
+  },
+  "G4": false,
+  "G5": false,
+  "G6": true,
+  "fit_detail": {
+   "pose": "face5/perm1",
+   "gaps_mm": {
+    "x+": 3.46,
+    "x-": 3.45,
+    "y+": 6.01,
+    "y-": 0.16
+   },
+   "loose_sides": [
+    "x+",
+    "x-",
+    "y+"
+   ],
+   "inside": false,
+   "g6": {
+    "screen_occluded": 0.0,
+    "crown_material_mm3": 0.0,
+    "crown_path_mm3": 0.0,
+    "screen_sign": 1,
+    "crown": [
+     1,
+     1
+    ],
+    "pass": true,
+    "fail": null
+   },
+   "extra": {}
+  },
+  "FIT": false,
+  "fail_gate": "G4",
+  "fail_text": "device not held",
+  "C1_wall_p1_mm": 1.59,
+  "C1_pass": true,
+  "C2_overhang_pct": 32.0,
+  "C4_extent_beyond_watch_height_mm": 41.2,
+  "grade_s": 23.6
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": [
+  "model.scad",
+  "model.stl",
+  "preview.png"
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "arm": "deepseek",
+ "harness": "opencode 1.19.6",
+ "model": "labgw/DeepSeek-V4.1-Flash-1017",
+ "spec": "duck-charger",
+ "rep": 2,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T16:28:41-06:00",
+ "end_ct": "2026-12-07T16:42:09-06:00",
+ "wall_s": 808.4,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 59,
+  "tool_calls": 58,
+  "input": 3646958,
+  "cache_read": 0,
+  "output": 17953,
+  "reasoning": 70919,
+  "errors": [],
+  "billable_output": 88872,
+  "list_cost_usd": 1.2007
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "duck-charger",
+  "dir": "~/lab/runs-cad/deepseek/duck-charger/2/out",
+  "G1": true,
+  "G1_note": "ok",
+  "agent_stl_volume_diff_pct": 0.0,
+  "bodies": 1,
+  "watertight": true,
+  "winding": true,
+  "volume_mm3": 1291441.4,
+  "G2": true,
+  "extents": [
+   115.9,
+   152.4,
+   217.0
+  ],
+  "G3": true,
+  "search": {
+   "orientations_tried": 5,
+   "rejections": {}
+  },
+  "G4": false,
+  "G5": false,
+  "G6": true,
+  "fit_detail": {
+   "pose": "floor915mm2/tilt70",
+   "gaps_mm": {
+    "x+": 6.01,
+    "x-": 6.01,
+    "y+": 6.01,
+    "y-": 6.01
+   },
+   "loose_sides": [
+    "x+",
+    "x-",
+    "y+",
+    "y-"
+   ],
+   "inside": false,
+   "g6": {
+    "pass": true,
+    "cable_path": "radial 0deg",
+    "fail": null
+   },
+   "extra": {
+    "floor": [
+     -50.91340304458676,
+     -0.4492766319433379,
+     60.751224953696436
+    ]
+   }
+  },
+  "FIT": false,
+  "fail_gate": "G4",
+  "fail_text": "device not held",
+  "C1_wall_p1_mm": 2.21,
+  "C1_pass": true,
+  "C2_overhang_pct": 3.9,
+  "C3_stable": true,
+  "grade_s": 54.1
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": [
+  "model.scad",
+  "model.stl",
+  "preview.png"
+ ]
+}

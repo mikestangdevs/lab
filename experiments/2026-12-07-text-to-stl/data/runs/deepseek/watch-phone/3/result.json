@@ -1,0 +1,42 @@
+{
+ "arm": "deepseek",
+ "harness": "opencode 1.19.6",
+ "model": "labgw/DeepSeek-V4.1-Flash-1017",
+ "spec": "watch-phone",
+ "rep": 3,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T16:32:14-06:00",
+ "end_ct": "2026-12-07T16:35:10-06:00",
+ "wall_s": 175.9,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 2,
+  "tool_calls": 2,
+  "input": 14776,
+  "cache_read": 0,
+  "output": 91,
+  "reasoning": 32112,
+  "errors": [],
+  "billable_output": 32203,
+  "list_cost_usd": 0.0431
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "watch-phone",
+  "dir": "~/lab/runs-cad/deepseek/watch-phone/3/out",
+  "G1": false,
+  "G1_note": "no model.scad",
+  "FIT": false,
+  "fail_gate": "G1",
+  "fail_text": "doesn't compile"
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": []
+}

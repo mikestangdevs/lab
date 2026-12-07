@@ -1,0 +1,101 @@
+{
+ "arm": "sonnet",
+ "harness": "claude-code 2.1.330",
+ "model": "claude-sonnet-5-5",
+ "spec": "duck-charger",
+ "rep": 1,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T15:52:38-06:00",
+ "end_ct": "2026-12-07T15:55:59-06:00",
+ "wall_s": 200.4,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 10,
+  "tool_calls": 9,
+  "input": 20225,
+  "cache_read": 168943,
+  "output": 13815,
+  "reasoning": 0,
+  "errors": [],
+  "claude_cost_usd": 0.23592030000000003,
+  "model": "claude-sonnet-5-5",
+  "results": 1,
+  "first_result_ms": 199303,
+  "billable_output": 13815,
+  "list_cost_usd": 0.23592030000000003
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "duck-charger",
+  "dir": "~/lab/runs-cad/sonnet/duck-charger/1/out",
+  "G1": true,
+  "G1_note": "ok",
+  "agent_stl_volume_diff_pct": 0.0,
+  "bodies": 1,
+  "watertight": true,
+  "winding": true,
+  "volume_mm3": 1292985.4,
+  "G2": true,
+  "extents": [
+   120.0,
+   180.0,
+   203.0
+  ],
+  "G3": true,
+  "search": {
+   "orientations_tried": 2,
+   "rejections": {}
+  },
+  "G4": true,
+  "G5": true,
+  "G6": false,
+  "fit_detail": {
+   "pose": "floor2879mm2/tilt65",
+   "gaps_mm": {
+    "x+": 0.52,
+    "x-": 0.53,
+    "y+": 0.54,
+    "y-": 0.53
+   },
+   "loose_sides": [],
+   "inside": true,
+   "g6": {
+    "pass": false,
+    "cable_path": null,
+    "fail": "no cable exit"
+   },
+   "extra": {
+    "floor": [
+     0.013561666666666916,
+     75.44068834972329,
+     31.990352189731436
+    ]
+   }
+  },
+  "FIT": false,
+  "fail_gate": "G6",
+  "fail_text": "no cable exit",
+  "C1_wall_p1_mm": 6.0,
+  "C1_pass": true,
+  "C2_overhang_pct": 0.9,
+  "C3_stable": true,
+  "grade_s": 32.2
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": [
+  "model.scad",
+  "model.stl",
+  "preview.png",
+  "side.png",
+  "v160.png",
+  "v20.png",
+  "v90.png"
+ ]
+}

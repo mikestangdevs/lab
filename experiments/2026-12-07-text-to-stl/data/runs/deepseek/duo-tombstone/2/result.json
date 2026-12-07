@@ -1,0 +1,99 @@
+{
+ "arm": "deepseek",
+ "harness": "opencode 1.19.6",
+ "model": "labgw/DeepSeek-V4.1-Flash-1017",
+ "spec": "duo-tombstone",
+ "rep": 2,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1200,
+ "start_ct": "2026-12-07T16:22:44-06:00",
+ "end_ct": "2026-12-07T16:28:30-06:00",
+ "wall_s": 345.9,
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 31,
+  "tool_calls": 37,
+  "input": 1574500,
+  "cache_read": 0,
+  "output": 12476,
+  "reasoning": 53520,
+  "errors": [],
+  "billable_output": 65996,
+  "list_cost_usd": 0.5515
+ },
+ "quota_hit": false,
+ "infra_retry": null,
+ "grade": {
+  "spec": "duo-tombstone",
+  "dir": "~/lab/runs-cad/deepseek/duo-tombstone/2/out",
+  "G1": true,
+  "G1_note": "ok",
+  "agent_stl_volume_diff_pct": 0.0,
+  "bodies": 1,
+  "watertight": true,
+  "winding": true,
+  "volume_mm3": 922148.9,
+  "G2": true,
+  "extents": [
+   100.0,
+   150.0,
+   176.0
+  ],
+  "G3": true,
+  "search": {
+   "orientations_tried": 7,
+   "rejections": {
+    "device does not go in": 168,
+    "falls through": 1113
+   }
+  },
+  "G4": true,
+  "G5": false,
+  "G6": true,
+  "fit_detail": {
+   "pose": "wall3325mm2/tilt15",
+   "gaps_mm": {
+    "x+": 1.36,
+    "x-": 6.01,
+    "y+": 2.59,
+    "y-": 2.6
+   },
+   "loose_sides": [
+    "y+",
+    "y-"
+   ],
+   "inside": true,
+   "g6": {
+    "pass": true,
+    "note": "no G6 for this spec"
+   },
+   "extra": {
+    "wall": [
+     -37.41648333333333,
+     -2.343239399686624,
+     112.68475103901747
+    ],
+    "tilt": 14.99985723616179
+   }
+  },
+  "FIT": false,
+  "fail_gate": "G5",
+  "fail_text": "too loose",
+  "C1_wall_p1_mm": 1.96,
+  "C1_pass": true,
+  "C2_overhang_pct": 0.6,
+  "C3_stable": true,
+  "grade_s": 65.7
+ },
+ "leak": {
+  "flags": [],
+  "kinds": []
+ },
+ "files": [
+  "model.scad",
+  "model.stl",
+  "preview.png"
+ ]
+}

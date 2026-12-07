@@ -1,0 +1,14 @@
+kind,dir,abort_note
+aborted,deepseek__brick-case__2__20261207-162214,killed by the 15:56 CT manual stop (Spark CPU maxed; Michael asked to stop); no result.json; ungraded; uncounted; rerun from scratch at restart. out/ present: no 
+aborted,deepseek__duo-gameboy__1__20261207-155253,
+aborted,deepseek__duo-tombstone__2__20261207-162214,killed by the 15:56 CT manual stop (Spark CPU maxed; Michael asked to stop); no result.json; ungraded; uncounted; rerun from scratch at restart. out/ present: no 
+aborted,deepseek__watch-phone__2__20261207-162214,killed by the 15:56 CT manual stop (Spark CPU maxed; Michael asked to stop); no result.json; ungraded; uncounted; rerun from scratch at restart. out/ present: no 
+aborted,sonnet__duck-charger__1__20261207-155238,
+aborted,sonnet__duck-charger__2__20261207-162214,killed by the 15:56 CT manual stop (Spark CPU maxed; Michael asked to stop); no result.json; ungraded; uncounted; rerun from scratch at restart. out/ present: no 
+aborted,sonnet__duo-gameboy__2__20261207-162214,killed by the 15:56 CT manual stop (Spark CPU maxed; Michael asked to stop); no result.json; ungraded; uncounted; rerun from scratch at restart. out/ present: yes 
+aborted,sonnet__watch-phone__3__20261207-162214,killed by the 15:56 CT manual stop (Spark CPU maxed; Michael asked to stop); no result.json; ungraded; uncounted; rerun from scratch at restart. out/ present: no 
+quota_wait,subq__brick-case__1__20261207-155538,Free usage limit reached before any model output
+quota_wait,subq__duo-tombstone__1__20261207-154528,Free usage limit reached before any model output
+quota_wait,subq__duo-tombstone__1__20261207-163249,Free usage limit reached before any model output
+quota_wait,subq__watch-phone__1__20261207-153517,Free usage limit reached before any model output
+quota_wait,subq__watch-phone__1__20261207-162239,Free usage limit reached before any model output
