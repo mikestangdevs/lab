@@ -1,0 +1,40 @@
+$ cd runs-sv/subq/django-37474/1
+$ jq -r 'select(.type=="tool_use") | .part.tool + "  " + (.part.state.input.command|tostring|gsub("\n";" "))' logs/stdout.jsonl | cut -c1-100
+bash  cd /work && sed -n '370,410p' django/db/models/sql/query.py && sed -n '2240,2280p' django/db/m
+bash  cd /work && git log --oneline -3 && git status
+bash  cd /work && grep -n "add_select_col\|selected" django/db/models/sql/compiler.py | head -40
+bash  cd /work && sed -n '410,445p' django/db/models/sql/query.py && grep -n "selected" django/db/mo
+bash  cd /work && sed -n '500,565p' django/db/models/sql/compiler.py
+bash  cd /work && sed -n '2550,2690p' django/db/models/sql/query.py
+bash  cd /work && git log --oneline -5 -- django/db/models/sql/query.py && git show 65ad4ade74dc9208
+bash  cd /work && grep -rn "union(" tests/queries/tests.py | head -20 && grep -rn "combined_queries\
+bash  cd /work && grep -n "class Author\|class Book" tests/queries/models.py | head -20 && sed -n '1
+bash  cd /work && sed -n '85,105p' tests/queries/models.py && sed -n '595,615p' tests/queries/models
+bash  cd /work && sed -n '1393,1420p' tests/queries/tests.py
+bash  cd /work && python - <<'EOF' import re p='tests/queries/tests.py' s=open(p).read() needle=''' 
+bash  cd /work && python - <<'EOF' p='django/db/models/sql/query.py' s=open(p).read() old='''       
+bash  cd /work && python - <<'EOF' p='tests/queries/tests.py' s=open(p).read() old='''    @skipUnles
+bash  cd /work && python tests/runtests.py queries --verbosity 1 2>&1 | grep -E "^(Ran|OK|FAILED|ERR
+bash  cd /work && python tests/runtests.py queries --verbosity 1 2>&1 | grep -B2 -A25 "FAIL:" | head
+bash  cd /work && python - <<'EOF' p='tests/queries/tests.py' s=open(p).read() old='''        # Eval
+bash  cd /work && python tests/runtests.py queries --verbosity 1 2>&1 | grep -A20 "FAIL:" | head -40
+bash  cd /work && python tests/runtests.py queries.tests.Queries2Tests.test_union_values_order_by_no
+bash  cd /work && python - <<'EOF' p='tests/queries/tests.py' s=open(p).read() old='''        qs = q
+bash  cd /work && python - <<'EOF' p='tests/queries/tests.py' s=open(p).read() start=s.index('    @s
+bash  cd /work && python - <<'EOF' p='django/db/models/sql/query.py' s=open(p).read() s=s.replace(''
+bash  cd /work && ls tests | grep -E "^(aggregation|annotations|ordering|lookup|values|queries|expre
+bash  cd /work && git diff --stat && git diff django/db/models/sql/query.py
+bash  cd /work && python tests/runtests.py queries aggregation annotations ordering lookup expressio
+bash  cd /work && git diff --check && (python -m black --check django/db/models/sql/query.py tests/q
+$ jq -r 'select(.type=="text") | .part.text' logs/stdout.jsonl | fold -s -w 100
+Fixed. `Query.clone()` now copies the `selected` dict in `django/db/models/sql/query.py:403`, so 
+`add_select_col()` can no longer mutate a dict shared with sibling clones and desynchronize it from 
+each clone's own `select` tuple.
+
+Added a regression test in `tests/queries/tests.py` covering evaluation in both orders plus 
+slice-first evaluation. `queries`, `aggregation`, `annotations`, `ordering`, `lookup`, and 
+`expressions` suites all pass (1191 tests).
+$ jq -c 'select(.type=="step_finish") | .part.tokens' logs/stdout.jsonl | tail -n 1
+{"total":23285,"input":235,"output":116,"reasoning":22,"cache":{"write":0,"read":22912}}
+$ python3 ~/lab/scripts/tally.py .
+tally (ours): output_tokens=8,866  model_calls=22  tool_calls=26  hidden_tests_passed=68/68  pass=True
