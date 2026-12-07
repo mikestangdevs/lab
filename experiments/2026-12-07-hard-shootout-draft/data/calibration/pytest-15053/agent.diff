@@ -1,0 +1,128 @@
+diff --git a/src/_pytest/compat.py b/src/_pytest/compat.py
+index 93aec22..1b44fe1 100644
+--- a/src/_pytest/compat.py
++++ b/src/_pytest/compat.py
+@@ -3,6 +3,7 @@
+ 
+ from __future__ import annotations
+ 
++import ast
+ from collections.abc import Callable
+ import enum
+ import functools
+@@ -12,6 +13,7 @@ from inspect import Signature
+ import os
+ from pathlib import Path
+ import sys
++import textwrap
+ from typing import Any
+ from typing import Final
+ from typing import NoReturn
+@@ -76,14 +78,28 @@ def getlocation(function, curdir: str | os.PathLike[str] | None = None) -> str:
+     function = get_real_func(function)
+     fn = Path(inspect.getfile(function))
+     lineno = function.__code__.co_firstlineno
++    try:
++        lines, start_lineno = inspect.getsourcelines(function)
++    except (OSError, TypeError):
++        pass
++    else:
++        try:
++            module = ast.parse(textwrap.dedent("".join(lines)))
++        except SyntaxError:
++            pass
++        else:
++            for node in module.body:
++                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
++                    lineno = start_lineno + node.lineno - 1
++                    break
+     if curdir is not None:
+         try:
+             relfn = fn.relative_to(curdir)
+         except ValueError:
+             pass
+         else:
+-            return f"{relfn}:{lineno + 1}"
+-    return f"{fn}:{lineno + 1}"
++            return f"{relfn}:{lineno}"
++    return f"{fn}:{lineno}"
+ 
+ 
+ def num_mock_patch_args(function) -> int:
+diff --git a/testing/python/show_fixtures_per_test.py b/testing/python/show_fixtures_per_test.py
+index 76fc372..6923ffa 100644
+--- a/testing/python/show_fixtures_per_test.py
++++ b/testing/python/show_fixtures_per_test.py
+@@ -30,7 +30,7 @@ def test_fixtures_in_module(pytester: Pytester) -> None:
+     result.stdout.fnmatch_lines(
+         [
+             "*fixtures used by test_arg1*",
+-            "*(test_fixtures_in_module.py:9)*",
++            "*(test_fixtures_in_module.py:8)*",
+             "arg1 -- test_fixtures_in_module.py:6",
+             "    arg1 docstring",
+         ]
+@@ -69,11 +69,11 @@ def test_fixtures_in_conftest(pytester: Pytester) -> None:
+     result.stdout.fnmatch_lines(
+         [
+             "*fixtures used by test_arg2*",
+-            "*(test_fixtures_in_conftest.py:2)*",
++            "*(test_fixtures_in_conftest.py:1)*",
+             "arg2 -- conftest.py:6",
+             "    arg2 docstring",
+             "*fixtures used by test_arg3*",
+-            "*(test_fixtures_in_conftest.py:4)*",
++            "*(test_fixtures_in_conftest.py:3)*",
+             "arg1 -- conftest.py:3",
+             "    arg1 docstring",
+             "arg2 -- conftest.py:6",
+@@ -112,7 +112,7 @@ def test_should_show_fixtures_used_by_test(pytester: Pytester) -> None:
+     result.stdout.fnmatch_lines(
+         [
+             "*fixtures used by test_args*",
+-            "*(test_should_show_fixtures_used_by_test.py:6)*",
++            "*(test_should_show_fixtures_used_by_test.py:5)*",
+             "arg1 -- test_should_show_fixtures_used_by_test.py:3",
+             "    arg1 from testmodule",
+             "arg2 -- conftest.py:6",
+@@ -149,7 +149,7 @@ def test_verbose_include_private_fixtures_and_loc(pytester: Pytester) -> None:
+     result.stdout.fnmatch_lines(
+         [
+             "*fixtures used by test_args*",
+-            "*(test_verbose_include_private_fixtures_and_loc.py:6)*",
++            "*(test_verbose_include_private_fixtures_and_loc.py:5)*",
+             "_arg1 -- conftest.py:3",
+             "    _arg1 from conftest",
+             "arg2 -- conftest.py:6",
+@@ -209,7 +209,7 @@ def test_multiline_docstring_in_module(pytester: Pytester) -> None:
+     result.stdout.fnmatch_lines(
+         [
+             "*fixtures used by test_arg1*",
+-            "*(test_multiline_docstring_in_module.py:13)*",
++            "*(test_multiline_docstring_in_module.py:12)*",
+             "arg1 -- test_multiline_docstring_in_module.py:3",
+             "    Docstring content that spans across multiple lines,",
+             "    through second line,",
+@@ -243,7 +243,7 @@ def test_verbose_include_multiline_docstring(pytester: Pytester) -> None:
+     result.stdout.fnmatch_lines(
+         [
+             "*fixtures used by test_arg1*",
+-            "*(test_verbose_include_multiline_docstring.py:13)*",
++            "*(test_verbose_include_multiline_docstring.py:12)*",
+             "arg1 -- test_verbose_include_multiline_docstring.py:3",
+             "    Docstring content that spans across multiple lines,",
+             "    through second line,",
+@@ -309,11 +309,11 @@ def test_should_show_parametrized_fixtures_used_by_test(pytester: Pytester) -> N
+     result.stdout.fnmatch_lines(
+         [
+             "*fixtures used by test_directly_parametrized_fixture*",
+-            "*(test_should_show_parametrized_fixtures_used_by_test.py:14)*",
++            "*(test_should_show_parametrized_fixtures_used_by_test.py:13)*",
+             "directly -- test_should_show_parametrized_fixtures_used_by_test.py:4",
+             "    parametrized fixture",
+             "*fixtures used by test_directly_parametrized_fixture*",
+-            "*(test_should_show_parametrized_fixtures_used_by_test.py:14)*",
++            "*(test_should_show_parametrized_fixtures_used_by_test.py:13)*",
+             "directly -- test_should_show_parametrized_fixtures_used_by_test.py:4",
+             "    parametrized fixture",
+             "*fixtures used by test_indirectly_parametrized_fixture*",

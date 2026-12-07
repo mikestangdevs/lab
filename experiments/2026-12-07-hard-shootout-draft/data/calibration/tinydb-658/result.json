@@ -1,0 +1,21 @@
+{
+ "task": "tinydb-658",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T18:43:28-06:00",
+ "wall_s": 73.5,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 2 files changed, 33 insertions(+), 2 deletions(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 6,
+ "f2p_failed": [
+  "tests.test_tinydb::test_insert_multiple_write_failure_resets_id_counter",
+  "tests.test_tinydb::test_insert_write_failure_resets_id_counter"
+ ],
+ "p2p_total": 156,
+ "p2p_failed": [],
+ "passed": false
+}

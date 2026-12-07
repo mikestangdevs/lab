@@ -1,0 +1,171 @@
+{
+ "spec": {
+  "id": "pyjwt-1208",
+  "repo": "jpadilla/pyjwt",
+  "pr": 1208,
+  "issue": 914,
+  "merge": "384c945065",
+  "tests": [
+   "tests/test_api_jwk.py",
+   "tests/test_jwks_client.py"
+  ],
+  "targets": [
+   "tests/test_api_jwk.py",
+   "tests/test_jwks_client.py"
+  ],
+  "install": "pip install --no-cache-dir -e '.[crypto]' 'pytest>=8.4.2,<9' freezegun zope.interface"
+ },
+ "merge": "384c945065ad1f1d7e5a0331c7377c7f278532f5",
+ "base": "ea7267519f2be5ff031efabd692af7a4461f3d5e",
+ "changed": [
+  "CHANGELOG.rst",
+  "jwt/api_jwk.py",
+  "jwt/jwk_set_cache.py",
+  "jwt/jwks_client.py",
+  "tests/test_api_jwk.py",
+  "tests/test_jwks_client.py"
+ ],
+ "src": [
+  "CHANGELOG.rst",
+  "jwt/api_jwk.py",
+  "jwt/jwk_set_cache.py",
+  "jwt/jwks_client.py"
+ ],
+ "hidden": [
+  "tests/test_api_jwk.py",
+  "tests/test_jwks_client.py"
+ ],
+ "dropped": [],
+ "build_secs": 6.3,
+ "prep_secs": 0.0,
+ "validation": {
+  "f2p": [
+   "tests.test_api_jwk.TestPyJWKSet::test_jwk_with_invalid_component_type_raises_invalid_key_error",
+   "tests.test_api_jwk.TestPyJWKSet::test_keyset_of_only_non_object_members_raises_set_error",
+   "tests.test_api_jwk.TestPyJWKSet::test_keyset_skips_members_that_are_not_objects",
+   "tests.test_api_jwk.TestPyJWKSet::test_keyset_skips_members_with_invalid_component_types",
+   "tests.test_jwks_client.TestPyJWKClient::test_cache_put_rejects_a_value_that_is_not_a_jwk_set",
+   "tests.test_jwks_client.TestPyJWKClient::test_client_caches_the_parsed_jwk_set",
+   "tests.test_jwks_client.TestPyJWKClient::test_fetch_data_override_result_is_cached",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwk_set_accepts_externally_cached_pyjwkset",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwk_set_reuses_the_cached_instance"
+  ],
+  "p2p": [
+   "tests.test_api_jwk.TestPyJWK::test_from_dict_should_throw_exception_if_arg_is_invalid",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_ec_p256_from_dict",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_ec_p384_from_dict",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_ec_p521_from_dict",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_ec_secp256k1_from_dict",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_from_dict_with_algorithm",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_from_jwk_data_dict",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_from_jwk_data_json_string",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_hmac_from_dict",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_hmac_without_alg_from_dict",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_okp_without_alg_from_dict",
+   "tests.test_api_jwk.TestPyJWK::test_should_load_key_without_alg_from_dict",
+   "tests.test_api_jwk.TestPyJWKSet::test_empty_keys_list",
+   "tests.test_api_jwk.TestPyJWKSet::test_invalid_keys_list",
+   "tests.test_api_jwk.TestPyJWKSet::test_keyset_iterator",
+   "tests.test_api_jwk.TestPyJWKSet::test_keyset_should_index_by_kid",
+   "tests.test_api_jwk.TestPyJWKSet::test_keyset_with_unknown_alg",
+   "tests.test_api_jwk.TestPyJWKSet::test_should_load_keys_from_jwk_data_dict",
+   "tests.test_api_jwk.TestPyJWKSet::test_should_load_keys_from_jwk_data_json_string",
+   "tests.test_api_jwk.TestPyJWKSet::test_should_skip_malformed_rsa_key_and_load_remaining_keys",
+   "tests.test_jwks_client.TestPyJWKClient::test_cache_put_none_clears_the_cache",
+   "tests.test_jwks_client.TestPyJWKClient::test_failed_request_should_raise_connection_error",
+   "tests.test_jwks_client.TestPyJWKClient::test_fetch_data_forwards_headers_to_correct_url",
+   "tests.test_jwks_client.TestPyJWKClient::test_fetch_data_rejects_redirect_without_contacting_destination",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwk_set",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwk_set_caches_result",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwk_set_raises_when_endpoint_does_not_return_an_object",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwk_set_returns_pyjwkset_cached_by_the_client",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwt_set_cache_disabled",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwt_set_cache_expired_result",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwt_set_failed_refresh_preserves_cached_jwks",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwt_set_invalid_lifespan",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwt_set_no_matching_kid_after_second_attempt",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwt_set_refresh_cache",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwt_set_sslcontext_default",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwt_set_sslcontext_no_ca",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_jwt_set_timeout",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_signing_key",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_signing_key_caches_result",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_signing_key_does_not_cache_opt_out",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_signing_key_from_jwt",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_signing_keys",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_signing_keys_if_no_use_provided",
+   "tests.test_jwks_client.TestPyJWKClient::test_get_signing_keys_raises_if_none_found",
+   "tests.test_jwks_client.TestPyJWKClient::test_http_error_is_closed_on_connection_failure",
+   "tests.test_jwks_client.TestPyJWKClient::test_pyjwkclient_accepts_http_https_schemes[HTTPS://Example.Test/jwks.json]",
+   "tests.test_jwks_client.TestPyJWKClient::test_pyjwkclient_accepts_http_https_schemes[http://localhost/jwks.json]",
+   "tests.test_jwks_client.TestPyJWKClient::test_pyjwkclient_accepts_http_https_schemes[https://example.test/jwks.json]",
+   "tests.test_jwks_client.TestPyJWKClient::test_pyjwkclient_rejects_non_http_schemes[/etc/passwd]",
+   "tests.test_jwks_client.TestPyJWKClient::test_pyjwkclient_rejects_non_http_schemes[data:application/json,{\"keys\":[]}]",
+   "tests.test_jwks_client.TestPyJWKClient::test_pyjwkclient_rejects_non_http_schemes[file:///etc/passwd]",
+   "tests.test_jwks_client.TestPyJWKClient::test_pyjwkclient_rejects_non_http_schemes[ftp://example.org/keys.json]",
+   "tests.test_jwks_client.TestPyJWKClient::test_pyjwkclient_rejects_non_http_schemes[ldap://internal.test/jwks]",
+   "tests.test_jwks_client.TestPyJWKClient::test_redirect_handler_does_not_follow_redirects",
+   "tests.test_jwks_client.TestPyJWKClient::test_unknown_kid_refresh_ignores_cooldown_when_cache_disabled",
+   "tests.test_jwks_client.TestPyJWKClient::test_unknown_kid_refresh_is_cooled_down",
+   "tests.test_jwks_client.TestPyJWKClient::test_unknown_kid_refresh_rejects_non_finite_cooldown[-inf]",
+   "tests.test_jwks_client.TestPyJWKClient::test_unknown_kid_refresh_rejects_non_finite_cooldown[inf]",
+   "tests.test_jwks_client.TestPyJWKClient::test_unknown_kid_refresh_rejects_non_finite_cooldown[nan]",
+   "tests.test_jwks_client.TestPyJWKClient::test_unknown_kid_refresh_runs_again_after_cooldown",
+   "tests.test_jwks_client.TestPyJWKClient::test_unknown_kid_refresh_serializes_concurrent_misses"
+  ],
+  "broken_by_gold": [],
+  "flaky": [],
+  "runs": [
+   {
+    "rc": 1,
+    "secs": 5.5,
+    "tail": " ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'jwt.exceptions.PyJWKSetError'>\n\ntests/test_jwks_client.py:419: Failed\n--------------------- generated xml file: /work/_junit.xml ---------------------\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_api_jwk.py:214: Requires cryptography library not installed\nSKIPPED [1] tests/test_api_jwk.py:220: Requires cryptography library not installed\nSKIPPED [1] tests/test_api_jwk.py:388: Requires cryptography library not installed\nFAILED tests/test_api_jwk.py::TestPyJWKSet::test_keyset_skips_members_that_are_not_objects\nFAILED tests/test_api_jwk.py::TestPyJWKSet::test_keyset_of_only_non_object_members_raises_set_error\nFAILED tests/test_api_jwk.py::TestPyJWKSet::test_keyset_skips_members_with_invalid_component_types\nFAILED tests/test_api_jwk.py::TestPyJWKSet::test_jwk_with_invalid_component_type_raises_invalid_key_error\nFAILED tests/test_jwks_client.py::TestPyJWKClient::test_get_jwk_set_accepts_externally_cached_pyjwkset\nFAILED tests/test_jwks_client.py::TestPyJWKClient::test_client_caches_the_parsed_jwk_set\nFAILED tests/test_jwks_client.py::TestPyJWKClient::test_get_jwk_set_reuses_the_cached_instance\nFAILED tests/test_jwks_client.py::TestPyJWKClient::test_fetch_data_override_result_is_cached\nFAILED tests/test_jwks_client.py::TestPyJWKClient::test_cache_put_rejects_a_value_that_is_not_a_jwk_set\n9 failed, 61 passed, 3 skipped in 4.91s\n"
+   },
+   {
+    "rc": 1,
+    "secs": 5.5,
+    "tail": " ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'jwt.exceptions.PyJWKSetError'>\n\ntests/test_jwks_client.py:419: Failed\n--------------------- generated xml file: /work/_junit.xml ---------------------\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_api_jwk.py:214: Requires cryptography library not installed\nSKIPPED [1] tests/test_api_jwk.py:220: Requires cryptography library not installed\nSKIPPED [1] tests/test_api_jwk.py:388: Requires cryptography library not installed\nFAILED tests/test_api_jwk.py::TestPyJWKSet::test_keyset_skips_members_that_are_not_objects\nFAILED tests/test_api_jwk.py::TestPyJWKSet::test_keyset_of_only_non_object_members_raises_set_error\nFAILED tests/test_api_jwk.py::TestPyJWKSet::test_keyset_skips_members_with_invalid_component_types\nFAILED tests/test_api_jwk.py::TestPyJWKSet::test_jwk_with_invalid_component_type_raises_invalid_key_error\nFAILED tests/test_jwks_client.py::TestPyJWKClient::test_get_jwk_set_accepts_externally_cached_pyjwkset\nFAILED tests/test_jwks_client.py::TestPyJWKClient::test_client_caches_the_parsed_jwk_set\nFAILED tests/test_jwks_client.py::TestPyJWKClient::test_get_jwk_set_reuses_the_cached_instance\nFAILED tests/test_jwks_client.py::TestPyJWKClient::test_fetch_data_override_result_is_cached\nFAILED tests/test_jwks_client.py::TestPyJWKClient::test_cache_put_rejects_a_value_that_is_not_a_jwk_set\n9 failed, 61 passed, 3 skipped in 4.87s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 5.7,
+    "tail": "............ss............s............................................. [ 98%]\n.                                                                        [100%]\n--------------------- generated xml file: /work/_junit.xml ---------------------\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_api_jwk.py:214: Requires cryptography library not installed\nSKIPPED [1] tests/test_api_jwk.py:220: Requires cryptography library not installed\nSKIPPED [1] tests/test_api_jwk.py:388: Requires cryptography library not installed\n70 passed, 3 skipped in 4.92s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 5.8,
+    "tail": "............ss............s............................................. [ 98%]\n.                                                                        [100%]\n--------------------- generated xml file: /work/_junit.xml ---------------------\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_api_jwk.py:214: Requires cryptography library not installed\nSKIPPED [1] tests/test_api_jwk.py:220: Requires cryptography library not installed\nSKIPPED [1] tests/test_api_jwk.py:388: Requires cryptography library not installed\n70 passed, 3 skipped in 4.86s\n"
+   }
+  ],
+  "counts": {
+   "A1": {
+    "passed": 61,
+    "failed": 9,
+    "error": 0,
+    "skipped": 3
+   },
+   "A2": {
+    "passed": 61,
+    "failed": 9,
+    "error": 0,
+    "skipped": 3
+   },
+   "B1": {
+    "passed": 70,
+    "failed": 0,
+    "error": 0,
+    "skipped": 3
+   },
+   "B2": {
+    "passed": 70,
+    "failed": 0,
+    "error": 0,
+    "skipped": 3
+   }
+  }
+ },
+ "valid": true,
+ "total_setup_secs": 29.5,
+ "pr_url": "https://github.com/jpadilla/pyjwt/pull/1208",
+ "issue_url": "https://github.com/jpadilla/pyjwt/issues/914"
+}

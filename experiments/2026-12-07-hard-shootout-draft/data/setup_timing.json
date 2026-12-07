@@ -1,0 +1,106 @@
+{
+ "tomlkit-716": {
+  "clone_s": 1.7,
+  "image_build_nocache_s": 4.6,
+  "build_ok": true,
+  "hidden_test_run_s": 4.8,
+  "total_s": 11.0,
+  "measured_ct": "2026-12-06 19:08 CST"
+ },
+ "tomlkit-717": {
+  "clone_s": 1.7,
+  "image_build_nocache_s": 4.5,
+  "build_ok": true,
+  "hidden_test_run_s": 1.0,
+  "total_s": 7.2,
+  "measured_ct": "2026-12-06 19:08 CST"
+ },
+ "tenacity-653": {
+  "clone_s": 1.3,
+  "image_build_nocache_s": 6.1,
+  "build_ok": true,
+  "hidden_test_run_s": 3.3,
+  "total_s": 10.8,
+  "measured_ct": "2026-12-06 19:09 CST"
+ },
+ "pydsettings-1006": {
+  "clone_s": 1.7,
+  "image_build_nocache_s": 6.1,
+  "build_ok": true,
+  "hidden_test_run_s": 3.8,
+  "total_s": 11.6,
+  "measured_ct": "2026-12-06 19:09 CST"
+ },
+ "pytest-15053": {
+  "clone_s": 3.3,
+  "image_build_nocache_s": 12.1,
+  "build_ok": true,
+  "hidden_test_run_s": 7.5,
+  "total_s": 22.8,
+  "measured_ct": "2026-12-06 19:09 CST"
+ },
+ "babel-1299": {
+  "clone_s": 1.8,
+  "image_build_nocache_s": 28.3,
+  "build_ok": true,
+  "hidden_test_run_s": 5.1,
+  "total_s": 35.2,
+  "measured_ct": "2026-12-06 19:10 CST"
+ },
+ "black-5533": {
+  "clone_s": 2.1,
+  "image_build_nocache_s": 12.7,
+  "build_ok": true,
+  "hidden_test_run_s": 23.0,
+  "total_s": 37.8,
+  "measured_ct": "2026-12-06 19:10 CST"
+ },
+ "markdown-it-439": {
+  "clone_s": 1.5,
+  "image_build_nocache_s": 4.9,
+  "build_ok": true,
+  "hidden_test_run_s": 1.2,
+  "total_s": 7.6,
+  "measured_ct": "2026-12-06 19:10 CST"
+ },
+ "pyjwt-1208": {
+  "clone_s": 1.3,
+  "image_build_nocache_s": 5.8,
+  "build_ok": true,
+  "hidden_test_run_s": 5.5,
+  "total_s": 12.6,
+  "measured_ct": "2026-12-06 19:11 CST"
+ },
+ "markdown-1648": {
+  "clone_s": 1.9,
+  "image_build_nocache_s": 6.0,
+  "build_ok": true,
+  "hidden_test_run_s": 1.2,
+  "total_s": 9.1,
+  "measured_ct": "2026-12-06 19:11 CST"
+ },
+ "sqlglot-9170": {
+  "clone_s": 3.2,
+  "image_build_nocache_s": 13.2,
+  "build_ok": true,
+  "hidden_test_run_s": 22.8,
+  "total_s": 39.1,
+  "measured_ct": "2026-12-06 19:12 CST"
+ },
+ "tinydb-658": {
+  "clone_s": 1.3,
+  "image_build_nocache_s": 5.2,
+  "build_ok": true,
+  "hidden_test_run_s": 2.9,
+  "total_s": 9.4,
+  "measured_ct": "2026-12-06 19:12 CST"
+ },
+ "black-5455": {
+  "clone_s": 1.8,
+  "image_build_nocache_s": 15.9,
+  "build_ok": true,
+  "hidden_test_run_s": 21.3,
+  "total_s": 39.0,
+  "measured_ct": "2026-12-06 19:14 CST"
+ }
+}

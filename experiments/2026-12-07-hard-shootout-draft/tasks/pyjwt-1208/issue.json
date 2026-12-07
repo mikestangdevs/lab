@@ -1,0 +1,5 @@
+{
+  "body": "When the `jwks_client.get_jwk_set` function finds the keys in the cache, it gets a PyJWKSet object, if not, it performs a fech and gets a JSON object. In both cases it checks if the data is a Dictionary, causing the check to fail when the data was retrieved from the cache.\r\n\r\nhttps://github.com/jpadilla/pyjwt/blob/95638cf04f83b3e2c289b28810501e53195ff938/jwt/jwks_client.py#L68\r\n\r\nThe right code would return the object found in the cache.\r\n",
+  "title": "The JWKS endpoint did not return a JSON object when keys are found in the cache",
+  "url": "https://github.com/jpadilla/pyjwt/issues/914"
+}

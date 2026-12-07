@@ -1,0 +1,93 @@
+diff --git a/sqlglot/expressions/builders.py b/sqlglot/expressions/builders.py
+index b811238c..44cc6f88 100644
+--- a/sqlglot/expressions/builders.py
++++ b/sqlglot/expressions/builders.py
+@@ -344,7 +344,7 @@ def parse_identifier(name: str | Identifier, dialect: DialectType = None) -> Ide
+     return expression
+ 
+ 
+-INTERVAL_STRING_RE = re.compile(r"\s*(-?[0-9]+(?:\.[0-9]+)?)\s*([a-zA-Z]+)\s*")
++INTERVAL_STRING_RE = re.compile(r"\s*(?:@\s*)?(?:([+-])\s*)?([0-9]+(?:\.[0-9]+)?)\s*([a-zA-Z]+)\s*")
+ 
+ 
+ INTERVAL_DAY_TIME_RE = re.compile(
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 2426a085..af7d21cb 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -6763,16 +6763,17 @@ class Parser:
+             except ValueError:
+                 self.raise_error(f"Invalid numeric interval literal: {this.name!r}")
+         elif this and this.is_string:
+-            parts = exp.INTERVAL_STRING_RE.findall(this.name)
+-            if parts and unit:
++            match = exp.INTERVAL_STRING_RE.search(this.name)
++            if unit and match:
+                 # Unconsume the eagerly-parsed unit, since the real unit was part of the string
+                 unit = None
+                 self._retreat(unit_index)
+ 
+-            if len(parts) == 1:
+-                this = exp.Literal.string(parts[0][0])
+-                unit = self.expression(exp.Var(this=parts[0][1].upper()))
+-                fraction_in_string = "." in parts[0][0]
++            if match and match[0] == this.name:
++                sign, value, unit_name = match.groups()
++                this = exp.Literal.string(f"-{value}" if sign == "-" else value)
++                unit = self.expression(exp.Var(this=unit_name.upper()))
++                fraction_in_string = "." in value
+ 
+         if self.INTERVAL_SPANS and self._match_text_seq("TO"):
+             unit = self.expression(
+diff --git a/sqlglot/parsers/postgres.py b/sqlglot/parsers/postgres.py
+index 9e94cee7..3eb0b662 100644
+--- a/sqlglot/parsers/postgres.py
++++ b/sqlglot/parsers/postgres.py
+@@ -2,6 +2,7 @@ from __future__ import annotations
+ 
+ import re
+ import typing as t
++from decimal import Decimal
+ from functools import partial
+ 
+ from sqlglot import exp, parser
+@@ -22,6 +23,7 @@ if t.TYPE_CHECKING:
+ 
+ 
+ SIMPLE_INTERVAL_RE = re.compile(r"\s*(?:[+-]?\s*[0-9]+(?:\.[0-9]*)?|\.[0-9]+)\s*[a-zA-Z]+\s*")
++ISO_INTERVAL_RE = re.compile(r"P(T?)(-?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))([A-Z])")
+ 
+ 
+ MAKE_INTERVAL_KWARGS = {
+@@ -374,6 +376,31 @@ class PostgresParser(parser.Parser):
+         self._match_text_seq("S")
+         return self.expression(exp.Placeholder(this=this))
+ 
++    def _parse_interval_span(
++        self, this: exp.Expr, parse_function_unit: bool = True
++    ) -> exp.Interval:
++        if (
++            this.is_string
++            and this.name.startswith("P")
++            and not self._match_texts(
++                {"YEAR", "MONTH", "DAY", "HOUR", "MINUTE", "SECOND"}, advance=False
++            )
++        ):
++            match = ISO_INTERVAL_RE.fullmatch(this.name)
++            if match:
++                time, value, unit = match.groups()
++                if unit in ("HMS" if time else "YMWD"):
++                    value = f"{Decimal(value):f}"
++                    return self.expression(
++                        exp.Interval(
++                            this=exp.Literal.string(value),
++                            unit=exp.var("MONTH" if unit == "M" and not time else unit),
++                            fraction_in_string="." in value or None,
++                        )
++                    )
++
++        return super()._parse_interval_span(this, parse_function_unit)
++
+     def _parse_date_part(self, part: exp.Expr | None) -> exp.Extract:
+         self._match(TokenType.COMMA)
+         if part and part.is_string and exp.SAFE_IDENTIFIER_RE.fullmatch(part.name):

@@ -1,0 +1,58 @@
+        # the table's actual contents again.
+        db = TinyDB(tmp_path / 'test.db', storage=JSONStorage)
+        db.drop_tables()
+    
+        # A set is not JSON-serializable, so ``storage.write()`` fails
+        # *after* the document ID was already assigned
+        with pytest.raises(TypeError):
+            db.insert({'a': {1}})
+    
+        assert db.all() == []
+>       assert db.insert({'a': 1}) == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = insert({'a': 1})
+E        +    where insert = <TinyDB tables=['_default'], tables_count=1, default_table_documents_count=1, all_tables_documents_count=['_default=1']>.insert
+
+tests/test_tinydb.py:172: AssertionError
+_____________ test_insert_multiple_write_failure_resets_id_counter _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_insert_multiple_write_fai0')
+
+    def test_insert_multiple_write_failure_resets_id_counter(tmp_path):
+        # See issue #657: same as above, but for ``insert_multiple`` where
+        # the IDs for the whole batch are assigned before the write fails.
+        db = TinyDB(tmp_path / 'test.db', storage=JSONStorage)
+        db.drop_tables()
+    
+        with pytest.raises(TypeError):
+            db.insert_multiple([{'a': 1}, {'b': {2}}])
+    
+        assert db.all() == []
+>       assert db.insert({'a': 1}) == 1
+E       AssertionError: assert 3 == 1
+E        +  where 3 = insert({'a': 1})
+E        +    where insert = <TinyDB tables=['_default'], tables_count=1, default_table_documents_count=1, all_tables_documents_count=['_default=1']>.insert
+
+tests/test_tinydb.py:185: AssertionError
+--------------------- generated xml file: /work/_junit.xml ---------------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover
+---------------------------------------------------------
+tinydb/__init__.py          5      0      0      0   100%
+tinydb/database.py         53      0     10      0   100%
+tinydb/middlewares.py      44      3     14      3    90%
+tinydb/mypy_plugin.py      26     26      2      0     0%
+tinydb/operations.py       26      0      0      0   100%
+tinydb/queries.py         139      3     34      5    95%
+tinydb/storages.py         57      0      8      0   100%
+tinydb/table.py           265      1    114      8    98%
+tinydb/utils.py            78      1     18      1    98%
+tinydb/version.py           1      0      0      0   100%
+---------------------------------------------------------
+TOTAL                     694     34    200     17    94%
+=========================== short test summary info ============================
+FAILED tests/test_tinydb.py::test_insert_write_failure_resets_id_counter - As...
+FAILED tests/test_tinydb.py::test_insert_multiple_write_failure_resets_id_counter
+======================== 2 failed, 160 passed in 2.10s =========================

@@ -1,0 +1,5 @@
+{
+  "body": "tomlkit 0.15.1 and earlier fail to parse out-of-order table header. The following example is valid TOML and loads fine with stdlib `tomllib`.\n\n```python\nimport tomllib, tomlkit\n\ndoc = \"\"\"\\\n[a]\nb.c = 1\nb.d = 2\n\n[x]\ny = 1\n\n[a.b.e]\nf = 3\n\"\"\"\n\ntomllib.loads(doc)   # OK\ntomlkit.loads(doc)   # ParseError: Key \"b\" already exists. at line 9 col 0\n```\n\nWe noticed this problem while parsing the `pyproject.toml` file of `geventhttpclient-2.5.0` https://raw.githubusercontent.com/geventhttpclient/geventhttpclient/refs/tags/2.5.0/pyproject.toml . See https://github.com/python-wheel-build/fromager/issues/1356",
+  "title": "tomlkit 0.15.1 fails on out-of-order table header",
+  "url": "https://github.com/python-poetry/tomlkit/issues/632"
+}

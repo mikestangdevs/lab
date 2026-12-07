@@ -1,0 +1,20 @@
+{
+ "task": "black-5455",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T19:01:34-06:00",
+ "wall_s": 478.0,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 3 files changed, 25 insertions(+), 5 deletions(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 1,
+ "f2p_failed": [
+  "tests.test_format::test_simple_format[preview_keep_commented_expressions_together]"
+ ],
+ "p2p_total": 257,
+ "p2p_failed": [],
+ "passed": false
+}

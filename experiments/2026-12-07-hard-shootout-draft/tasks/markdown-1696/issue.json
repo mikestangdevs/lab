@@ -1,0 +1,5 @@
+{
+  "body": "Since 3.11.1, some emphasis sequences after an unclosed `***` drop characters from the output. 3.11 and earlier keep all the text.\n\n```python\nimport markdown\nmarkdown.markdown('***l* * **e**')\n```\n\n| version | output |\n|---|---|\n| 3.11 | `<p><strong><em>l</em> * </strong>e**</p>` |\n| 3.11.1, 3.11.2, 3.11.3 | `<p>**<em>l</em> <strong>*</strong>**</p>` (the `e` is lost) |\n\nThe same happens across a line break (`'***l*\\n* **e**'`). A case closer to real text:\n\n```python\nmarkdown.markdown('***Le souffle** : x\\n* **Amor Fati** : rectiligne')\n# 3.11.3: '<p>*<strong>Le souffle</strong> : x\\n<strong>**Amor Fa</strong>** : rectiligne</p>'\n```\n\nHere `ti` is lost from \"Amor Fati\".\n\nThis comes from user content on a site that renders Markdown with Python-Markdown. In a sample of about 28,000 real documents, 2 fields lose text this way with 3.11.3. All the other emphasis differences we saw from 3.10.3 keep the text.\n",
+  "title": "Text lost after an unclosed *** (regression in 3.11.1)",
+  "url": "https://github.com/Python-Markdown/markdown/issues/1694"
+}

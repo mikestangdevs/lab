@@ -1,0 +1,38 @@
+{
+ "task": "pytest-15053",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T18:52:47-06:00",
+ "wall_s": 442.1,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 2 files changed, 27 insertions(+), 11 deletions(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 19,
+ "f2p_failed": [
+  "testing.python.fixtures.TestParameterizedSubRequest::test_call_from_fixture",
+  "testing.python.fixtures.TestParameterizedSubRequest::test_call_from_test",
+  "testing.python.fixtures.TestParameterizedSubRequest::test_external_fixture",
+  "testing.python.fixtures.TestParameterizedSubRequest::test_non_relative_path",
+  "testing.python.fixtures.TestShowFixtures::test_show_fixtures_different_files",
+  "testing.python.fixtures.TestShowFixtures::test_show_fixtures_indented_doc",
+  "testing.python.fixtures.TestShowFixtures::test_show_fixtures_indented_doc_first_line_unindented",
+  "testing.python.fixtures.TestShowFixtures::test_show_fixtures_indented_in_class",
+  "testing.python.fixtures.TestShowFixtures::test_show_fixtures_testmodule",
+  "testing.python.fixtures.TestShowFixtures::test_show_fixtures_trimmed_doc",
+  "testing.python.fixtures.TestShowFixtures::test_show_fixtures_with_same_name",
+  "testing.python.fixtures::test_fixture_named_request",
+  "testing.python.show_fixtures_per_test::test_fixtures_in_conftest",
+  "testing.python.show_fixtures_per_test::test_fixtures_in_module",
+  "testing.python.show_fixtures_per_test::test_multiline_docstring_in_module",
+  "testing.python.show_fixtures_per_test::test_should_show_fixtures_used_by_test",
+  "testing.python.show_fixtures_per_test::test_should_show_parametrized_fixtures_used_by_test",
+  "testing.python.show_fixtures_per_test::test_verbose_include_multiline_docstring",
+  "testing.python.show_fixtures_per_test::test_verbose_include_private_fixtures_and_loc"
+ ],
+ "p2p_total": 233,
+ "p2p_failed": [],
+ "passed": false
+}

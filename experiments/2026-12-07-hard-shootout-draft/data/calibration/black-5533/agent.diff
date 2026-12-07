@@ -1,0 +1,692 @@
+diff --git a/_tmp/debug.py b/_tmp/debug.py
+new file mode 100644
+index 0000000..b542fc9
+--- /dev/null
++++ b/_tmp/debug.py
+@@ -0,0 +1,28 @@
++import black.linegen as lg
++from black import format_str, FileMode
++from blib2to3.pgen2 import token
++
++orig = lg.delimiter_split
++
++def wrap(line, features, mode):
++    bt = line.bracket_tracker
++    try:
++        prio = bt.max_delimiter_priority(exclude={id(line.leaves[-1])})
++    except ValueError:
++        prio = None
++    print("DELIM CALL prio", prio)
++    for i,l in enumerate(line.leaves):
++        print(i, repr(l.value), l.type, "depth", l.bracket_depth, "delim", bt.delimiters.get(id(l)))
++    print("---")
++    return orig(line, features, mode)
++
++lg.delimiter_split = wrap
++
++src = '''handler = (  # comment
++    lambda x=(
++        # comment
++        1,
++    ): x
++)
++'''
++print(format_str(src, mode=FileMode()))
+diff --git a/_tmp/debug10.py b/_tmp/debug10.py
+new file mode 100644
+index 0000000..57f329b
+--- /dev/null
++++ b/_tmp/debug10.py
+@@ -0,0 +1,47 @@
++import black.linegen as lg
++from black import _format_str_once, FileMode
++from black.nodes import syms
++
++orig=lg.delimiter_split
++def wrap(line,features,mode):
++    bt=line.bracket_tracker
++    try: prio=bt.max_delimiter_priority(exclude={id(line.leaves[-1])})
++    except ValueError: prio=None
++    if prio==18 and any(l.value in {')',']'} for l in line.leaves):
++        print("LINE",[l.value for l in line.leaves])
++        last=line.leaves[-1]
++        p=last
++        while p:
++            print("   ",getattr(p,'type',None), repr(getattr(p,'value',None)))
++            p=p.parent
++        print("---")
++    return orig(line,features,mode)
++lg.delimiter_split=wrap
++for label,src in [
++("handler",'''handler = (  # comment
++    lambda x=(
++        # comment
++        1,
++    ): x
++)
++'''),
++("foo",'''foo(lambda x=(
++    # comment
++    1,
++): x)
++'''),
++("list",'''[lambda x=(
++    # comment
++    1,
++): x]
++'''),
++("result",'''result = (lambda x=(
++    # a standalone comment
++    1,
++    2,
++    3,
++): x)
++'''),
++]:
++    print("###",label)
++    print(_format_str_once(src, mode=FileMode()))
+diff --git a/_tmp/debug11.py b/_tmp/debug11.py
+new file mode 100644
+index 0000000..d4beb2c
+--- /dev/null
++++ b/_tmp/debug11.py
+@@ -0,0 +1,32 @@
++import black.linegen as lg
++from black import _format_str_once, FileMode
++from blib2to3.pgen2 import token
++
++orig=lg.delimiter_split
++def wrap(line,features,mode):
++    bt=line.bracket_tracker
++    try: prio=bt.max_delimiter_priority(exclude={id(line.leaves[-1])})
++    except ValueError: prio=None
++    if prio==18:
++        # only final leftover with colon
++        if any(l.value==':' for l in line.leaves) and any(l.value in {')',']'} for l in line.leaves):
++            print("LINE",[l.value for l in line.leaves])
++            last=line.leaves[-1]
++            p=last
++            while p:
++                print("   ",getattr(p,'type',None), repr(getattr(p,'value',None)), "children", [getattr(c,'value',None) for c in getattr(p,'children',[])])
++                p=p.parent
++            print('---')
++    return orig(line,features,mode)
++lg.delimiter_split=wrap
++cases={
++"v1":'a[lambda x=(\n    # comment\n    1,\n): x]\n',
++"v2":'a[lambda x=(\n    # comment\n    1,\n): x, 2]\n',
++"v3":'[lambda x=(\n    # comment\n    1,\n): x]\n',
++"v4":'(lambda x=(\n    # comment\n    1,\n): x)\n',
++"tuple":'foo((lambda x=(\n    # comment\n    1,\n): x,))\n',
++"call":'foo(lambda x=(\n    # comment\n    1,\n): x)\n',
++}
++for k,v in cases.items():
++    print("###",k)
++    print(_format_str_once(v, mode=FileMode()))
+diff --git a/_tmp/debug2.py b/_tmp/debug2.py
+new file mode 100644
+index 0000000..278a384
+--- /dev/null
++++ b/_tmp/debug2.py
+@@ -0,0 +1,22 @@
++import black.linegen as lg
++from black import format_str, FileMode
++
++orig = lg.delimiter_split
++
++def wrap(line, features, mode):
++    bt = line.bracket_tracker
++    try:
++        prio = bt.max_delimiter_priority(exclude={id(line.leaves[-1])})
++    except ValueError:
++        prio = None
++    print("DELIM CALL prio", prio, "inside", line.inside_brackets)
++    for i,l in enumerate(line.leaves):
++        print(i, repr(l.value), "depth", l.bracket_depth, "delim", bt.delimiters.get(id(l)), "parent", getattr(l.parent,'type',None))
++    print("---")
++    return orig(line, features, mode)
++
++lg.delimiter_split = wrap
++for src in ['x = [1, 2, 3]\n', 'x = (1, 2, 3)\n', 'x = {\n  "a": (1,2,3),\n}\n', 'def f(x=(1,2,3)):\n    pass\n']:
++    print("SRC", repr(src))
++    print(format_str(src, mode=FileMode()))
++    print("=====")
+diff --git a/_tmp/debug3.py b/_tmp/debug3.py
+new file mode 100644
+index 0000000..9cdc229
+--- /dev/null
++++ b/_tmp/debug3.py
+@@ -0,0 +1,29 @@
++import black.linegen as lg
++from black import format_str, FileMode
++
++orig = lg.delimiter_split
++
++def wrap(line, features, mode):
++    bt = line.bracket_tracker
++    try:
++        prio = bt.max_delimiter_priority(exclude={id(line.leaves[-1])})
++    except ValueError:
++        prio = None
++    print("DELIM CALL prio", prio, "inside", line.inside_brackets, "text", repr(str(line)))
++    for i,l in enumerate(line.leaves):
++        print(i, repr(l.value), "depth", l.bracket_depth, "delim", bt.delimiters.get(id(l)), "parent", getattr(l.parent,'type',None))
++    print("---")
++    return orig(line, features, mode)
++
++lg.delimiter_split = wrap
++for src in [
++ 'x = [111111111111111111111, 222222222222222222222222, 3333333333333333333333]\n',
++ 'x = (111111111111111111111, 222222222222222222222222, 3333333333333333333333)\n',
++ 'def f(x=(11111111111111111111111111111111111111, 222222222222222222222222222222222222222222, 3333333333333333333333333333333333)):\n    pass\n',
++]:
++    print("SRC", repr(src))
++    try:
++        print(format_str(src, mode=FileMode()))
++    except Exception as e:
++        print(e)
++    print("=====")
+diff --git a/_tmp/debug4.py b/_tmp/debug4.py
+new file mode 100644
+index 0000000..7d4ad86
+--- /dev/null
++++ b/_tmp/debug4.py
+@@ -0,0 +1,31 @@
++import black.linegen as lg
++from black import format_str, FileMode
++from black.mode import Mode
++
++for name in ['delimiter_split','standalone_comment_split','right_hand_split_with_omits']:
++    orig = getattr(lg, name)
++    def make(orig, name):
++        def wrap(line, features, mode):
++            print(f">>> {name} IN inside={line.inside_brackets} leaves={[l.value for l in line.leaves]}")
++            try:
++                res = list(orig(line, features, mode))
++            except Exception as e:
++                print(f"<<< {name} raised {type(e).__name__}: {e}")
++                raise
++            for r in res:
++                print(f"<<< {name} OUT {[l.value for l in r.leaves]}")
++            return iter(res)
++        return wrap
++    setattr(lg, name, make(orig,name))
++
++src = '''handler = (  # comment
++    lambda x=a[
++        # comment
++        1,
++    ]: x
++)
++'''
++try:
++    print(format_str(src, mode=FileMode(magic_trailing_comma=False)))
++except Exception as e:
++    print("ERR", e)
+diff --git a/_tmp/debug5.py b/_tmp/debug5.py
+new file mode 100644
+index 0000000..2d4d78b
+--- /dev/null
++++ b/_tmp/debug5.py
+@@ -0,0 +1,16 @@
++import black
++from black import FileMode
++src = '''handler = (  # comment
++    lambda x=a[
++        # comment
++        1,
++    ]: x
++)
++'''
++for magic in [True, False]:
++    m=FileMode(magic_trailing_comma=magic)
++    p1=black._format_str_once(src,mode=m)
++    print("magic",magic,"PASS1:\n"+p1)
++    p2=black._format_str_once(p1,mode=m)
++    print("PASS2:\n"+p2)
++    print("======")
+diff --git a/_tmp/debug6.py b/_tmp/debug6.py
+new file mode 100644
+index 0000000..ed811fb
+--- /dev/null
++++ b/_tmp/debug6.py
+@@ -0,0 +1,41 @@
++import black.linegen as lg
++from black import _format_str_once, FileMode
++from blib2to3.pgen2 import token
++from black.nodes import syms
++
++orig = lg.delimiter_split
++seen=0
++def wrap(line, features, mode):
++    global seen
++    bt=line.bracket_tracker
++    try: prio=bt.max_delimiter_priority(exclude={id(line.leaves[-1])})
++    except ValueError: prio=None
++    if prio==18 and any(l.value==':' for l in line.leaves):
++        seen+=1
++        print("CALL", seen, [l.value for l in line.leaves])
++        for l in line.leaves:
++            if l.type==token.COMMA:
++                print(" comma", l.value, "parent", l.parent.type, syms.__dict__)
++                p=l.parent
++                chain=[]
++                while p:
++                    chain.append(p.type)
++                    p=p.parent
++                print("  comma ancestors", chain)
++        last=line.leaves[-1]
++        chain=[]
++        p=last
++        while p:
++            chain.append((getattr(p,'type',None), getattr(p,'value',None)))
++            p=p.parent
++        print("  last chain", chain)
++    return orig(line,features,mode)
++lg.delimiter_split=wrap
++src='''handler = (  # comment
++    lambda x=(
++        # comment
++        1,
++    ): x
++)
++'''
++print(_format_str_once(src, mode=FileMode()))
+diff --git a/_tmp/debug7.py b/_tmp/debug7.py
+new file mode 100644
+index 0000000..77d76fe
+--- /dev/null
++++ b/_tmp/debug7.py
+@@ -0,0 +1,18 @@
++import traceback
++from black.lines import Line
++from black import _format_str_once, FileMode
++
++orig=Line.remove_trailing_comma
++def wrap(self):
++    print("REMOVE on leaves", [l.value for l in self.leaves], "last", repr(self.leaves[-1].value), "parent", getattr(self.leaves[-1].parent,'type',None))
++    traceback.print_stack(limit=8)
++    return orig(self)
++Line.remove_trailing_comma=wrap
++src='''handler = (  # comment
++    lambda x=a[
++        # comment
++        1,
++    ]: x
++)
++'''
++print(_format_str_once(src, mode=FileMode(magic_trailing_comma=False)))
+diff --git a/_tmp/debug8.py b/_tmp/debug8.py
+new file mode 100644
+index 0000000..4120430
+--- /dev/null
++++ b/_tmp/debug8.py
+@@ -0,0 +1,27 @@
++import black.linegen as lg
++from black import _format_str_once, FileMode
++
++orig = lg.delimiter_split
++def wrap(line, features, mode):
++    bt=line.bracket_tracker
++    try: prio=bt.max_delimiter_priority(exclude={id(line.leaves[-1])})
++    except ValueError: prio=None
++    print("DELIM inside",line.inside_brackets,"prio",prio,[ (l.value,l.bracket_depth,bt.delimiters.get(id(l))) for l in line.leaves])
++    return orig(line,features,mode)
++lg.delimiter_split=wrap
++for src in [
++'''foo(lambda x=(
++    # comment
++    1,
++): x)
++''',
++'''handler = (  # comment
++    lambda x=(
++        # comment
++        1,
++    ): x
++)
++''']:
++    print("SRC",src)
++    print(_format_str_once(src, mode=FileMode(magic_trailing_comma=False)))
++    print("====")
+diff --git a/_tmp/debug9.py b/_tmp/debug9.py
+new file mode 100644
+index 0000000..0b3a4a8
+--- /dev/null
++++ b/_tmp/debug9.py
+@@ -0,0 +1,44 @@
++import black.linegen as lg
++from black import _format_str_once, FileMode
++
++orig = lg.delimiter_split
++def wrap(line, features, mode):
++    bt=line.bracket_tracker
++    try: prio=bt.max_delimiter_priority(exclude={id(line.leaves[-1])})
++    except ValueError: prio=None
++    print("DELIM IN prio",prio,[ (l.value,l.bracket_depth,bt.delimiters.get(id(l))) for l in line.leaves])
++    try:
++        res=list(orig(line,features,mode))
++    except Exception as e:
++        print("DELIM raised",e); raise
++    for r in res: print("DELIM OUT",[l.value for l in r.leaves])
++    return iter(res)
++lg.delimiter_split=wrap
++for name in ['standalone_comment_split','right_hand_split_with_omits']:
++    o=getattr(lg,name)
++    def make(o,name):
++        def w(line,features,mode):
++            print(f"{name} IN",[l.value for l in line.leaves])
++            try: res=list(o(line,features,mode))
++            except Exception as e:
++                print(f"{name} raised {e}"); raise
++            for r in res: print(f"{name} OUT",[l.value for l in r.leaves])
++            return iter(res)
++        return w
++    setattr(lg,name,make(o,name))
++for src in [
++'''foo(lambda x=(
++    # comment
++    1,
++): x)
++''',
++'''handler = (  # comment
++    lambda x=(
++        # comment
++        1,
++    ): x
++)
++''']:
++    print("SRC",src)
++    print(_format_str_once(src, mode=FileMode()))
++    print("====")
+diff --git a/_tmp/run_cases.py b/_tmp/run_cases.py
+new file mode 100644
+index 0000000..6800234
+--- /dev/null
++++ b/_tmp/run_cases.py
+@@ -0,0 +1,59 @@
++import black
++from black import FileMode
++cases = {
++"main": '''handler = (  # comment
++    lambda x=(
++        # comment
++        1,
++    ): x
++)
++''',
++"main_name": '''handler = (  # comment
++    lambda x=(
++        # comment
++        1,
++    ): x
++).__name__
++''',
++"sub_default": '''handler = (  # comment
++    lambda x=a[
++        # comment
++        1,
++    ]: x
++)
++''',
++"sub_direct": '''a[lambda x=(
++    # comment
++    1,
++): x]
++''',
++"sub_direct2": '''a[lambda x=(
++    # comment
++    1,
++): x, 2]
++''',
++"list": '''[lambda x=(
++    # comment
++    1,
++): x]
++''',
++"call": '''foo(lambda x=(
++    # comment
++    1,
++): x)
++''',
++"tuple": '''(lambda x=(
++    # comment
++    1,
++): x)
++''',
++}
++for magic in [True, False]:
++    print("######## magic", magic)
++    m=FileMode(magic_trailing_comma=magic)
++    for k,v in cases.items():
++        print("###",k)
++        try:
++            print(black.format_str(v, mode=m))
++        except Exception as e:
++            print("ERROR", type(e).__name__, e)
+diff --git a/_tmp/t1.py b/_tmp/t1.py
+new file mode 100644
+index 0000000..0941b3e
+--- /dev/null
++++ b/_tmp/t1.py
+@@ -0,0 +1,6 @@
++handler = (  # comment
++    lambda x=(
++    # comment
++    1,
++    ): x,
++)
+diff --git a/_tmp/t2.py b/_tmp/t2.py
+new file mode 100644
+index 0000000..c189096
+--- /dev/null
++++ b/_tmp/t2.py
+@@ -0,0 +1,6 @@
++handler = (  # comment
++    lambda x=(
++    # comment
++    1,
++    ): x,
++).__name__
+diff --git a/_tmp/t3.py b/_tmp/t3.py
+new file mode 100644
+index 0000000..f3fdbdd
+--- /dev/null
++++ b/_tmp/t3.py
+@@ -0,0 +1,5 @@
++handler = (  # comment
++    lambda x=a[
++    # comment
++    1]: x
++)
+diff --git a/_tmp/t4.py b/_tmp/t4.py
+new file mode 100644
+index 0000000..b13dbdd
+--- /dev/null
++++ b/_tmp/t4.py
+@@ -0,0 +1,5 @@
++handler = (  # comment
++    lambda x=(
++    # comment
++    1,): x
++)
+diff --git a/_tmp/v1.py b/_tmp/v1.py
+new file mode 100644
+index 0000000..8885ca5
+--- /dev/null
++++ b/_tmp/v1.py
+@@ -0,0 +1,6 @@
++a[
++    lambda x=(
++    # comment
++    1,
++    ): x,
++]
+diff --git a/_tmp/v2.py b/_tmp/v2.py
+new file mode 100644
+index 0000000..16123da
+--- /dev/null
++++ b/_tmp/v2.py
+@@ -0,0 +1,7 @@
++a[
++    lambda x=(
++    # comment
++    1,
++    ): x,
++    2,
++]
+diff --git a/_tmp/v3.py b/_tmp/v3.py
+new file mode 100644
+index 0000000..d8d59e2
+--- /dev/null
++++ b/_tmp/v3.py
+@@ -0,0 +1,6 @@
++[
++    lambda x=(
++    # comment
++    1,
++    ): x,
++]
+diff --git a/_tmp/v4.py b/_tmp/v4.py
+new file mode 100644
+index 0000000..857ecd0
+--- /dev/null
++++ b/_tmp/v4.py
+@@ -0,0 +1,6 @@
++(
++    lambda x=(
++    # comment
++    1,
++    ): x,
++)
+diff --git a/src/black/linegen.py b/src/black/linegen.py
+index 08abd6a..2749687 100644
+--- a/src/black/linegen.py
++++ b/src/black/linegen.py
+@@ -1569,6 +1569,54 @@ def _safe_add_trailing_comma(safe: bool, delimiter_priority: int, line: Line) ->
+     return line
+ 
+ 
++def _is_ancestor(ancestor: LN, node: LN) -> bool:
++    while node is not None:
++        if node is ancestor:
++            return True
++        node = node.parent
++    return False
++
++
++def _trailing_comma_would_change_meaning(last_leaf: Leaf) -> bool:
++    """Return True if appending a comma after `last_leaf` would change its context.
++
++    The comma is inserted just before the next enclosing closing bracket. That is
++    unsafe for grouping parentheses (it turns them into a tuple) and for a
++    single-element subscript (it turns the index into a tuple).
++    """
++    node: LN = last_leaf
++    while True:
++        parent = node.parent
++        if parent is None:
++            return False
++
++        if parent.type == syms.atom:
++            opening = parent.children[0] if parent.children else None
++            if opening is not None and opening.type == token.LPAR:
++                middle = parent.children[1] if len(parent.children) == 3 else None
++                if middle is None or middle.type != syms.testlist_gexp:
++                    return True
++                if any(
++                    child.type in {syms.comp_for, syms.old_comp_for}
++                    for child in middle.children
++                ):
++                    return True
++            return False
++
++        if parent.type == syms.trailer:
++            opening = parent.children[0]
++            if opening.type == token.LPAR:
++                return False
++            if opening.type == token.LSQB:
++                if node.type != syms.subscriptlist:
++                    return True
++                return not any(
++                    child.type == token.COMMA for child in node.children
++                )
++
++        node = parent
++
++
+ MIGRATE_COMMENT_DELIMITERS = {STRING_PRIORITY, COMMA_PRIORITY}
+ 
+ 
+@@ -1715,6 +1763,7 @@ def delimiter_split(
+     )
+     lowest_depth = sys.maxsize
+     trailing_comma_safe = True
++    last_delimiter: Leaf | None = None
+ 
+     def append_to_line(leaf: Leaf) -> Iterator[Line]:
+         """Append `leaf` to current line or to new line if appending impossible."""
+@@ -1757,6 +1806,7 @@ def append_comments(leaf: Leaf) -> Iterator[Line]:
+ 
+         leaf_priority = bt.delimiters.get(id(leaf))
+         if leaf_priority == delimiter_priority:
++            last_delimiter = leaf
+             if (
+                 leaf_idx + 1 < len(line.leaves)
+                 and delimiter_priority not in MIGRATE_COMMENT_DELIMITERS
+@@ -1769,8 +1819,16 @@ def append_comments(leaf: Leaf) -> Iterator[Line]:
+             )
+ 
+     if current_line:
++        safe = trailing_comma_safe
++        if (
++            last_delimiter is not None
++            and last_delimiter.parent is not None
++            and not _is_ancestor(last_delimiter.parent, current_line.leaves[-1])
++            and _trailing_comma_would_change_meaning(current_line.leaves[-1])
++        ):
++            safe = False
+         current_line = _safe_add_trailing_comma(
+-            trailing_comma_safe, delimiter_priority, current_line
++            safe, delimiter_priority, current_line
+         )
+         yield current_line
+ 
+diff --git a/src/black/lines.py b/src/black/lines.py
+index 123b489..ac43ed3 100644
+--- a/src/black/lines.py
++++ b/src/black/lines.py
+@@ -44,6 +44,23 @@
+ LN = Union[Leaf, Node]
+ 
+ 
++def _is_one_element_subscript(closing: Leaf) -> bool:
++    """Return True if `closing` ends a one-element subscript like ``a[x,]``."""
++    if (
++        closing.type != token.RSQB
++        or closing.parent is None
++        or closing.parent.type != syms.trailer
++    ):
++        return False
++    subscriptlist = closing.prev_sibling
++    if subscriptlist is None or subscriptlist.type != syms.subscriptlist:
++        return False
++    return (
++        len(subscriptlist.children) == 2
++        and subscriptlist.children[1].type == token.COMMA
++    )
++
++
+ @dataclass
+ class Line:
+     """Holds leaves and comments. Can be printed with `str(line)`."""
+@@ -104,7 +121,8 @@ def append(
+                 # when its opening bracket was split onto an earlier line (for
+                 # example by a standalone comment inside the tuple), so verify
+                 # against the tree here before dropping the comma.
+-                leaf.parent is not None and is_one_tuple(leaf.parent)
++                (leaf.parent is not None and is_one_tuple(leaf.parent))
++                or _is_one_element_subscript(leaf)
+             ):
+                 self.remove_trailing_comma()
+         if not self.append_comment(leaf):

@@ -1,0 +1,166 @@
+{
+ "spec": {
+  "id": "networkx-8881",
+  "repo": "networkx/networkx",
+  "pr": 8881,
+  "issue": 8827,
+  "merge": "c279073cc3",
+  "tests": [
+   "networkx/algorithms/centrality/tests/test_group.py"
+  ],
+  "targets": [
+   "networkx/algorithms/centrality/tests/test_group.py",
+   "networkx/algorithms/centrality/tests/test_betweenness_centrality.py"
+  ],
+  "install": "pip install --no-cache-dir -e . pytest numpy scipy"
+ },
+ "merge": "c279073cc33dab38777e701370210d0a7a98849a",
+ "base": "0e3f58edd891bbef8f8013f147e8b679deba9970",
+ "changed": [
+  "networkx/algorithms/centrality/group.py",
+  "networkx/algorithms/centrality/tests/test_group.py"
+ ],
+ "src": [
+  "networkx/algorithms/centrality/group.py"
+ ],
+ "hidden": [
+  "networkx/algorithms/centrality/tests/test_group.py"
+ ],
+ "dropped": [],
+ "build_secs": 0.3,
+ "prep_secs": 0.1,
+ "validation": {
+  "f2p": [],
+  "p2p": [
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_K5",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_K5_endpoints",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_P3",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_P3_endpoints",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_P3_normalized",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_directed_path",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_directed_path_normalized",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_disconnected_path",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_disconnected_path_endpoints",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_florentine_families_graph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_k_out_of_bounds_raises",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_krackhardt_kite_graph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_krackhardt_kite_graph_normalized",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_ladder_graph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_les_miserables_graph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_sample_from_P3",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[False-False-False-3-expected15]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[False-False-False-None-expected14]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[False-False-True-3-expected13]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[False-False-True-None-expected12]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[False-True-False-3-expected11]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[False-True-False-None-expected10]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[False-True-True-3-expected9]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[False-True-True-None-expected8]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[True-False-False-3-expected7]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[True-False-False-None-expected6]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[True-False-True-3-expected5]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[True-False-True-None-expected4]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[True-True-False-3-expected3]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[True-True-False-None-expected2]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[True-True-True-3-expected1]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_cycle_graph[True-True-True-None-expected0]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[False-False-False-1-expected15]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[False-False-False-None-expected14]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[False-False-True-1-expected13]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[False-False-True-None-expected12]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[False-True-False-1-expected11]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[False-True-False-None-expected10]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[False-True-True-1-expected9]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[False-True-True-None-expected8]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[True-False-False-1-expected7]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[True-False-False-None-expected6]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[True-False-True-1-expected5]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[True-False-True-None-expected4]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[True-True-False-1-expected3]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[True-True-False-None-expected2]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[True-True-True-1-expected1]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestBetweennessCentrality::test_scale_with_k_on_star_graph[True-True-True-None-expected0]",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestEdgeBetweennessCentrality::test_C4",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestEdgeBetweennessCentrality::test_K5",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestEdgeBetweennessCentrality::test_P4",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestEdgeBetweennessCentrality::test_balanced_tree",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestEdgeBetweennessCentrality::test_edge_betweenness_k",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestEdgeBetweennessCentrality::test_normalized_K5",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestEdgeBetweennessCentrality::test_normalized_P4",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_G",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_G2",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_G3",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_G4",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_K5",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_P3",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_P3_normalized",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_florentine_families_graph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_krackhardt_kite_graph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_krackhardt_kite_graph_normalized",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_ladder_graph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedBetweennessCentrality::test_les_miserables_graph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedEdgeBetweennessCentrality::test_C4",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedEdgeBetweennessCentrality::test_K5",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedEdgeBetweennessCentrality::test_P4",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedEdgeBetweennessCentrality::test_balanced_tree",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedEdgeBetweennessCentrality::test_normalized_weighted_graph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedEdgeBetweennessCentrality::test_normalized_weighted_multigraph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedEdgeBetweennessCentrality::test_weighted_graph",
+   "networkx.algorithms.centrality.tests.test_betweenness_centrality.TestWeightedEdgeBetweennessCentrality::test_weighted_multigraph"
+  ],
+  "broken_by_gold": [],
+  "flaky": [],
+  "runs": [
+   {
+    "rc": 0,
+    "secs": 1.0,
+    "tail": "........................................................................ [ 96%]\n...                                                                      [100%]\n75 passed, 1 skipped in 0.11s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 1.0,
+    "tail": "........................................................................ [ 96%]\n...                                                                      [100%]\n75 passed, 1 skipped in 0.11s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 1.0,
+    "tail": "........................................................................ [ 96%]\n...                                                                      [100%]\n75 passed, 1 skipped in 0.11s\n"
+   },
+   {
+    "rc": 0,
+    "secs": 0.9,
+    "tail": "........................................................................ [ 96%]\n...                                                                      [100%]\n75 passed, 1 skipped in 0.11s\n"
+   }
+  ],
+  "counts": {
+   "A1": {
+    "passed": 75,
+    "failed": 0,
+    "error": 0,
+    "skipped": 1
+   },
+   "A2": {
+    "passed": 75,
+    "failed": 0,
+    "error": 0,
+    "skipped": 1
+   },
+   "B1": {
+    "passed": 75,
+    "failed": 0,
+    "error": 0,
+    "skipped": 1
+   },
+   "B2": {
+    "passed": 75,
+    "failed": 0,
+    "error": 0,
+    "skipped": 1
+   }
+  }
+ },
+ "valid": false,
+ "total_setup_secs": 6.3,
+ "pr_url": "https://github.com/networkx/networkx/pull/8881",
+ "issue_url": "https://github.com/networkx/networkx/issues/8827"
+}

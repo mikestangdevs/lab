@@ -1,0 +1,147 @@
+diff --git a/pydantic_settings/sources/base.py b/pydantic_settings/sources/base.py
+index 034ffd2..97bf7ae 100644
+--- a/pydantic_settings/sources/base.py
++++ b/pydantic_settings/sources/base.py
+@@ -33,9 +33,9 @@ from .utils import (
+     InitState,
+     _annotation_is_complex,
+     _get_alias_names,
++    _get_field_annotation_and_metadata,
+     _get_field_metadata,
+     _get_model_fields,
+-    _resolve_type_alias,
+     _strip_annotated,
+     _union_is_complex,
+     _warn_if_field_info_incomplete,
+@@ -556,11 +556,9 @@ class PydanticBaseEnvSettingsSource(PydanticBaseSettingsSource):
+                 field_info.append((v_alias, self._apply_case_sensitive(env_prefix + v_alias), False))
+ 
+         if not v_alias or self.config.get('populate_by_name', False) or self.config.get('validate_by_name', False):
+-            annotation = _strip_annotated(_resolve_type_alias(field.annotation))
++            annotation, metadata = _get_field_annotation_and_metadata(field)
+             env_prefix = self.env_prefix if self.env_prefix_target in ('variable', 'all') else ''
+-            if is_union_origin(get_origin(annotation)) and _union_is_complex(
+-                annotation, field.metadata, self._init_state
+-            ):
++            if is_union_origin(get_origin(annotation)) and _union_is_complex(annotation, metadata, self._init_state):
+                 field_info.append((field_name, self._apply_case_sensitive(env_prefix + field_name), True))
+             else:
+                 field_info.append((field_name, self._apply_case_sensitive(env_prefix + field_name), False))
+diff --git a/pydantic_settings/sources/providers/dotenv.py b/pydantic_settings/sources/providers/dotenv.py
+index 741da32..54c6107 100644
+--- a/pydantic_settings/sources/providers/dotenv.py
++++ b/pydantic_settings/sources/providers/dotenv.py
+@@ -17,7 +17,14 @@ from typing_inspection.introspection import is_union_origin
+ 
+ from ...utils import _settings_debug_enabled, logger
+ from ..types import ENV_FILE_SENTINEL, DotenvFiltering, DotenvType, EnvPrefixTarget
+-from ..utils import InitState, _annotation_is_complex, _resolve_config_file, _union_is_complex, parse_env_vars
++from ..utils import (
++    InitState,
++    _annotation_is_complex,
++    _get_field_annotation_and_metadata,
++    _resolve_config_file,
++    _union_is_complex,
++    parse_env_vars,
++)
+ from .env import EnvSettingsSource
+ 
+ if TYPE_CHECKING:
+@@ -155,13 +162,14 @@ class DotEnvSettingsSource(EnvSettingsSource):
+                 continue
+             env_used = False
+             for field_name, field in self.settings_cls.model_fields.items():
++                annotation, metadata = _get_field_annotation_and_metadata(field)
+                 for _, field_env_name, _ in self._extract_field_info(field, field_name):
+                     if env_name == field_env_name or (
+                         (
+-                            _annotation_is_complex(field.annotation, field.metadata, self._init_state)
++                            _annotation_is_complex(annotation, metadata, self._init_state)
+                             or (
+-                                is_union_origin(get_origin(field.annotation))
+-                                and _union_is_complex(field.annotation, field.metadata, self._init_state)
++                                is_union_origin(get_origin(annotation))
++                                and _union_is_complex(annotation, metadata, self._init_state)
+                             )
+                         )
+                         # A var only belongs to a complex field when it sits at the nested
+diff --git a/pydantic_settings/sources/providers/env.py b/pydantic_settings/sources/providers/env.py
+index b1c72d7..b1217bc 100644
+--- a/pydantic_settings/sources/providers/env.py
++++ b/pydantic_settings/sources/providers/env.py
+@@ -24,6 +24,7 @@ from ..utils import (
+     _annotation_contains_types,
+     _annotation_enum_name_to_val,
+     _annotation_is_complex,
++    _get_field_annotation_and_metadata,
+     _get_model_fields,
+     _literal_has_numeric_enum,
+     _union_has_strict_types,
+@@ -198,11 +199,10 @@ class EnvSettingsSource(PydanticBaseEnvSettingsSource):
+         """
+         Find out if a field is complex, and if so whether JSON errors should be ignored
+         """
++        annotation, metadata = _get_field_annotation_and_metadata(field)
+         if self.field_is_complex(field):
+             allow_parse_failure = False
+-        elif is_union_origin(get_origin(field.annotation)) and _union_is_complex(
+-            field.annotation, field.metadata, self._init_state
+-        ):
++        elif is_union_origin(get_origin(annotation)) and _union_is_complex(annotation, metadata, self._init_state):
+             allow_parse_failure = True
+         else:
+             return False, False
+@@ -356,14 +356,17 @@ class EnvSettingsSource(PydanticBaseEnvSettingsSource):
+         """
+         try:
+             should_coerce = self.config.get('strict')
+-            if not should_coerce and isinstance(field, FieldInfo):
+-                should_coerce = (
+-                    is_union_origin(get_origin(field.annotation)) and _union_has_strict_types(field.annotation)
+-                ) or _literal_has_numeric_enum(field.annotation)
++            if isinstance(field, FieldInfo):
++                annotation, metadata = _get_field_annotation_and_metadata(field)
++                if not should_coerce:
++                    should_coerce = (
++                        is_union_origin(get_origin(annotation)) and _union_has_strict_types(annotation)
++                    ) or _literal_has_numeric_enum(annotation)
+             if should_coerce and isinstance(value, str) and isinstance(field, FieldInfo):
+                 if value == self.env_parse_none_str:
+                     return value
+-                if not _annotation_contains_types(field.annotation, (Json,), is_instance=True):
++                has_json = any(isinstance(md, Json) for md in metadata)  # type: ignore[misc]
++                if not has_json and not _annotation_contains_types(annotation, (Json,), is_instance=True):
+                     try:
+                         return TypeAdapter(field.annotation).validate_python(value)
+                     except ValidationError:
+diff --git a/pydantic_settings/sources/utils.py b/pydantic_settings/sources/utils.py
+index 6dd2bae..14a053f 100644
+--- a/pydantic_settings/sources/utils.py
++++ b/pydantic_settings/sources/utils.py
+@@ -177,17 +177,23 @@ def _annotation_is_complex(annotation: Any, metadata: list[Any], init_state: Ini
+     )
+ 
+ 
+-def _get_field_metadata(field: FieldInfo) -> list[Any]:
++def _get_field_annotation_and_metadata(field: FieldInfo) -> tuple[Any, list[Any]]:
++    """Resolve a field's type alias and collect its outer Annotated metadata."""
+     annotation = _resolve_type_alias(field.annotation)
+     metadata = field.metadata
+     origin = get_origin(annotation)
+     if typing_objects.is_annotated(origin):
+-        _, *meta = get_args(annotation)
++        annotation, *meta = get_args(annotation)
+         # Build a new list rather than extending in place: `field.metadata` is shared
+         # across instantiations, subclasses and rebuilds, so mutating it would append
+         # the alias metadata again on every call.
+         metadata = [*metadata, *meta]
+-    return metadata
++    return annotation, metadata
++
++
++def _get_field_metadata(field: FieldInfo) -> list[Any]:
++    """Collect a field's metadata, including the outer Annotated metadata of its type alias."""
++    return _get_field_annotation_and_metadata(field)[1]
+ 
+ 
+ def _annotation_is_complex_inner(annotation: type[Any] | None) -> bool:

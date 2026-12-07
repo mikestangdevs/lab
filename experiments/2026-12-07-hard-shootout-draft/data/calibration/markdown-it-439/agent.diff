@@ -1,0 +1,101 @@
+diff --git a/markdown_it/rules_inline/backticks.py b/markdown_it/rules_inline/backticks.py
+index 67b5b5a..7a55eec 100644
+--- a/markdown_it/rules_inline/backticks.py
++++ b/markdown_it/rules_inline/backticks.py
+@@ -6,12 +6,39 @@ from .state_inline import StateInline
+ regex = re.compile("^ (.+) $")
+ 
+ 
++def _scan_backticks(state: StateInline) -> None:
++    """Record the last run of each backtick length in the whole source.
++
++    This is built lazily, in a single pass over ``state.src``.  Building it
++    from the whole string (rather than incrementally as the inline rules walk
++    the line) keeps it correct when the rule is run in validation mode as a
++    lookahead, since such lookaheads do not visit every position in order.
++    """
++    src = state.src
++    maximum = len(src)
++    pos = 0
++
++    while pos < maximum:
++        start = src.find("`", pos)
++        if start == -1:
++            break
++        pos = start + 1
++        while pos < maximum and src[pos] == "`":
++            pos += 1
++        state.backticks[pos - start] = start
++
++    state.backticksScanned = True
++
++
+ def backtick(state: StateInline, silent: bool) -> bool:
+     pos = state.pos
+ 
+     if state.src[pos] != "`":
+         return False
+ 
++    if not state.backticksScanned:
++        _scan_backticks(state)
++
+     start = pos
+     pos += 1
+     maximum = state.posMax
+@@ -54,14 +81,19 @@ def backtick(state: StateInline, silent: bool) -> bool:
+                 if (
+                     token.content.startswith(" ")
+                     and token.content.endswith(" ")
+-                    and len(token.content.strip()) > 0
++                    and len(token.content.strip(" ")) > 0
+                 ):
+                     token.content = token.content[1:-1]
+             state.pos = matchEnd
+             return True
+ 
+-        # Some different length found, put it in cache as upper limit of where closer can be found
+-        state.backticks[closerLength] = matchStart
++        # Some different length found, remember the last position at which a
++        # closer of this length could occur.  Never move the cached position
++        # backwards: the table was built from the whole source and may already
++        # point past the current scan.
++        state.backticks[closerLength] = max(
++            state.backticks.get(closerLength, -1), matchStart
++        )
+ 
+     # Scanned through the end, didn't find anything
+     state.backticksScanned = True
+diff --git a/tests/test_api/test_backticks_unclosed_label.py b/tests/test_api/test_backticks_unclosed_label.py
+new file mode 100644
+index 0000000..f550122
+--- /dev/null
++++ b/tests/test_api/test_backticks_unclosed_label.py
+@@ -0,0 +1,28 @@
++import pytest
++
++from markdown_it import MarkdownIt
++
++
++@pytest.mark.parametrize(
++    "src,expected",
++    [
++        ("[foo `bar` baz`", "<p>[foo <code>bar</code> baz`</p>\n"),
++        ("![alt `code` x`", "<p>![alt <code>code</code> x`</p>\n"),
++        ("[`a` `` x", "<p>[<code>a</code> `` x</p>\n"),
++        ("[`](``)", '<p><a href="%60%60">`</a></p>\n'),
++        (
++            "[`a`](/x)`b`",
++            '<p><a href="/x"><code>a</code></a><code>b</code></p>\n',
++        ),
++        (
++            "[foo `bar](/url)` baz",
++            "<p>[foo <code>bar](/url)</code> baz</p>\n",
++        ),
++    ],
++)
++def test_code_span_after_unclosed_label(src, expected):
++    assert MarkdownIt("commonmark").render(src) == expected
++
++
++def test_only_spaces_are_stripped_from_code_span():
++    assert MarkdownIt("commonmark").render("` \t `") == "<p><code>\t</code></p>\n"

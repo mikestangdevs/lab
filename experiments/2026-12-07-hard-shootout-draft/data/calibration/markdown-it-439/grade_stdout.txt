@@ -1,0 +1,41 @@
+sssssssssssssssssssssssssssssss......................................... [ 20%]
+........................................................................ [ 40%]
+........................................................................ [ 60%]
+........................................................................ [ 80%]
+....................................F.................................   [100%]
+=================================== FAILURES ===================================
+____ test_backtick_closer_must_end_within_pos_max[closer-measured-in-full] _____
+
+src = '``a``` ``', pos_max = 5
+
+    @pytest.mark.parametrize(
+        ("src", "pos_max"),
+        [
+            # the closer run starts inside the parse range but ends beyond posMax
+            pytest.param("``a``", 4, id="closer-straddles-posMax"),
+            # a run straddling posMax is measured in full, not up to posMax,
+            # so its in-range part cannot pass for a closer of the opener's length
+            # (the trailing run keeps a same-length closer in the backticks cache)
+            pytest.param("``a``` ``", 5, id="closer-measured-in-full"),
+        ],
+    )
+    def test_backtick_closer_must_end_within_pos_max(src, pos_max):
+        """A code span closer must lie entirely within the current parse range
+        (as in markdown-it 15.0.3), so a nested parse or lookahead bounded by
+        posMax cannot take a closer from beyond it.
+        Core rules never set posMax inside a backtick run, so this drives the rule
+        directly."""
+        tokens: list[Token] = []
+        state = StateInline(src, MarkdownIt("commonmark"), {}, tokens)
+        state.posMax = pos_max
+        assert backtick(state, False)
+>       assert tokens == []
+E       AssertionError: assert [Token(type='...hidden=False)] == []
+E         
+E         Left contains one more item: Token(type='code_inline', tag='code', nesting=0, attrs={}, map=None, level=0, children=None, content='a', markup='``', info='', meta={}, block=False, hidden=False)
+E         Use -v to get more diff
+
+tests/test_port/test_misc.py:121: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_port/test_misc.py::test_backtick_closer_must_end_within_pos_max[closer-measured-in-full]
+1 failed, 326 passed, 31 skipped in 0.23s

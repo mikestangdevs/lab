@@ -1,0 +1,63 @@
+diff --git a/jwt/jwks_client.py b/jwt/jwks_client.py
+index 4ef34ce..789b7f5 100644
+--- a/jwt/jwks_client.py
++++ b/jwt/jwks_client.py
+@@ -195,10 +195,16 @@ class PyJWKClient:
+         if data is None:
+             data = self.fetch_data()
+ 
++        if isinstance(data, PyJWKSet):
++            return data
++
+         if not isinstance(data, dict):
+             raise PyJWKClientError("The JWKS endpoint did not return a JSON object")
+ 
+-        return PyJWKSet.from_dict(data)
++        jwk_set = PyJWKSet.from_dict(data)
++        if self.jwk_set_cache is not None:
++            self.jwk_set_cache.put(jwk_set)
++        return jwk_set
+ 
+     def get_signing_keys(self, refresh: bool = False) -> list[PyJWK]:
+         """Return all signing keys from the JWK Set.
+diff --git a/tests/test_jwks_client.py b/tests/test_jwks_client.py
+index c66dfd7..bcb8b90 100644
+--- a/tests/test_jwks_client.py
++++ b/tests/test_jwks_client.py
+@@ -15,7 +15,7 @@ import pytest
+ import jwt
+ from jwt import PyJWKClient
+ from jwt.jwks_client import _NoRedirectHandler
+-from jwt.api_jwk import PyJWK
++from jwt.api_jwk import PyJWK, PyJWKSet
+ from jwt.exceptions import PyJWKClientConnectionError, PyJWKClientError
+ 
+ from .utils import crypto_required
+@@ -314,6 +314,27 @@ class TestPyJWKClient:
+ 
+         assert repeated_call.call_count == 0
+ 
++    def test_get_jwk_set_returns_cached_pyjwkset(self) -> None:
++        url = "https://dev-87evx9ru.auth0.com/.well-known/jwks.json"
++
++        jwks_client = PyJWKClient(url)
++        assert jwks_client.jwk_set_cache is not None
++        cached_jwk_set = PyJWKSet.from_dict(RESPONSE_DATA_WITH_MATCHING_KID)
++        jwks_client.jwk_set_cache.put(cached_jwk_set)
++
++        assert jwks_client.get_jwk_set() is cached_jwk_set
++
++    def test_get_jwk_set_stores_pyjwkset_in_cache(self) -> None:
++        url = "https://dev-87evx9ru.auth0.com/.well-known/jwks.json"
++
++        jwks_client = PyJWKClient(url)
++        assert jwks_client.jwk_set_cache is not None
++        with mocked_success_response(RESPONSE_DATA_WITH_MATCHING_KID):
++            jwk_set = jwks_client.get_jwk_set()
++
++        assert jwks_client.jwk_set_cache.get() is jwk_set
++        assert jwks_client.get_jwk_set() is jwk_set
++
+     def test_get_jwt_set_cache_expired_result(self) -> None:
+         url = "https://dev-87evx9ru.auth0.com/.well-known/jwks.json"
+ 

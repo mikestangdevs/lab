@@ -1,0 +1,56 @@
+diff --git a/tests/test_toml_document.py b/tests/test_toml_document.py
+index de50a2c..1e4ce2f 100644
+--- a/tests/test_toml_document.py
++++ b/tests/test_toml_document.py
+@@ -743,6 +743,28 @@ def test_valid_out_of_order_super_table_extended_by_dotted_key() -> None:
+     assert doc.as_string() == "[a.b.c]\n[a]\nb.z = 1\n"
+ 
+ 
++def test_out_of_order_subtable_of_dotted_key_fragments() -> None:
++    # Several dotted keys under [a] leave b split across out-of-order
++    # fragments; a later [a.b.e] extends that implicit table and is valid.
++    content = """\
++[a]
++b.c = 1
++b.d = 2
++
++[x]
++y = 1
++
++[a.b.e]
++f = 3
++"""
++    doc = parse(content)
++    assert doc.unwrap() == {
++        "a": {"b": {"c": 1, "d": 2, "e": {"f": 3}}},
++        "x": {"y": 1},
++    }
++    assert doc.as_string() == content
++
++
+ @pytest.mark.parametrize(
+     ("content", "expected"),
+     [
+diff --git a/tomlkit/container.py b/tomlkit/container.py
+index d636acd..8260ae2 100644
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -498,6 +498,18 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+ 
+             if k in current.value._map:
+                 existing = current.value.item(k)
++                if isinstance(existing, OutOfOrderTableProxy):
++                    # The existing key is split across several out-of-order
++                    # fragments. Validate against their merged contents, and
++                    # treat it as concrete if any fragment renders a header.
++                    existing = Table(
++                        existing._internal_container,
++                        Trivia(),
++                        False,
++                        is_super_table=all(
++                            t.is_super_table() for t in existing._tables
++                        ),
++                    )
+                 if isinstance(existing, (Table, AoT)) != isinstance(v, (Table, AoT)):
+                     raise KeyAlreadyPresent(k)
+                 if k.is_dotted() and not (

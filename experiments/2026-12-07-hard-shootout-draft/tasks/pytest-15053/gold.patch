@@ -1,0 +1,22 @@
+diff --git a/changelog/15052.bugfix.rst b/changelog/15052.bugfix.rst
+new file mode 100644
+index 000000000..89954ff3e
+--- /dev/null
++++ b/changelog/15052.bugfix.rst
+@@ -0,0 +1 @@
++Fixed possible off-by-one line numbers in :option:`--fixtures` and :option:`--fixtures-per-test` output.
+diff --git a/src/_pytest/compat.py b/src/_pytest/compat.py
+index 93aec228c..0e060f15d 100644
+--- a/src/_pytest/compat.py
++++ b/src/_pytest/compat.py
+@@ -82,8 +82,8 @@ def getlocation(function, curdir: str | os.PathLike[str] | None = None) -> str:
+         except ValueError:
+             pass
+         else:
+-            return f"{relfn}:{lineno + 1}"
+-    return f"{fn}:{lineno + 1}"
++            return f"{relfn}:{lineno}"
++    return f"{fn}:{lineno}"
+ 
+ 
+ def num_mock_patch_args(function) -> int:

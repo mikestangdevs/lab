@@ -1,0 +1,20 @@
+# v2 base sandbox: same image under every harness. Harness CLIs that are Python packages
+# live in their own venvs under /opt so they never touch the task repo's site-packages.
+# opencode and claude are static binaries mounted read-only at run time (same as v1).
+FROM python:3.12-slim-bookworm
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git ripgrep ca-certificates build-essential curl procps less \
+ && rm -rf /var/lib/apt/lists/* \
+ && git config --system user.email lab@localhost && git config --system user.name lab \
+ && git config --system --add safe.directory '*'
+COPY FreeHand /opt/src/FreeHand
+RUN python -m venv /opt/freehand && /opt/freehand/bin/pip install --no-cache-dir /opt/src/FreeHand \
+ && ln -s /opt/freehand/bin/freehand /usr/local/bin/freehand
+# hermes refuses wheel builds and targets Python 3.14 (its own install uses 3.14 + uv.lock).
+# Same commit as the Spark's ~/.hermes install (7cc3fb8), locked deps via uv sync --frozen.
+COPY hermes-agent /opt/src/hermes-agent
+ENV UV_PYTHON_INSTALL_DIR=/opt/uvpython
+RUN pip install --no-cache-dir uv==0.9.18 \
+ && cd /opt/src/hermes-agent \
+ && UV_PROJECT_ENVIRONMENT=/opt/hermes uv sync --frozen --no-dev --python 3.14 --no-cache \
+ && ln -s /opt/hermes/bin/hermes /usr/local/bin/hermes && chmod -R a+rX /opt

@@ -1,0 +1,20 @@
+{
+ "task": "markdown-it-439",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T19:01:57-06:00",
+ "wall_s": 122.2,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 1 file changed, 35 insertions(+), 3 deletions(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 5,
+ "f2p_failed": [
+  "tests.test_port.test_misc::test_backtick_closer_must_end_within_pos_max[closer-measured-in-full]"
+ ],
+ "p2p_total": 322,
+ "p2p_failed": [],
+ "passed": false
+}

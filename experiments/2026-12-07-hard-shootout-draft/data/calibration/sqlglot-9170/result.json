@@ -1,0 +1,24 @@
+{
+ "task": "sqlglot-9170",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T18:49:10-06:00",
+ "wall_s": 189.5,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 2 files changed, 22 insertions(+), 1 deletion(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 5,
+ "f2p_failed": [
+  "tests.test_optimizer.TestOptimizer::test_qualify_columns",
+  "tests.test_optimizer.TestOptimizer::test_qualify_star_rename_quoted",
+  "tests.test_optimizer.TestOptimizer::test_qualify_star_rename_unexpanded",
+  "tests.test_optimizer.TestOptimizer::test_qualify_star_replace_rename_unexpanded",
+  "tests.test_optimizer.TestOptimizer::test_scope_star_rename"
+ ],
+ "p2p_total": 159,
+ "p2p_failed": [],
+ "passed": false
+}

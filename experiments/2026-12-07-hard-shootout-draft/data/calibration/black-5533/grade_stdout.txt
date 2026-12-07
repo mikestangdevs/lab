@@ -1,0 +1,131 @@
+  expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -4,41 +4,45 @@
+       NAME
+  'help'
+       trailer
+         LPAR
+  '('
+-        lambdef
+-          NAME
+- '\n    '
+- 'lambda'
+-          varargslist
+-            NAME
+- ' '
+- 'x'
+-            EQUAL
+- '='
+-            atom
+-              LPAR
+- '('
+-              testlist_gexp
+-                STRING
++        arglist
++          lambdef
++            NAME
++ '\n    '
++ 'lambda'
++            varargslist
++              NAME
++ ' '
++ 'x'
++              EQUAL
++ '='
++              atom
++                LPAR
++ '('
++                testlist_gexp
++                  STRING
+  '\n    # comment\n    '
+  '"bar"'
+-                COMMA
+- ','
+-              /testlist_gexp
+-              RPAR
+- '\n    '
+- ')'
+-            /atom
+-          /varargslist
+-          COLON
+- ':'
+-          NAME
++                  COMMA
++ ','
++                /testlist_gexp
++                RPAR
++ '\n    '
++ ')'
++              /atom
++            /varargslist
++            COLON
++ ':'
++            NAME
+  ' '
+  'False'
+-        /lambdef
++          /lambdef
++          COMMA
++ ','
++        /arglist
+         RPAR
+  '\n'
+  ')'
+       /trailer
+     /power
+
+--- expected
++++ actual
+@@ -1,10 +1,10 @@
+ help(
+     lambda x=(
+     # comment
+     "bar",
+-    ): False
++    ): False,
+ )
+ 
+ result = lambda x=(
+     # a standalone comment
+     1,
+
+--------------------- generated xml file: /work/_junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/test_format.py::test_simple_format[comments_in_lambda_default]
+1 failed, 277 passed in 21.52s

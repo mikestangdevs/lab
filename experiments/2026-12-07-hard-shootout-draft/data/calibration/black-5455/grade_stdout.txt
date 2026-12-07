@@ -1,0 +1,84 @@
+73: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '# Regression test for https://github.com/psf/black/issues/4026\n# and https://github.com/psf/black/issues/3713\n# Whe...o_very_long_path_name_that_exceeds_the_line_length_limit_and_needs_to_be_split"\n    )\n    / "bar"\n    / "baz",\n]\n'
+actual = '# Regression test for https://github.com/psf/black/issues/4026\n# and https://github.com/psf/black/issues/3713\n# Whe...o_very_long_path_name_that_exceeds_the_line_length_limit_and_needs_to_be_split"\n    )\n    / "bar"\n    / "baz",\n]\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -177,11 +177,11 @@
+           NAME
+  '\n    # comment\n    '
+  'a'
+           old_comp_for
+             NAME
+- ' '
++ '\n    '
+  'for'
+             NAME
+  ' '
+  'a'
+             NAME
+
+--- expected
++++ actual
+@@ -25,11 +25,12 @@
+     flags | MASK_ONE & ~MASK_TWO,
+ ]
+ 
+ comprehension = [
+     # comment
+-    a for a in []
++    a
++    for a in []
+ ]
+ 
+ comparison = [
+     # comment
+     True == False
+
+--------------------- generated xml file: /work/_junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/test_format.py::test_simple_format[preview_keep_commented_expressions_together]
+1 failed, 257 passed in 20.75s

@@ -1,0 +1,25 @@
+{
+ "task": "markdown-it-439",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T18:49:05-06:00",
+ "wall_s": 115.2,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 2 files changed, 17 insertions(+), 2 deletions(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 5,
+ "f2p_failed": [
+  "tests.test_port.test_fixtures::test_commonmark_extras[818-title66-` \\t `\\n-<p><code>\\t</code></p>\\n]",
+  "tests.test_port.test_fixtures::test_commonmark_extras[825-title67-` \\xa0 `\\n-<p><code>\\xa0</code></p>\\n]",
+  "tests.test_port.test_misc::test_backtick_closer_must_end_within_pos_max[closer-measured-in-full]"
+ ],
+ "p2p_total": 322,
+ "p2p_failed": [
+  "tests.test_port.test_fixtures::test_commonmark_extras[790-A longer backtick run outside a link label must not close a shorter opener.-[`](``)\\n-<p><a href=\"%60%60\">`</a></p>\\n]",
+  "tests.test_port.test_fixtures::test_commonmark_extras[797-A code span opener inside a valid link label must not pair with a longer run outside the link.-[`a](/x)``b\\n-<p><a href=\"/x\">`a</a>``b</p>\\n]"
+ ],
+ "passed": false
+}

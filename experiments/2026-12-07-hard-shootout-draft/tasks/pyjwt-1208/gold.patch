@@ -1,0 +1,182 @@
+diff --git a/CHANGELOG.rst b/CHANGELOG.rst
+index 5395b03..dad6ebb 100644
+--- a/CHANGELOG.rst
++++ b/CHANGELOG.rst
+@@ -7,6 +7,42 @@ This project adheres to `Semantic Versioning <https://semver.org/>`__.
+ `Unreleased <https://github.com/jpadilla/pyjwt/compare/2.14.0...HEAD>`__
+ -------------------------------------------------------------------------
+ 
++Changed
++~~~~~~~
++
++- ``JWKSetCache`` now stores the parsed ``PyJWKSet`` rather than the raw JWKS
++  payload, so a cache hit no longer re-parses every key. ``JWKSetCache.put()``
++  accepts either form and raises ``PyJWKSetError`` for anything else. As a
++  result, ``PyJWKClient.get_jwk_set()`` returns the same ``PyJWKSet`` instance
++  for as long as it stays cached, rather than a freshly built one per call in
++  `#1208 <https://github.com/jpadilla/pyjwt/pull/1208>`__
++- ``PyJWKClient.fetch_data()`` now raises
++  ``PyJWKClientError("The JWKS endpoint did not return a JSON object")`` when
++  the endpoint response is not a JSON object, instead of returning it for
++  ``get_jwk_set()`` to reject. Callers reaching the JWKS through
++  ``get_jwk_set()`` see the same error as before in
++  `#1208 <https://github.com/jpadilla/pyjwt/pull/1208>`__
++
++Fixed
++~~~~~
++
++- Return cached ``PyJWKSet`` values from ``PyJWKClient.get_jwk_set()`` instead
++  of raising ``PyJWKClientError("The JWKS endpoint did not return a JSON
++  object")``. ``JWKSetCache.put()`` documents ``PyJWKSet`` as the cached value,
++  so callers pre-populating the cache to avoid a network round-trip could not
++  read it back in `#914 <https://github.com/jpadilla/pyjwt/issues/914>`__ and
++  `#1208 <https://github.com/jpadilla/pyjwt/pull/1208>`__
++- ``PyJWKClient.get_jwk_set()`` now caches the key set it returns, so a
++  ``fetch_data()`` override that filters or transforms the JWKS is no longer
++  undone by the next cache hit in
++  `#1208 <https://github.com/jpadilla/pyjwt/pull/1208>`__
++- Treat malformed JWK Set members as unusable keys rather than letting
++  ``AttributeError`` or ``TypeError`` escape ``PyJWKSet``. A member that is not
++  a JSON object is skipped, a key whose components have the wrong type raises
++  ``InvalidKeyError`` and is skipped, and a set left with no usable keys raises
++  ``PyJWKSetError``. A single bad entry no longer fails an otherwise usable
++  JWK Set in `#1208 <https://github.com/jpadilla/pyjwt/pull/1208>`__
++
+ `v2.14.0 <https://github.com/jpadilla/pyjwt/compare/2.13.0...2.14.0>`__
+ -----------------------------------------------------------------------
+ 
+diff --git a/jwt/api_jwk.py b/jwt/api_jwk.py
+index e983eb8..9aa4d52 100644
+--- a/jwt/api_jwk.py
++++ b/jwt/api_jwk.py
+@@ -81,7 +81,7 @@ class PyJWK:
+ 
+         try:
+             self.key = self.Algorithm.from_jwk(self._jwk_data)
+-        except ValueError as error:
++        except (TypeError, ValueError) as error:
+             raise InvalidKeyError(
+                 f"Unable to construct key from JWK: {error}"
+             ) from error
+@@ -148,6 +148,9 @@ class PyJWKSet:
+             raise PyJWKSetError("Invalid JWK Set value")
+ 
+         for key in keys:
++            if not isinstance(key, dict):
++                # skip members that aren't JWK objects
++                continue
+             try:
+                 self.keys.append(PyJWK(key))
+             except PyJWTError as error:
+diff --git a/jwt/jwk_set_cache.py b/jwt/jwk_set_cache.py
+index f3f3ca5..887de91 100644
+--- a/jwt/jwk_set_cache.py
++++ b/jwt/jwk_set_cache.py
+@@ -1,7 +1,8 @@
+ import time
+-from typing import Optional
++from typing import Any, Optional, Union
+ 
+ from .api_jwk import PyJWKSet, PyJWTSetWithTimestamp
++from .exceptions import PyJWKSetError
+ 
+ 
+ class JWKSetCache:
+@@ -9,12 +10,27 @@ class JWKSetCache:
+         self.jwk_set_with_timestamp: Optional[PyJWTSetWithTimestamp] = None
+         self.lifespan = lifespan
+ 
+-    def put(self, jwk_set: PyJWKSet) -> None:
+-        if jwk_set is not None:
+-            self.jwk_set_with_timestamp = PyJWTSetWithTimestamp(jwk_set)
+-        else:
++    def put(self, jwk_set: Optional[Union[PyJWKSet, dict[str, Any]]]) -> None:
++        """Cache *jwk_set*, or clear the cache when it is ``None``.
++
++        Accepts either an already-parsed ``PyJWKSet`` or the raw JWKS
++        payload it is parsed from, and always stores it parsed so that
++        reads never have to parse the keys again.
++
++        :raises PyJWKSetError: If *jwk_set* is neither a ``PyJWKSet`` nor a
++            JWKS payload containing usable keys.
++        """
++        if jwk_set is None:
+             # clear cache
+             self.jwk_set_with_timestamp = None
++            return
++
++        if not isinstance(jwk_set, PyJWKSet):
++            if not isinstance(jwk_set, dict):
++                raise PyJWKSetError("Invalid JWK Set value")
++            jwk_set = PyJWKSet.from_dict(jwk_set)
++
++        self.jwk_set_with_timestamp = PyJWTSetWithTimestamp(jwk_set)
+ 
+     def get(self) -> Optional[PyJWKSet]:
+         if self.jwk_set_with_timestamp is None or self.is_expired():
+diff --git a/jwt/jwks_client.py b/jwt/jwks_client.py
+index 4ef34ce..7ce6fe6 100644
+--- a/jwt/jwks_client.py
++++ b/jwt/jwks_client.py
+@@ -152,6 +152,10 @@ class PyJWKClient:
+ 
+         :returns: The parsed JWK Set as a dictionary.
+         :raises PyJWKClientConnectionError: If the HTTP request fails.
++        :raises PyJWKClientError: If the endpoint does not return a JSON
++            object.
++        :raises PyJWKSetError: If the JWK Set cache is enabled and the
++            response contains no usable keys.
+         """
+         try:
+             r = urllib.request.Request(url=self.uri, headers=self.headers)
+@@ -168,6 +172,11 @@ class PyJWKClient:
+                 f'Fail to fetch data from the url, err: "{e}"'
+             ) from e
+ 
++        # Validate the payload before it reaches the cache, so an endpoint
++        # returning something that isn't a JSON object is reported as such
++        # rather than as a malformed JWK Set.
++        jwk_set = self._as_jwk_set_payload(jwk_set)
++
+         # Only update the cache on a successful fetch. Writing in a
+         # `finally` block with `jwk_set=None` on error clears any
+         # previously-cached JWKS, turning a transient outage into a cache
+@@ -189,16 +198,37 @@ class PyJWKClient:
+             object.
+         """
+         data = None
++        fetched = False
+         if self.jwk_set_cache is not None and not refresh:
+             data = self.jwk_set_cache.get()
+ 
+         if data is None:
+             data = self.fetch_data()
++            fetched = True
++
++        # A cache hit is already parsed, so serve it as-is. Only a fresh
++        # fetch reaches the check below, which still matters because
++        # `fetch_data()` may be overridden by a subclass.
++        if isinstance(data, PyJWKSet):
++            jwk_set = data
++        else:
++            jwk_set = PyJWKSet.from_dict(self._as_jwk_set_payload(data))
+ 
++        # `fetch_data()` caches the payload it received from the endpoint,
++        # but a subclass may filter or transform it before returning. Cache
++        # the value actually being returned, so later cache hits serve the
++        # same key set as this call rather than the pre-transform one.
++        if fetched and self.jwk_set_cache is not None:
++            self.jwk_set_cache.put(jwk_set)
++
++        return jwk_set
++
++    @staticmethod
++    def _as_jwk_set_payload(data: Any) -> dict[str, Any]:
+         if not isinstance(data, dict):
+             raise PyJWKClientError("The JWKS endpoint did not return a JSON object")
+ 
+-        return PyJWKSet.from_dict(data)
++        return data
+ 
+     def get_signing_keys(self, refresh: bool = False) -> list[PyJWK]:
+         """Return all signing keys from the JWK Set.
