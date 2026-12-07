@@ -1,12 +1,41 @@
+# secrets
 .env
 .env.*
 *.key
 *.pem
+*.p12
+credentials*.json
+.netrc
+
+# local environments and tool installs
 .venv/
+venv/
+node_modules/
+tools/
+
+# raw working dirs (curated copies live in experiments/<exp>/data/)
+runs/
+runs-v2/
+v2work/
+experiments/*-draft/
+
+# python / build junk
 __pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+
+# editor / OS / temp junk
+.DS_Store
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+*.orig
+*.rej
+nohup.out
 RUNNING
 *.log
-runs/
-v2work/
-tools/
-__pycache__/
