@@ -1,0 +1,257 @@
+{
+ "n_runs": 30,
+ "arms": {
+  "sonnet": {
+   "n": 15,
+   "FIT": 1,
+   "FIT_ci95": [
+    0.012,
+    0.298
+   ],
+   "compiles": 15,
+   "printable": 15,
+   "compiles_but_no_fit": 14,
+   "fail_gates": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0,
+    "G4": 10,
+    "G5": 2,
+    "G6": 2,
+    "GRADER_ERROR": 0
+   },
+   "per_spec": {
+    "watch-phone": [
+     "G4",
+     "G4",
+     "G4"
+    ],
+    "duo-tombstone": [
+     "G4",
+     "G5",
+     "G4"
+    ],
+    "brick-case": [
+     "G4",
+     "G6",
+     "G4"
+    ],
+    "duck-charger": [
+     "G6",
+     "G4",
+     "G4"
+    ],
+    "duo-gameboy": [
+     "G4",
+     "FIT",
+     "G5"
+    ]
+   },
+   "median_wall_s": 63.0,
+   "timeouts": 0,
+   "median_output_tokens": 5532,
+   "total_cost_usd": 2.187,
+   "leak_flags": 0,
+   "agent_wrote_stl": 15,
+   "runs_ended_by_output_cap": 0,
+   "per_run": {
+    "wall_s": {
+     "median": 63.0,
+     "total": 1422.2,
+     "min": 39.8,
+     "max": 260.8
+    },
+    "calls": {
+     "median": 5,
+     "total": 102,
+     "min": 3,
+     "max": 17
+    },
+    "tool_calls": {
+     "median": 4,
+     "total": 87,
+     "min": 2,
+     "max": 16
+    },
+    "input": {
+     "median": 9475,
+     "total": 186560,
+     "min": 5956,
+     "max": 25354
+    },
+    "cache_read": {
+     "median": 104988,
+     "total": 1695643,
+     "min": 34602,
+     "max": 321780
+    },
+    "output": {
+     "median": 5532,
+     "total": 127184,
+     "min": 3403,
+     "max": 17982
+    },
+    "reasoning": {
+     "median": 0,
+     "total": 0,
+     "min": 0,
+     "max": 0
+    },
+    "cost": {
+     "median": 0.1063745,
+     "total": 2.1874,
+     "min": 0.0635665,
+     "max": 0.31266400000000005
+    }
+   }
+  },
+  "subq": {
+   "n": 0,
+   "FIT": 0,
+   "FIT_ci95": [
+    0,
+    0
+   ],
+   "compiles": 0,
+   "printable": 0,
+   "compiles_but_no_fit": 0,
+   "fail_gates": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0,
+    "G4": 0,
+    "G5": 0,
+    "G6": 0,
+    "GRADER_ERROR": 0
+   },
+   "per_spec": {
+    "watch-phone": [],
+    "duo-tombstone": [],
+    "brick-case": [],
+    "duck-charger": [],
+    "duo-gameboy": []
+   },
+   "median_wall_s": null,
+   "timeouts": 0,
+   "median_output_tokens": null,
+   "total_cost_usd": 0,
+   "leak_flags": 0,
+   "agent_wrote_stl": 0,
+   "runs_ended_by_output_cap": 0,
+   "per_run": {
+    "wall_s": null,
+    "calls": null,
+    "tool_calls": null,
+    "input": null,
+    "cache_read": null,
+    "output": null,
+    "reasoning": null,
+    "cost": null
+   }
+  },
+  "deepseek": {
+   "n": 15,
+   "FIT": 0,
+   "FIT_ci95": [
+    -0.0,
+    0.204
+   ],
+   "compiles": 8,
+   "printable": 8,
+   "compiles_but_no_fit": 8,
+   "fail_gates": {
+    "G1": 7,
+    "G2": 0,
+    "G3": 0,
+    "G4": 6,
+    "G5": 1,
+    "G6": 1,
+    "GRADER_ERROR": 0
+   },
+   "per_spec": {
+    "watch-phone": [
+     "G4",
+     "G1",
+     "G1"
+    ],
+    "duo-tombstone": [
+     "G4",
+     "G5",
+     "G4"
+    ],
+    "brick-case": [
+     "G4",
+     "G1",
+     "G6"
+    ],
+    "duck-charger": [
+     "G1",
+     "G4",
+     "G1"
+    ],
+    "duo-gameboy": [
+     "G1",
+     "G1",
+     "G4"
+    ]
+   },
+   "median_wall_s": 271.6,
+   "timeouts": 0,
+   "median_output_tokens": 8072,
+   "total_cost_usd": 6.799,
+   "leak_flags": 0,
+   "agent_wrote_stl": 8,
+   "runs_ended_by_output_cap": 7,
+   "per_run": {
+    "wall_s": {
+     "median": 271.6,
+     "total": 5368.2,
+     "min": 157.9,
+     "max": 826.4
+    },
+    "calls": {
+     "median": 20,
+     "total": 337,
+     "min": 1,
+     "max": 59
+    },
+    "tool_calls": {
+     "median": 19,
+     "total": 336,
+     "min": 0,
+     "max": 58
+    },
+    "input": {
+     "median": 987370,
+     "total": 19368316,
+     "min": 7176,
+     "max": 3851372
+    },
+    "cache_read": {
+     "median": 0,
+     "total": 0,
+     "min": 0,
+     "max": 0
+    },
+    "output": {
+     "median": 8072,
+     "total": 105811,
+     "min": 0,
+     "max": 17953
+    },
+    "reasoning": {
+     "median": 47064,
+     "total": 718162,
+     "min": 32000,
+     "max": 82783
+    },
+    "cost": {
+     "median": 0.3634,
+     "total": 6.7992,
+     "min": 0.0406,
+     "max": 1.2762
+    }
+   }
+  }
+ }
+}

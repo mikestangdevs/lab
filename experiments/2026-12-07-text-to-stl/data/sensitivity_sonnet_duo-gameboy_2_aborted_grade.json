@@ -1,0 +1,56 @@
+{
+ "spec": "duo-gameboy",
+ "dir": "~/lab/cadwork/sens/sonnet-duo-gameboy-2-aborted",
+ "G1": true,
+ "G1_note": "ok",
+ "agent_stl_volume_diff_pct": 0.0,
+ "bodies": 1,
+ "watertight": true,
+ "winding": true,
+ "volume_mm3": 225979.3,
+ "G2": true,
+ "extents": [
+  34.8,
+  128.8,
+  168.8
+ ],
+ "G3": true,
+ "search": {
+  "orientations_tried": 10,
+  "rejections": {
+   "device larger than part": 14,
+   "device does not go in": 4
+  }
+ },
+ "G4": false,
+ "G5": false,
+ "G6": true,
+ "fit_detail": {
+  "pose": "face1/perm0",
+  "gaps_mm": {
+   "x+": 6.01,
+   "x-": 6.01,
+   "y+": 6.01,
+   "y-": 6.01
+  },
+  "loose_sides": [
+   "x+",
+   "x-"
+  ],
+  "inside": false,
+  "g6": {
+   "pass": true,
+   "screen_occluded": 0.0,
+   "screen_sign": 1,
+   "fail": null
+  },
+  "extra": {}
+ },
+ "FIT": false,
+ "fail_gate": "G4",
+ "fail_text": "device not held",
+ "C1_wall_p1_mm": 2.63,
+ "C1_pass": true,
+ "C2_overhang_pct": 20.4,
+ "grade_s": 22.5
+}
