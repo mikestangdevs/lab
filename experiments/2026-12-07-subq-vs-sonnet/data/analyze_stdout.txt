@@ -1,0 +1,13 @@
+subq {"n": 30, "passes": 13, "ci": [0.2737723743061511, 0.6080299045459127], "clean_passes": 8, "clean_n": 9, "tasks_solved_any": 6, "median_wall_s": 597.5999999999999, "total_wall_s": 25376.2, "median_first_edit_s": 68.44800000000001, "runs_without_edit_tool": 2, "median_model_s": 128.7, "agg_out_tok_per_model_s": 71.8, "median_tok_per_wall_s": 35.995, "median_calls": 35.5, "median_input": 111554.5, "median_cache_read": 525824.0, "median_out_tokens": 22354.0, "total_out_tokens": 718527, "total_cost_usd": 0, "median_cost_usd": 0.0, "cost_per_fix": 0.0, "infra_retries": 0, "timeouts": 9, "outcomes": {"partial fix": 5, "partial fix + broke existing tests": 1, "pass": 13, "timeout (30 min)": 5, "wrong/no fix (all target tests still fail)": 6}, "models_seen": ["opencode/subq-savant-1.4-free"]}
+sonnet {"n": 30, "passes": 12, "ci": [0.24590394326083403, 0.5767994750172616], "clean_passes": 8, "clean_n": 9, "tasks_solved_any": 5, "median_wall_s": 28.099999999999998, "total_wall_s": 3322.0, "median_first_edit_s": 6.72, "runs_without_edit_tool": 0, "median_model_s": 17.0, "agg_out_tok_per_model_s": 118.2, "median_tok_per_wall_s": 78.405, "median_calls": 7.5, "median_input": 10154.5, "median_cache_read": 166691.5, "median_out_tokens": 1973.0, "total_out_tokens": 122698, "total_cost_usd": 3.7837, "median_cost_usd": 0.075625, "cost_per_fix": 0.3153, "infra_retries": 0, "timeouts": 0, "outcomes": {"broke existing tests": 1, "partial fix": 8, "partial fix + broke existing tests": 3, "pass": 12, "wrong/no fix (all target tests still fail)": 6}, "models_seen": ["claude-sonnet-5-5"]}
+grid (P = pass, per rep):
+  django-37436   subq=PP.  sonnet=...  [flag]
+  sympy-31087    subq=P..  sonnet=P..  [flag]
+  pandas-72030   subq=...  sonnet=...  [flag]
+  pylint-11527   subq=...  sonnet=...  [flag]
+  django-37474   subq=PPP  sonnet=PPP
+  sympy-31500    subq=...  sonnet=...  [flag]
+  pandas-72220   subq=...  sonnet=...  [flag]
+  sympy-31248    subq=PPP  sonnet=P.P
+  django-37438   subq=PP.  sonnet=PPP  [flag]
+  sympy-31181    subq=PP.  sonnet=PPP

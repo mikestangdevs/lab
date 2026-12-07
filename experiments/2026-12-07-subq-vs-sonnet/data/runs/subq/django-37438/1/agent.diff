@@ -1,0 +1,95 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index effe2d4..625f552 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -42,7 +42,7 @@ from django.db.models.query_utils import (
+ )
+ from django.db.models.sql.constants import INNER, LOUTER, ORDER_DIR, SINGLE
+ from django.db.models.sql.datastructures import BaseTable, Empty, Join, MultiJoin
+-from django.db.models.sql.where import AND, OR, ExtraWhere, NothingNode, WhereNode
++from django.db.models.sql.where import AND, OR, XOR, ExtraWhere, NothingNode, WhereNode
+ from django.utils.deprecation import RemovedInDjango2028Warning
+ from django.utils.regex_helper import _lazy_re_compile
+ from django.utils.tree import Node
+@@ -2830,8 +2830,14 @@ class JoinPromoter:
+         if self.negated:
+             if connector == AND:
+                 self.effective_connector = OR
+-            else:
++            elif connector == OR:
+                 self.effective_connector = AND
++            else:
++                # A negated XOR is true when an even number of its children
++                # are true. If a join is missing, the children depending on it
++                # are all false, which can still leave an even number of true
++                # children, so the join can never be demoted to INNER.
++                self.effective_connector = XOR
+         else:
+             self.effective_connector = self.connector
+         self.num_children = num_children
+@@ -2876,6 +2882,17 @@ class JoinPromoter:
+             # promotion in turn will be demoted later on).
+             if self.effective_connector == OR and votes < self.num_children:
+                 to_promote.add(table)
++            # XOR matches when an odd number of children are true. If a join
++            # is missing, the children depending on it are false, but the
++            # remaining children can still make the XOR true, so an INNER join
++            # could remove valid results unless all children depend on the
++            # join. For a negated XOR an even number of true children is
++            # needed, and a missing join leaves all its children false, so the
++            # join must never be demoted to INNER.
++            elif self.effective_connector == XOR and (
++                self.negated or votes < self.num_children
++            ):
++                to_promote.add(table)
+             # If connector is AND and there is a filter that can match only
+             # when there is a joinable row, then use INNER. For example, in
+             # rel_a__col=1 & rel_b__col=2, if either of the rels produce NULL
+@@ -2886,8 +2903,14 @@ class JoinPromoter:
+             #     (rel_a__col__icontains=Alex | rel_a__col__icontains=Russell)
+             # then if rel_a doesn't produce any rows, the whole condition
+             # can't match. Hence we can safely use INNER join.
+-            if self.effective_connector == AND or (
+-                self.effective_connector == OR and votes == self.num_children
++            if (
++                self.effective_connector == AND
++                or (self.effective_connector == OR and votes == self.num_children)
++                or (
++                    self.effective_connector == XOR
++                    and not self.negated
++                    and votes == self.num_children
++                )
+             ):
+                 to_demote.add(table)
+             # Finally, what happens in cases where we have:
+diff --git a/tests/queries/tests.py b/tests/queries/tests.py
+index b73275c..26d34ed 100644
+--- a/tests/queries/tests.py
++++ b/tests/queries/tests.py
+@@ -3866,6 +3866,26 @@ class NullJoinPromotionOrTest(TestCase):
+             str(qs1.query).count("INNER JOIN"), str(qs2.query).count("INNER JOIN")
+         )
+ 
++    def test_negated_xor_nullable_join(self):
++        a3 = ModelA.objects.create(name="a3", b=None, d=self.d1)
++        qs = ModelA.objects.filter(~(Q(b__name__isnull=True) ^ Q(pk=a3.pk)))
++        self.assertIn(" LEFT OUTER JOIN ", str(qs.query))
++        self.assertSequenceEqual(qs.order_by("pk"), [self.a2, a3])
++
++    def test_negated_xor_all_children_use_nullable_join(self):
++        a3 = ModelA.objects.create(name="a3", b=None, d=self.d1)
++        qs = ModelA.objects.filter(~(Q(b__name="b") ^ Q(b__name="other")))
++        self.assertIn(" LEFT OUTER JOIN ", str(qs.query))
++        self.assertSequenceEqual(qs.order_by("pk"), [self.a1, a3])
++
++    def test_xor_nullable_join(self):
++        a3 = ModelA.objects.create(name="a3", b=None, d=self.d1)
++        qs = ModelA.objects.filter(
++            (Q(b__name="b") | Q(b__name="other")) ^ Q(pk=a3.pk)
++        )
++        self.assertIn(" LEFT OUTER JOIN ", str(qs.query))
++        self.assertSequenceEqual(qs.order_by("pk"), [self.a2, a3])
++
+ 
+ class ReverseJoinTrimmingTest(TestCase):
+     def test_reverse_trimming(self):

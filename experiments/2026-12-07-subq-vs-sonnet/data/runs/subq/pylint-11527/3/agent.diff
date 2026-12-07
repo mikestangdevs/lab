@@ -1,0 +1,87 @@
+diff --git a/pylint/checkers/variables.py b/pylint/checkers/variables.py
+index 7f36a35..0c4460e 100644
+--- a/pylint/checkers/variables.py
++++ b/pylint/checkers/variables.py
+@@ -661,6 +661,25 @@ scope_type : {self.scope_type}
+             uncertain_nodes_set = set(uncertain_nodes)
+             found_nodes = [n for n in found_nodes if n not in uncertain_nodes_set]
+ 
++        # A bare annotation does not assign a value. When the name has other
++        # definitions, do not let the annotation hide a possible use before
++        # assignment (e.g. assignments in except handlers that may not run).
++        # The annotation is moved to consumed_uncertain so it is still marked
++        # as used (avoiding unused-variable).
++        if found_nodes:
++            annotation_nodes = [
++                n
++                for n in found_nodes
++                if isinstance(n.parent, nodes.AnnAssign) and n.parent.value is None
++            ]
++            if annotation_nodes and (
++                len(found_nodes) > len(annotation_nodes)
++                or self.consumed_uncertain[node.name]
++            ):
++                self.consumed_uncertain[node.name] += annotation_nodes
++                annotation_nodes_set = set(annotation_nodes)
++                found_nodes = [n for n in found_nodes if n not in annotation_nodes_set]
++
+         return found_nodes
+ 
+     def _inferred_to_define_name_raise_or_return(
+diff --git a/tests/functional/u/used/used_before_assignment_annotated_conditional.py b/tests/functional/u/used/used_before_assignment_annotated_conditional.py
+new file mode 100644
+index 0000000..1bd302d
+--- /dev/null
++++ b/tests/functional/u/used/used_before_assignment_annotated_conditional.py
+@@ -0,0 +1,42 @@
++"""Tests for bare annotations hiding conditional assignments."""
++
++
++def annotated_then_conditionally_assigned(condition):
++    """A bare annotation must not hide a conditional assignment."""
++    err: Exception
++    if condition:
++        err = ValueError()
++    print(err)  # [possibly-used-before-assignment]
++
++
++def annotated_then_assigned_in_except_handlers():
++    """A bare annotation must not hide assignments in except handlers."""
++    err: Exception
++    try:
++        result = 1
++    except ValueError:
++        err = ValueError()
++    except TypeError:
++        err = TypeError()
++    print(err)  # [used-before-assignment]
++    return result
++
++
++def annotated_then_assigned_in_all_branches(condition):
++    """No message when every branch assigns a value."""
++    err: Exception
++    if condition:
++        err = ValueError()
++    else:
++        err = TypeError()
++    print(err)
++
++
++def annotated_then_used_before_try_assignment():
++    """The annotation must not hide a use before a later assignment."""
++    err: Exception
++    try:
++        print(err)  # [used-before-assignment]
++        err = ValueError()
++    except TypeError:
++        err = TypeError()
+diff --git a/tests/functional/u/used/used_before_assignment_annotated_conditional.txt b/tests/functional/u/used/used_before_assignment_annotated_conditional.txt
+new file mode 100644
+index 0000000..6a533ea
+--- /dev/null
++++ b/tests/functional/u/used/used_before_assignment_annotated_conditional.txt
+@@ -0,0 +1,3 @@
++possibly-used-before-assignment:9:10:9:13:annotated_then_conditionally_assigned:Possibly using variable 'err' before assignment:CONTROL_FLOW
++used-before-assignment:21:10:21:13:annotated_then_assigned_in_except_handlers:Using variable 'err' before assignment:CONTROL_FLOW
++used-before-assignment:39:14:39:17:annotated_then_used_before_try_assignment:Using variable 'err' before assignment:HIGH

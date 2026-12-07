@@ -1,0 +1,41 @@
+{
+ "arm": "subq",
+ "harness": "opencode",
+ "model": "opencode/subq-savant-1.4-free",
+ "task": "pylint-11527",
+ "rep": 3,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1800,
+ "start_ct": "2026-12-07T13:13:42-06:00",
+ "end_ct": "2026-12-07T13:34:01-06:00",
+ "wall_s": 1219.3,
+ "container_ip": "172.21.0.3",
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 65,
+  "tool_calls": 72,
+  "input": 101005,
+  "cache_read": 4124288,
+  "output": 9265,
+  "reasoning": 33248,
+  "errors": [],
+  "billable_output": 42513,
+  "input_includes_cache": false,
+  "est_cost_usd_peak": null
+ },
+ "infra_retry": null,
+ "rc": 1,
+ "f2p_total": 1,
+ "f2p_failed": [
+  "tests.test_functional::test_functional[used_before_assignment_type_annotations]"
+ ],
+ "p2p_total": 22,
+ "p2p_failed": [],
+ "passed": false,
+ "leak": {
+  "flags": [],
+  "kinds": []
+ }
+}

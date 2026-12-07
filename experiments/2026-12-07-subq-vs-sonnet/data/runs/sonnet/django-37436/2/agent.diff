@@ -1,0 +1,42 @@
+diff --git a/django/db/models/fetch_modes.py b/django/db/models/fetch_modes.py
+index 1c8583b..085c32a 100644
+--- a/django/db/models/fetch_modes.py
++++ b/django/db/models/fetch_modes.py
+@@ -23,6 +23,9 @@ class FetchOne(FetchMode):
+ FETCH_ONE = FetchOne()
+ 
+ 
++from django.db.models.query_utils import DeferredAttribute  # noqa: E402
++
++
+ class FetchPeers(FetchMode):
+     __slots__ = ()
+ 
+@@ -36,6 +39,12 @@ class FetchPeers(FetchMode):
+         ]
+         if len(instances) > 1:
+             fetcher.fetch_many(instances)
++            if (
++                isinstance(fetcher, DeferredAttribute)
++                and fetcher.field.attname not in instance.__dict__
++            ):
++                # The instance's own row is missing; behave like FETCH_ONE.
++                fetcher.fetch_one(instance)
+         else:
+             fetcher.fetch_one(instance)
+ 
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+index cadbf06..17e9e37 100644
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -314,7 +314,9 @@ class DeferredAttribute:
+             .in_bulk({i.pk for i in instances})
+         )
+         for instance in instances:
+-            setattr(instance, attname, value_by_pk[instance.pk])
++            # Skip peers whose row was deleted or whose value was already set.
++            if attname not in instance.__dict__ and instance.pk in value_by_pk:
++                setattr(instance, attname, value_by_pk[instance.pk])
+ 
+ 
+ class class_or_instance_method:

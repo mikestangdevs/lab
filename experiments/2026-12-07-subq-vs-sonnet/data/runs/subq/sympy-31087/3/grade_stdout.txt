@@ -1,0 +1,47 @@
+......................F..x.............................................. [ 44%]
+......................................................................x. [ 88%]
+...................                                                      [100%]
+=================================== FAILURES ===================================
+__________________________________ test_Subs ___________________________________
+
+    def test_Subs():
+        assert Subs(1, (), ()) is S.One
+        # check null subs influence on hashing
+        assert Subs(x, y, z) != Subs(x, y, 1)
+        # neutral subs works
+        assert Subs(x, x, 1).subs(x, y).has(y)
+        # self mapping var/point
+        assert Subs(Derivative(f(x), (x, 2)), x, x).doit() == f(x).diff(x, x)
+        assert Subs(x, x, 0).has(x)  # it's a structural answer
+        assert not Subs(x, x, 0).free_symbols
+        assert Subs(Subs(x + y, x, 2), y, 1) == Subs(x + y, (x, y), (2, 1))
+        assert Subs(x, (x,), (0,)) == Subs(x, x, 0)
+        assert Subs(x, x, 0) == Subs(y, y, 0)
+        assert Subs(x, x, 0).subs(x, 1) == Subs(x, x, 0)
+        assert Subs(y, x, 0).subs(y, 1) == Subs(1, x, 0)
+        assert Subs(f(x), x, 0).doit() == f(0)
+        assert Subs(f(x**2), x**2, 0).doit() == f(0)
+        assert Subs(f(x, y, z), (x, y, z), (0, 1, 1)) != \
+            Subs(f(x, y, z), (x, y, z), (0, 0, 1))
+        assert Subs(x, y, 2).subs(x, y).doit() == 2
+        assert Subs(f(x, y), (x, y, z), (0, 1, 1)) != \
+            Subs(f(x, y) + z, (x, y, z), (0, 1, 0))
+        assert Subs(f(x, y), (x, y), (0, 1)).doit() == f(0, 1)
+        assert Subs(Subs(f(x, y), x, 0), y, 1).doit() == f(0, 1)
+        raises(ValueError, lambda: Subs(f(x, y), (x, y), (0, 0, 1)))
+        raises(ValueError, lambda: Subs(f(x, y), (x, x, y), (0, 0, 1)))
+    
+        assert len(Subs(f(x, y), (x, y), (0, 1)).variables) == 2
+        assert Subs(f(x, y), (x, y), (0, 1)).point == Tuple(0, 1)
+    
+>       assert Subs(x + Symbol('_0'), x, 0) != Subs(2*x, x, 0)
+E       AssertionError: assert Subs(_0 + x, x, 0) != Subs(2*x, x, 0)
+E        +  where Subs(_0 + x, x, 0) = Subs((x + _0), x, 0)
+E        +    where _0 = Symbol('_0')
+E        +  and   Subs(2*x, x, 0) = Subs((2 * x), x, 0)
+
+sympy/core/tests/test_function.py:508: AssertionError
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/core/tests/test_function.py::test_Subs - AssertionError: assert ...
+1 failed, 160 passed, 2 xfailed in 3.74s

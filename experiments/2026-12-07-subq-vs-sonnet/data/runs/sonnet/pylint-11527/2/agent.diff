@@ -1,0 +1,57 @@
+diff --git a/pylint/checkers/variables.py b/pylint/checkers/variables.py
+index 7f36a35..718ed4f 100644
+--- a/pylint/checkers/variables.py
++++ b/pylint/checkers/variables.py
+@@ -620,6 +620,24 @@ scope_type : {self.scope_type}
+                 or n.statement().parent_of(node)
+             ]
+ 
++        # Bare annotations (``x: int``) do not bind a value, so ignore them
++        # when there are other definitions of the name.
++        if found_nodes:
++            valued_nodes = [
++                n
++                for n in found_nodes
++                if not (
++                    isinstance(n.parent, nodes.AnnAssign)
++                    and n.parent.value is None
++                    and n.parent.target is n
++                )
++            ]
++            if valued_nodes:
++                self.consumed_uncertain[node.name] += [
++                    n for n in found_nodes if n not in valued_nodes
++                ]
++                found_nodes = valued_nodes
++
+         # Filter out assignments guarded by always false conditions
+         if found_nodes:
+             uncertain_nodes = self._uncertain_nodes_if_tests(found_nodes, node)
+diff --git a/tests/functional/u/used/used_before_assignment_try_except_annotated.py b/tests/functional/u/used/used_before_assignment_try_except_annotated.py
+new file mode 100644
+index 0000000..59bb48a
+--- /dev/null
++++ b/tests/functional/u/used/used_before_assignment_try_except_annotated.py
+@@ -0,0 +1,15 @@
++"""Annotated declaration followed by assignment in except handlers."""
++# pylint: disable=missing-function-docstring,missing-class-docstring,unused-argument
++
++
++def func(fetch_result):
++    result = None
++    err: str
++    try:
++        result = fetch_result()
++    except ValueError:
++        err = "a"
++    except KeyError:
++        err = "b"
++    if not result:
++        print(err)  # [used-before-assignment]
+diff --git a/tests/functional/u/used/used_before_assignment_try_except_annotated.txt b/tests/functional/u/used/used_before_assignment_try_except_annotated.txt
+new file mode 100644
+index 0000000..facd054
+--- /dev/null
++++ b/tests/functional/u/used/used_before_assignment_try_except_annotated.txt
+@@ -0,0 +1 @@
++used-before-assignment:15:14:15:17:func:Using variable 'err' before assignment:CONTROL_FLOW

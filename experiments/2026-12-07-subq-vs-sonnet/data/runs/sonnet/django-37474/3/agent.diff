@@ -1,0 +1,51 @@
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index 697d807..da3fa15 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -85,6 +85,10 @@ class SQLCompiler:
+         is for things that can't necessarily be done in __init__ because we
+         might not have all the pieces in place at that time.
+         """
++        if self.query.combined_queries:
++            # Ordering of combined queries may augment the query's selection;
++            # don't leak that to the queryset's query or its clones.
++            self.query = self.query.clone()
+         self.setup_query(with_col_aliases=with_col_aliases)
+         order_by = self.get_order_by()
+         self.where, self.having, self.qualify = self.query.where.split_having_qualify(
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index edc1f7d..c0f8813 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -400,6 +400,8 @@ class Query(BaseExpression):
+         obj.table_map = self.table_map.copy()
+         obj.where = self.where.clone()
+         obj.annotations = self.annotations.copy()
++        if self.selected is not None:
++            obj.selected = self.selected.copy()
+         if self.annotation_select_mask is not None:
+             obj.annotation_select_mask = self.annotation_select_mask.copy()
+         if self.combined_queries:
+diff --git a/tests/queries/test_qs_combinators.py b/tests/queries/test_qs_combinators.py
+index 8adf193..66df60e 100644
+--- a/tests/queries/test_qs_combinators.py
++++ b/tests/queries/test_qs_combinators.py
+@@ -339,6 +339,18 @@ class QuerySetSetOperationTests(TestCase):
+         qs2 = Number.objects.filter(num=9)
+         self.assertCountEqual(qs1.union(qs2).values_list("num", flat=True), [1, 9])
+ 
++    def test_union_values_order_by_non_selected_clone(self):
++        ReservedName.objects.bulk_create(
++            [ReservedName(name="a", order=1), ReservedName(name="b", order=2)]
++        )
++        qs = ReservedName.objects.all().union(ReservedName.objects.all())
++        qs = qs.values("name").order_by("order")
++        qs2 = qs.all()
++        expected = [{"name": "a"}, {"name": "b"}]
++        self.assertEqual(list(qs), expected)
++        self.assertEqual(list(qs2), expected)
++        self.assertEqual(list(qs.all()), expected)
++
+     def test_union_with_values_list_and_order(self):
+         ReservedName.objects.bulk_create(
+             [

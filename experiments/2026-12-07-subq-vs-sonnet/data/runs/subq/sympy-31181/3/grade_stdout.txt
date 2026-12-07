@@ -1,0 +1,17 @@
+.F.                                                                      [100%]
+=================================== FAILURES ===================================
+______________________ test_crt_noncoprime_and_edge_cases ______________________
+
+    def test_crt_noncoprime_and_edge_cases():
+        # Issue #31177: non-coprime moduli where gf_crt satisfies all congruences
+>       assert crt([3, 6], [0, 3]) == (3, 6)
+E       assert (9, 18) == (3, 6)
+E         
+E         At index 0 diff: 9 != 3
+E         Use -v to get more diff
+
+sympy/ntheory/tests/test_modular.py:23: AssertionError
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/ntheory/tests/test_modular.py::test_crt_noncoprime_and_edge_cases
+1 failed, 2 passed in 0.08s

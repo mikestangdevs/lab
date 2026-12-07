@@ -1,0 +1,183 @@
+diff --git a/build/.ninja_log b/build/.ninja_log
+index e11a24e..8780321 100644
+--- a/build/.ninja_log
++++ b/build/.ninja_log
+@@ -156,3 +156,51 @@
+ 35737	154051	1796661845917903034	pandas/_libs/algos.cpython-312-aarch64-linux-gnu.so.p/meson-generated_algos.pyx.c.o	9a350a2e18a07517
+ 154051	154128	1796661964232452889	pandas/_libs/algos.cpython-312-aarch64-linux-gnu.so	741ec4efd2fa8bd7
+ 17	56	1796661965030547808	_version_meson.py	bbf4bacd64e153cb
++4	60	1796670526265905912	_version_meson.py	bbf4bacd64e153cb
++5	79	1796670535871289342	_version_meson.py	bbf4bacd64e153cb
++5	74	1796670551686796175	_version_meson.py	bbf4bacd64e153cb
++5	123	1796670563342228724	_version_meson.py	bbf4bacd64e153cb
++10	119	1796670627362984122	_version_meson.py	bbf4bacd64e153cb
++13	118	1796670637623705241	_version_meson.py	bbf4bacd64e153cb
++18	140	1796670637747152068	_version_meson.py	bbf4bacd64e153cb
++5	109	1796670637835647397	_version_meson.py	bbf4bacd64e153cb
++34	91	1796670696938644016	_version_meson.py	bbf4bacd64e153cb
++68	138	1796670722572419121	_version_meson.py	bbf4bacd64e153cb
++8	92	1796670746417616500	_version_meson.py	bbf4bacd64e153cb
++5	123	1796670746444426669	_version_meson.py	bbf4bacd64e153cb
++5	67	1796670809573023739	_version_meson.py	bbf4bacd64e153cb
++13	99	1796670817620721804	_version_meson.py	bbf4bacd64e153cb
++13	58	1796670982183597110	_version_meson.py	bbf4bacd64e153cb
++47	114	1796670997069029568	_version_meson.py	bbf4bacd64e153cb
++3	98	1796671003797465952	_version_meson.py	bbf4bacd64e153cb
++4	110	1796671053436403838	_version_meson.py	bbf4bacd64e153cb
++73	109	1796671079039460905	_version_meson.py	bbf4bacd64e153cb
++3	156	1796671098162294621	_version_meson.py	bbf4bacd64e153cb
++5	91	1796671134109278442	_version_meson.py	bbf4bacd64e153cb
++32	70	1796671145441353577	_version_meson.py	bbf4bacd64e153cb
++5	77	1796671165183772763	_version_meson.py	bbf4bacd64e153cb
++4	42	1796671186945547073	_version_meson.py	bbf4bacd64e153cb
++5	71	1796671227886342492	_version_meson.py	bbf4bacd64e153cb
++4	45	1796671342650227968	_version_meson.py	bbf4bacd64e153cb
++4	83	1796671350097760896	_version_meson.py	bbf4bacd64e153cb
++5	62	1796671480723485424	_version_meson.py	bbf4bacd64e153cb
++5	42	1796671617004402608	_version_meson.py	bbf4bacd64e153cb
++6	94	1796671634736362876	_version_meson.py	bbf4bacd64e153cb
++62	139	1796671709279295881	_version_meson.py	bbf4bacd64e153cb
++14	88	1796671715931195422	_version_meson.py	bbf4bacd64e153cb
++7	115	1796671715931195422	_version_meson.py	bbf4bacd64e153cb
++6	63	1796671734167523239	_version_meson.py	bbf4bacd64e153cb
++5	68	1796671769691646503	_version_meson.py	bbf4bacd64e153cb
++3	45	1796671868330863437	_version_meson.py	bbf4bacd64e153cb
++5	58	1796671877786753538	_version_meson.py	bbf4bacd64e153cb
++5	54	1796671948560582114	_version_meson.py	bbf4bacd64e153cb
++3	48	1796671976458571466	_version_meson.py	bbf4bacd64e153cb
++12	212	1796672031816571503	_version_meson.py	bbf4bacd64e153cb
++3	45	1796672050148999056	_version_meson.py	bbf4bacd64e153cb
++4	41	1796672068336080036	_version_meson.py	bbf4bacd64e153cb
++5	69	1796672244799085402	_version_meson.py	bbf4bacd64e153cb
++5	73	1796672245696004188	_version_meson.py	bbf4bacd64e153cb
++7	84	1796672307405342013	_version_meson.py	bbf4bacd64e153cb
++9	92	1796672308780058336	_version_meson.py	bbf4bacd64e153cb
++3	46	1796672310714467221	_version_meson.py	bbf4bacd64e153cb
++3	74	1796672312388441897	_version_meson.py	bbf4bacd64e153cb
+diff --git a/build/__pycache__/_version_meson.cpython-312.pyc b/build/__pycache__/_version_meson.cpython-312.pyc
+index 09bc177..7338cc8 100644
+Binary files a/build/__pycache__/_version_meson.cpython-312.pyc and b/build/__pycache__/_version_meson.cpython-312.pyc differ
+diff --git a/pandas/core/indexing.py b/pandas/core/indexing.py
+index 5ae5bed..c58038b 100644
+--- a/pandas/core/indexing.py
++++ b/pandas/core/indexing.py
+@@ -23,6 +23,7 @@ from pandas._libs.lib import (
+     is_np_dtype,
+     item_from_zerodim,
+ )
++from pandas._libs.tslibs import NaT
+ from pandas.compat import CHAINED_WARNING_DISABLED
+ from pandas.compat._constants import REF_COUNT_IDX
+ from pandas.errors import (
+@@ -2966,6 +2967,15 @@ class _iLocIndexer(_LocationIndexer):
+         """
+         pi = plane_indexer
+ 
++        if (
++            isinstance(value, np.datetime64)
++            and isna(value)
++            and isinstance(self.obj.dtypes.iloc[loc], DatetimeTZDtype)
++        ):
++            # NaT is missing regardless of timezone; a bare datetime64("NaT")
++            #  would otherwise be rejected by the tz-aware column.
++            value = NaT
++
+         is_full_setter = com.is_null_slice(pi) or com.is_full_slice(pi, len(self.obj))
+ 
+         is_null_setter = com.is_empty_slice(pi) or (
+@@ -3201,12 +3211,20 @@ class _iLocIndexer(_LocationIndexer):
+                 )
+             else:
+                 # a list-list
++                dtype = None
+                 if is_list_like_indexer(value):
+                     # must have conforming columns
+                     if len(value) != len(self.obj.columns):
+                         raise ValueError("cannot set a row with mismatched columns")
+-
+-                value = Series(value, index=self.obj.columns, name=indexer)
++                    if not has_dtype:
++                        # A list/tuple has no dtype of its own.  Inferring a
++                        #  single dtype for the whole row can silently coerce
++                        #  values, e.g. NaN in one column to NaT because
++                        #  another column gets NaT.  Keep the elements as
++                        #  they are and let each column decide.
++                        dtype = object
++
++                value = Series(value, index=self.obj.columns, name=indexer, dtype=dtype)
+ 
+             if not len(self.obj):
+                 # We will ignore the existing dtypes instead of using
+diff --git a/pandas/tests/indexing/test_loc.py b/pandas/tests/indexing/test_loc.py
+index 3f161bf..756ea79 100644
+--- a/pandas/tests/indexing/test_loc.py
++++ b/pandas/tests/indexing/test_loc.py
+@@ -2589,6 +2589,68 @@ class TestLocSetitemWithExpansion:
+         expected = pd.DataFrame({"a": [1, 3, 7], "b": [2, 4, np.nan]})
+         tm.assert_frame_equal(df, expected)
+ 
++    @pytest.mark.parametrize(
++        "value",
++        [
++            [np.nan, np.datetime64("NaT", "ns")],
++            [np.nan, np.nan],
++            [np.nan, pd.NaT],
++        ],
++    )
++    @pytest.mark.parametrize("key", [1, (1, slice(None))])
++    def test_loc_setitem_with_expansion_nan_nat(self, value, key):
++        # assigning a row with NaN in one column must not coerce it to NaT
++        #  because another column holds a datetime NaT
++        df = pd.DataFrame(
++            {
++                "one": [0],
++                "two": [pd.Timestamp("2016-03-01 03:13:22.098986", tz="UTC")],
++            }
++        )
++        two_dtype = df["two"].dtype
++
++        df.loc[key] = value
++
++        expected = pd.DataFrame(
++            {
++                "one": pd.Series([0, np.nan], dtype="float64"),
++                "two": pd.Series(
++                    [
++                        pd.Timestamp("2016-03-01 03:13:22.098986", tz="UTC"),
++                        pd.NaT,
++                    ],
++                    dtype=two_dtype,
++                ),
++            }
++        )
++        tm.assert_frame_equal(df, expected)
++
++    def test_loc_setitem_with_expansion_int_and_nat(self):
++        # the non-NA value keeps its column's dtype
++        df = pd.DataFrame(
++            {
++                "one": [0],
++                "two": [pd.Timestamp("2016-03-01 03:13:22.098986", tz="UTC")],
++            }
++        )
++        two_dtype = df["two"].dtype
++
++        df.loc[1] = [1, np.datetime64("NaT", "ns")]
++
++        expected = pd.DataFrame(
++            {
++                "one": pd.Series([0, 1], dtype="int64"),
++                "two": pd.Series(
++                    [
++                        pd.Timestamp("2016-03-01 03:13:22.098986", tz="UTC"),
++                        pd.NaT,
++                    ],
++                    dtype=two_dtype,
++                ),
++            }
++        )
++        tm.assert_frame_equal(df, expected)
++
+     def test_loc_setitem_with_expansion_categorical(self):
+         # GH#25383
+         df = pd.DataFrame(

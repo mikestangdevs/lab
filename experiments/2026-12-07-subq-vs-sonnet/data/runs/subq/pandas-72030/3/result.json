@@ -1,0 +1,43 @@
+{
+ "arm": "subq",
+ "harness": "opencode",
+ "model": "opencode/subq-savant-1.4-free",
+ "task": "pandas-72030",
+ "rep": 3,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1800,
+ "start_ct": "2026-12-07T13:08:36-06:00",
+ "end_ct": "2026-12-07T13:38:37-06:00",
+ "wall_s": 1801.8,
+ "container_ip": "172.21.0.4",
+ "exit_code": 124,
+ "timed_out": true,
+ "metrics": {
+  "calls": 90,
+  "tool_calls": 110,
+  "input": 109859,
+  "cache_read": 6013952,
+  "output": 17610,
+  "reasoning": 36423,
+  "errors": [],
+  "billable_output": 54033,
+  "input_includes_cache": false,
+  "est_cost_usd_peak": null
+ },
+ "infra_retry": null,
+ "rc": 1,
+ "f2p_total": 9,
+ "f2p_failed": [
+  "pandas.tests.frame.indexing.test_coercion::test_12499[array-1]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499_row_expansion_not_fragmented[dict]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499_row_expansion_not_fragmented[list]"
+ ],
+ "p2p_total": 14,
+ "p2p_failed": [],
+ "passed": false,
+ "leak": {
+  "flags": [],
+  "kinds": []
+ }
+}

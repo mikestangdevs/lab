@@ -1,0 +1,145 @@
+diff --git a/pandas/core/algorithms.py b/pandas/core/algorithms.py
+index e449f29..e714620 100644
+--- a/pandas/core/algorithms.py
++++ b/pandas/core/algorithms.py
+@@ -1081,10 +1081,9 @@ def value_counts_internal(
+         except TypeError as err:
+             raise TypeError("bins argument only works with numeric data.") from err
+ 
+-        # count, remove nulls (from the index), and but the bins
++        # count the values in each bin
+         result = ii.value_counts(dropna=dropna)
+         result.name = name
+-        result = result[result.index.notna()]
+         result.index = result.index.astype("interval")
+         result = result.sort_index()
+ 
+@@ -1092,8 +1091,8 @@ def value_counts_internal(
+         if dropna and (result._values == 0).all():
+             result = result.iloc[0:0]
+ 
+-        # normalizing is by len of all (regardless of dropna)
+-        normalize_denominator = len(ii)
++        # normalizing is by the number of values that were counted
++        normalize_denominator = result.sum()
+ 
+     else:
+         normalize_denominator = None
+diff --git a/pandas/core/groupby/generic.py b/pandas/core/groupby/generic.py
+index 8d06d9a..ceaa05b 100644
+--- a/pandas/core/groupby/generic.py
++++ b/pandas/core/groupby/generic.py
+@@ -1160,6 +1160,7 @@ class SeriesGroupBy(GroupBy[Series]):
+                 sort=sort,
+                 ascending=ascending,
+                 bins=bins,
++                dropna=dropna,
+             )
+             ser.name = name
+             ser.index.names = index_names
+@@ -1209,20 +1210,28 @@ class SeriesGroupBy(GroupBy[Series]):
+         codes = [rep(level_codes) for level_codes in codes] + [lab[inc]]
+         levels = [*self._grouper.levels, lev]
+ 
++        # number of NA values per group, needed below for dropna and normalize
++        group_codes = rep(np.arange(len(idx)))
++        na_mask = codes[-1] == -1
++        na_counts = np.bincount(
++            group_codes[na_mask], weights=out[na_mask], minlength=len(idx)
++        )
++
+         if dropna:
+             mask = codes[-1] != -1
+             if mask.all():
+                 dropna = False
+             else:
+                 out, codes = out[mask], [level_codes[mask] for level_codes in codes]
++                group_codes = group_codes[mask]
+ 
+         if normalize:
+             out = out.astype("float")
+-            # NA values stay in the denominator to match Series.value_counts
+             d = np.diff(np.r_[idx, len(ids)])
+             acc = rep(d)
+             if dropna:
+-                acc = acc[mask]
++                # NA values are not part of the denominator
++                acc = acc[mask] - na_counts[group_codes]
+             out /= acc
+ 
+         # for compat. with libgroupby.value_counts need to ensure every
+@@ -1232,12 +1241,28 @@ class SeriesGroupBy(GroupBy[Series]):
+             diff |= np.r_[True, level_codes[1:] != level_codes[:-1]]
+ 
+         ncat, nbin = diff.sum(), len(levels[-1])
+-        left = [np.repeat(np.arange(ncat), nbin), np.tile(np.arange(nbin), ncat)]
++
++        # groups that contain NA values get an extra bin for the NA values
++        na_groups = np.zeros(ncat, dtype="bool")
++        na_groups[group_codes[codes[-1] == -1]] = True
++        bin_lengths = np.where(na_groups, nbin + 1, nbin)
++
++        bin_codes = (
++            np.concatenate(
++                [
++                    np.r_[-1, np.arange(nbin)] if has_na else np.arange(nbin)
++                    for has_na in na_groups
++                ]
++            )
++            if na_groups.any()
++            else np.tile(np.arange(nbin), ncat)
++        )
++        left = [np.repeat(np.arange(ncat), bin_lengths), bin_codes]
+         right = [diff.cumsum() - 1, codes[-1]]
+ 
+         # error: Argument 1 to "get_join_indexers" has incompatible type
+-        # "List[ndarray[Any, Any]]"; expected "List[Union[Union[ExtensionArray,
+-        # ndarray[Any, Any]], Index, Series]]
++        # "List[ndarray[Any, Any]]"; expected
++        # "List[Union[Union[ExtensionArray, ndarray[Any, Any]], Index, Series]]
+         _, idx = get_join_indexers(
+             left,  # type: ignore[arg-type]
+             right,
+@@ -1253,7 +1278,7 @@ class SeriesGroupBy(GroupBy[Series]):
+ 
+         # build the multi-index w/ full levels
+         def build_codes(lev_codes: np.ndarray) -> np.ndarray:
+-            return np.repeat(lev_codes[diff], nbin)
++            return np.repeat(lev_codes[diff], bin_lengths)
+ 
+         codes = [build_codes(lev_codes) for lev_codes in codes[:-1]]
+         codes.append(left[-1])
+diff --git a/pandas/tests/base/test_value_counts.py b/pandas/tests/base/test_value_counts.py
+index d2ad352..f4e8685 100644
+--- a/pandas/tests/base/test_value_counts.py
++++ b/pandas/tests/base/test_value_counts.py
+@@ -195,6 +195,29 @@ def test_value_counts_bins(index_or_series, using_infer_string):
+     assert s.nunique() == 0
+ 
+ 
++def test_value_counts_bins_normalize_dropna():
++    # bins should respect dropna when normalizing
++    ser = pd.Series([1, 1, 2, 0, 1, np.nan, 4, 4, np.nan, 3])
++
++    result = ser.value_counts(normalize=True, bins=2)
++    expected = pd.Series(
++        [0.625, 0.375],
++        index=pd.IntervalIndex.from_tuples([(-0.005, 2.0), (2.0, 4.0)]),
++        name="proportion",
++    )
++    tm.assert_series_equal(result, expected)
++
++    result = ser.value_counts(normalize=True, bins=2, dropna=False)
++    expected = pd.Series(
++        [0.5, 0.3, 0.2],
++        index=pd.IntervalIndex.from_tuples(
++            [(-0.005, 2.0), (2.0, 4.0), (np.nan, np.nan)]
++        ),
++        name="proportion",
++    )
++    tm.assert_series_equal(result, expected)
++
++
+ def test_value_counts_datetime64(index_or_series, unit):
+     klass = index_or_series
+ 

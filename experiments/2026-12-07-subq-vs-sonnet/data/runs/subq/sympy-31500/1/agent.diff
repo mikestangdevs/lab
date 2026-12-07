@@ -1,0 +1,37 @@
+diff --git a/sympy/polys/rootoftools.py b/sympy/polys/rootoftools.py
+index e6e38e7..838b8e0 100644
+--- a/sympy/polys/rootoftools.py
++++ b/sympy/polys/rootoftools.py
+@@ -1237,7 +1237,7 @@ def _is_func_rational(cls, poly, func):
+     @classmethod
+     def _rational_case(cls, poly, func):
+         """Handle the rational function case. """
+-        roots = symbols('r:%d' % poly.degree())
++        roots = symbols('r:%d' % poly.degree(), cls=Dummy)
+         var, expr = func.variables[0], func.expr
+ 
+         f = sum(expr.subs(var, r) for r in roots)
+diff --git a/sympy/polys/tests/test_rootoftools.py b/sympy/polys/tests/test_rootoftools.py
+index 10204ca..f998bf1 100644
+--- a/sympy/polys/tests/test_rootoftools.py
++++ b/sympy/polys/tests/test_rootoftools.py
+@@ -16,6 +16,7 @@
+ from sympy.core.numbers import (Float, I, Rational)
+ from sympy.core.relational import Eq
+ from sympy.core.singleton import S
++from sympy.core.symbol import symbols
+ from sympy.functions.elementary.exponential import (exp, log)
+ from sympy.functions.elementary.miscellaneous import sqrt
+ from sympy.functions.elementary.trigonometric import tan
+@@ -562,6 +563,11 @@ def test_RootSum_rational():
+     assert RootSum(
+         z**5 - z + 1, Lambda(z, z/(x - z))) == (4*x - 5)/(x**5 - x + 1)
+ 
++    for c in symbols('r0:3'):
++        assert RootSum(x**3 + x + 1, Lambda(x, x**2 + c*x)) == -2
++        assert RootSum(x**3 + x + 1, Lambda(x, 1/(x + c))) == \
++            (3*c**2 + 1)/(c**3 + c - 1)
++
+     f = 161*z**3 + 115*z**2 + 19*z + 1
+     g = Lambda(z, z*log(
+         -3381*z**4/4 - 3381*z**3/4 - 625*z**2/2 - z*Rational(125, 2) - 5 + exp(x)))

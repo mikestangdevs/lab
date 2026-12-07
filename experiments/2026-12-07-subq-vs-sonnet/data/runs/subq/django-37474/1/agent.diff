@@ -1,0 +1,49 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index edc1f7d..c0f8813 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -400,6 +400,8 @@ class Query(BaseExpression):
+         obj.table_map = self.table_map.copy()
+         obj.where = self.where.clone()
+         obj.annotations = self.annotations.copy()
++        if self.selected is not None:
++            obj.selected = self.selected.copy()
+         if self.annotation_select_mask is not None:
+             obj.annotation_select_mask = self.annotation_select_mask.copy()
+         if self.combined_queries:
+diff --git a/tests/queries/tests.py b/tests/queries/tests.py
+index 8abff32..6120be6 100644
+--- a/tests/queries/tests.py
++++ b/tests/queries/tests.py
+@@ -1397,6 +1397,31 @@ class Queries2Tests(TestCase):
+         cls.num8 = Number.objects.create(num=8)
+         cls.num12 = Number.objects.create(num=12)
+ 
++    @skipUnlessDBFeature("supports_select_union")
++    def test_union_values_order_by_non_selected_field(self):
++        def make_qs():
++            qs = Number.objects.filter(num__gt=0).union(
++                Number.objects.filter(num__gt=0)
++            )
++            return qs.values("num").order_by("id")
++
++        expected = [{"num": 4}, {"num": 8}, {"num": 12}]
++
++        qs = make_qs()
++        qs2 = qs.all()
++        self.assertSequenceEqual(list(qs), expected)
++        self.assertSequenceEqual(list(qs2), expected)
++
++        qs = make_qs()
++        qs2 = qs.all()
++        self.assertSequenceEqual(list(qs2), expected)
++        self.assertSequenceEqual(list(qs), expected)
++
++        # Evaluating a slice first must not break the original query.
++        qs = make_qs()
++        list(qs[:1])
++        self.assertSequenceEqual(list(qs), expected)
++
+     def test_ticket4289(self):
+         # A slight variation on the restricting the filtering choices by the
+         # lookup constraints.

@@ -1,0 +1,55 @@
+diff --git a/sympy/core/__pycache__/function.cpython-312.pyc b/sympy/core/__pycache__/function.cpython-312.pyc
+index 4bf5981..5d992b6 100644
+Binary files a/sympy/core/__pycache__/function.cpython-312.pyc and b/sympy/core/__pycache__/function.cpython-312.pyc differ
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+index 81e0fac..f5e891c 100644
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -2248,6 +2248,22 @@ def _subs(self, old, new, **hints):
+ 
+ 
+ 
++def _xreplace_free(expr, rule):
++    """xreplace that represents nested Subs by a plain Expr, so that no Subs
++    containing the replacement symbols is ever created."""
++    if expr in rule:
++        return rule[expr]
++    if isinstance(expr, Subs):
++        return Expr(_xreplace_free(expr._expr, rule),
++            *[_xreplace_free(i, rule) for i in expr.point])
++    if not expr.args:
++        return expr
++    args = [_xreplace_free(a, rule) for a in expr.args]
++    if all(a is b for a, b in zip(args, expr.args)):
++        return expr
++    return expr.func(*args)
++
++
+ class Subs(Expr):
+     """
+     Represents unevaluated substitutions of an expression.
+@@ -2392,7 +2408,7 @@ def mystr(expr, **settings):
+             break
+ 
+         obj = Expr.__new__(cls, expr, Tuple(*variables), point)
+-        obj._expr = expr.xreplace(dict(reps))
++        obj._expr = _xreplace_free(expr, dict(reps))
+         return obj
+ 
+     def _eval_is_commutative(self):
+diff --git a/sympy/core/tests/test_function.py b/sympy/core/tests/test_function.py
+index 6c84dc7..0690295 100644
+--- a/sympy/core/tests/test_function.py
++++ b/sympy/core/tests/test_function.py
+@@ -1629,3 +1629,11 @@ def eval(self, x):
+ def test_issue_27163():
+     # https://github.com/sympy/sympy/issues/27163
+     raises(TypeError, lambda: Derivative(f, t))
++
++
++def test_derivative_composite_args_no_leaked_symbols():
++    x, y = symbols('x y')
++    f = Function('f')
++    e = f(x + y, x*y).diff(y).diff(x)
++    assert e.free_symbols == {x, y}
++    assert e.doit().free_symbols == {x, y}

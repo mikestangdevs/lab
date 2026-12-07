@@ -1,0 +1,78 @@
+diff --git a/sympy/matrices/__pycache__/inverse.cpython-312.pyc b/sympy/matrices/__pycache__/inverse.cpython-312.pyc
+index 91d853d..6b333c5 100644
+Binary files a/sympy/matrices/__pycache__/inverse.cpython-312.pyc and b/sympy/matrices/__pycache__/inverse.cpython-312.pyc differ
+diff --git a/sympy/matrices/inverse.py b/sympy/matrices/inverse.py
+index d48fc13..e37c11c 100644
+--- a/sympy/matrices/inverse.py
++++ b/sympy/matrices/inverse.py
+@@ -55,6 +55,31 @@ def _pinv_rank_decomposition(M):
+ 
+     return Cp.multiply(Bp)
+ 
++def _orthonormalize_eigenvectors(P, D):
++    """Orthonormalize the columns of ``P`` that share an eigenvalue.
++
++    ``diagonalize(normalize=True)`` normalizes each eigenvector but does not
++    make eigenvectors belonging to a repeated eigenvalue orthogonal.  For a
++    Hermitian matrix the eigenvectors can be chosen orthonormal, so the
++    columns spanning each eigenspace are orthogonalized here without
++    changing the eigenspaces.
++    """
++
++    groups = {}
++    for i, val in enumerate(D.diagonal()):
++        groups.setdefault(val, []).append(i)
++
++    cols = [P[:, i] for i in range(P.cols)]
++    for indices in groups.values():
++        if len(indices) > 1:
++            orthonormal = P.orthogonalize(
++                *[cols[i] for i in indices], normalize=True)
++            for i, vec in zip(indices, orthonormal):
++                cols[i] = vec
++
++    return P.hstack(*cols)
++
++
+ def _pinv_diagonalization(M):
+     """Subroutine using diagonalization
+ 
+@@ -71,6 +96,7 @@ def _pinv_diagonalization(M):
+     try:
+         if M.rows >= M.cols:
+             P, D   = AH.multiply(A).diagonalize(normalize=True)
++            P      = _orthonormalize_eigenvectors(P, D)
+             D_pinv = D.applyfunc(lambda x: 0 if _iszero(x) else 1 / x)
+ 
+             return P.multiply(D_pinv).multiply(P.H).multiply(AH)
+@@ -78,6 +104,7 @@ def _pinv_diagonalization(M):
+         else:
+             P, D   = A.multiply(AH).diagonalize(
+                         normalize=True)
++            P      = _orthonormalize_eigenvectors(P, D)
+             D_pinv = D.applyfunc(lambda x: 0 if _iszero(x) else 1 / x)
+ 
+             return AH.multiply(P).multiply(D_pinv).multiply(P.H)
+diff --git a/sympy/matrices/tests/test_matrixbase.py b/sympy/matrices/tests/test_matrixbase.py
+index da776f5..f5329e2 100644
+--- a/sympy/matrices/tests/test_matrixbase.py
++++ b/sympy/matrices/tests/test_matrixbase.py
+@@ -3422,6 +3422,18 @@ def test_pinv():
+         )
+ 
+ 
++def test_pinv_diagonalization_repeated_eigenvalues():
++    # diagonalize(normalize=True) does not orthogonalize eigenvectors that
++    # belong to a repeated eigenvalue.
++    A = eye(3) + ones(3)
++    assert A.pinv(method="ED") == A.inv()
++
++    A = Matrix([[1, 1], [1, 1]])
++    A_pinv = A.pinv(method="ED")
++    assert A * A_pinv * A == A
++    assert A_pinv * A * A_pinv == A_pinv
++
++
+ @slow
+ def test_pinv_rank_deficient_when_diagonalization_fails():
+     # Test the four properties of the pseudoinverse for matrices when

@@ -1,0 +1,41 @@
+{
+ "arm": "subq",
+ "harness": "opencode",
+ "model": "opencode/subq-savant-1.4-free",
+ "task": "pandas-72220",
+ "rep": 1,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1800,
+ "start_ct": "2026-12-07T11:48:55-06:00",
+ "end_ct": "2026-12-07T11:53:36-06:00",
+ "wall_s": 280.8,
+ "container_ip": "172.21.0.3",
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 49,
+  "tool_calls": 56,
+  "input": 948045,
+  "cache_read": 767232,
+  "output": 8799,
+  "reasoning": 18556,
+  "errors": [],
+  "billable_output": 27355,
+  "input_includes_cache": false,
+  "est_cost_usd_peak": null
+ },
+ "infra_retry": null,
+ "rc": 1,
+ "f2p_total": 5,
+ "f2p_failed": [
+  "pandas.tests.groupby.methods.test_value_counts::test_value_counts_with_bins_dropna_false"
+ ],
+ "p2p_total": 1967,
+ "p2p_failed": [],
+ "passed": false,
+ "leak": {
+  "flags": [],
+  "kinds": []
+ }
+}

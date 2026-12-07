@@ -1,0 +1,59 @@
+diff --git a/build/.ninja_log b/build/.ninja_log
+index bea6af9..402d290 100644
+--- a/build/.ninja_log
++++ b/build/.ninja_log
+@@ -156,3 +156,7 @@
+ 30703	134068	1796662042974417117	pandas/_libs/groupby.cpython-312-aarch64-linux-gnu.so.p/meson-generated_groupby.pyx.c.o	8dfd0f5cdb4bc52
+ 134068	134087	1796662146339910019	pandas/_libs/groupby.cpython-312-aarch64-linux-gnu.so	ba1e295b7d8c04c7
+ 16	59	1796662146824279014	_version_meson.py	bbf4bacd64e153cb
++8	66	1796671659405371827	_version_meson.py	bbf4bacd64e153cb
++5	60	1796671660338569760	_version_meson.py	bbf4bacd64e153cb
++6	71	1796671664324278808	_version_meson.py	bbf4bacd64e153cb
++3	58	1796671665159443574	_version_meson.py	bbf4bacd64e153cb
+diff --git a/build/__pycache__/_version_meson.cpython-312.pyc b/build/__pycache__/_version_meson.cpython-312.pyc
+index 4efc847..d53f3e5 100644
+Binary files a/build/__pycache__/_version_meson.cpython-312.pyc and b/build/__pycache__/_version_meson.cpython-312.pyc differ
+diff --git a/pandas/core/algorithms.py b/pandas/core/algorithms.py
+index e449f29..2ea16d3 100644
+--- a/pandas/core/algorithms.py
++++ b/pandas/core/algorithms.py
+@@ -1063,6 +1063,7 @@ def value_counts_internal(
+     from pandas import (
+         DatetimeIndex,
+         Index,
++        IntervalIndex,
+         Series,
+         TimedeltaIndex,
+     )
+@@ -1082,8 +1083,9 @@ def value_counts_internal(
+             raise TypeError("bins argument only works with numeric data.") from err
+ 
+         # count, remove nulls (from the index), and but the bins
+-        result = ii.value_counts(dropna=dropna)
++        result = ii.value_counts(dropna=False)
+         result.name = name
++        na_count = result[result.index.isna()].sum()
+         result = result[result.index.notna()]
+         result.index = result.index.astype("interval")
+         result = result.sort_index()
+@@ -1092,8 +1094,18 @@ def value_counts_internal(
+         if dropna and (result._values == 0).all():
+             result = result.iloc[0:0]
+ 
+-        # normalizing is by len of all (regardless of dropna)
+-        normalize_denominator = len(ii)
++        if not dropna and na_count > 0:
++            new_index = result.index.append(
++                IntervalIndex([np.nan], closed=result.index.closed)
++            )
++            result = Series(
++                np.append(result._values, na_count).astype(result.dtype),
++                index=new_index,
++                name=name,
++            )
++            normalize_denominator = len(ii)
++        else:
++            normalize_denominator = len(ii) - na_count
+ 
+     else:
+         normalize_denominator = None

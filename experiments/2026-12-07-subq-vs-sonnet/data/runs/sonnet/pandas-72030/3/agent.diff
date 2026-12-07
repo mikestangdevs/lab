@@ -1,0 +1,39 @@
+diff --git a/build/.ninja_log b/build/.ninja_log
+index e11a24e..4afd20f 100644
+--- a/build/.ninja_log
++++ b/build/.ninja_log
+@@ -156,3 +156,8 @@
+ 35737	154051	1796661845917903034	pandas/_libs/algos.cpython-312-aarch64-linux-gnu.so.p/meson-generated_algos.pyx.c.o	9a350a2e18a07517
+ 154051	154128	1796661964232452889	pandas/_libs/algos.cpython-312-aarch64-linux-gnu.so	741ec4efd2fa8bd7
+ 17	56	1796661965030547808	_version_meson.py	bbf4bacd64e153cb
++7	63	1796670481422917946	_version_meson.py	bbf4bacd64e153cb
++6	98	1796670490153024541	_version_meson.py	bbf4bacd64e153cb
++7	59	1796670497571501892	_version_meson.py	bbf4bacd64e153cb
++4	43	1796670499806603364	_version_meson.py	bbf4bacd64e153cb
++4	45	1796670501835551551	_version_meson.py	bbf4bacd64e153cb
+diff --git a/build/__pycache__/_version_meson.cpython-312.pyc b/build/__pycache__/_version_meson.cpython-312.pyc
+index 09bc177..9d2a414 100644
+Binary files a/build/__pycache__/_version_meson.cpython-312.pyc and b/build/__pycache__/_version_meson.cpython-312.pyc differ
+diff --git a/pandas/core/indexing.py b/pandas/core/indexing.py
+index 5ae5bed..080c78f 100644
+--- a/pandas/core/indexing.py
++++ b/pandas/core/indexing.py
+@@ -3206,7 +3206,17 @@ class _iLocIndexer(_LocationIndexer):
+                     if len(value) != len(self.obj.columns):
+                         raise ValueError("cannot set a row with mismatched columns")
+ 
+-                value = Series(value, index=self.obj.columns, name=indexer)
++                    # GH#12862 avoid inferring a single dtype across columns,
++                    #  e.g. [np.nan, NaT] would otherwise become all-NaT
++                    if not hasattr(value, "dtype"):
++                        value = Series(
++                            value,
++                            index=self.obj.columns,
++                            name=indexer,
++                            dtype=object,
++                        )
++                if not isinstance(value, ABCSeries):
++                    value = Series(value, index=self.obj.columns, name=indexer)
+ 
+             if not len(self.obj):
+                 # We will ignore the existing dtypes instead of using

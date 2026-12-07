@@ -1,0 +1,39 @@
+diff --git a/build/.ninja_log b/build/.ninja_log
+index bea6af9..2203c42 100644
+--- a/build/.ninja_log
++++ b/build/.ninja_log
+@@ -156,3 +156,6 @@
+ 30703	134068	1796662042974417117	pandas/_libs/groupby.cpython-312-aarch64-linux-gnu.so.p/meson-generated_groupby.pyx.c.o	8dfd0f5cdb4bc52
+ 134068	134087	1796662146339910019	pandas/_libs/groupby.cpython-312-aarch64-linux-gnu.so	ba1e295b7d8c04c7
+ 16	59	1796662146824279014	_version_meson.py	bbf4bacd64e153cb
++6	79	1796668405198202933	_version_meson.py	bbf4bacd64e153cb
++3	58	1796668407121884089	_version_meson.py	bbf4bacd64e153cb
++3	41	1796668409470007158	_version_meson.py	bbf4bacd64e153cb
+diff --git a/build/__pycache__/_version_meson.cpython-312.pyc b/build/__pycache__/_version_meson.cpython-312.pyc
+index 4efc847..9ade7b3 100644
+Binary files a/build/__pycache__/_version_meson.cpython-312.pyc and b/build/__pycache__/_version_meson.cpython-312.pyc differ
+diff --git a/pandas/core/algorithms.py b/pandas/core/algorithms.py
+index e449f29..35d4e2d 100644
+--- a/pandas/core/algorithms.py
++++ b/pandas/core/algorithms.py
+@@ -1084,7 +1084,8 @@ def value_counts_internal(
+         # count, remove nulls (from the index), and but the bins
+         result = ii.value_counts(dropna=dropna)
+         result.name = name
+-        result = result[result.index.notna()]
++        if dropna:
++            result = result[result.index.notna()]
+         result.index = result.index.astype("interval")
+         result = result.sort_index()
+ 
+@@ -1092,8 +1093,8 @@ def value_counts_internal(
+         if dropna and (result._values == 0).all():
+             result = result.iloc[0:0]
+ 
+-        # normalizing is by len of all (regardless of dropna)
+-        normalize_denominator = len(ii)
++        # normalizing is by len of all, or of non-null if dropna
++        normalize_denominator = len(ii) - ii.isna().sum() if dropna else len(ii)
+ 
+     else:
+         normalize_denominator = None

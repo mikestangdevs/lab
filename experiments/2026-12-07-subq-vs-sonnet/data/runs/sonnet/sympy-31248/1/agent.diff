@@ -1,0 +1,50 @@
+diff --git a/sympy/matrices/__pycache__/inverse.cpython-312.pyc b/sympy/matrices/__pycache__/inverse.cpython-312.pyc
+index 91d853d..3e58497 100644
+Binary files a/sympy/matrices/__pycache__/inverse.cpython-312.pyc and b/sympy/matrices/__pycache__/inverse.cpython-312.pyc differ
+diff --git a/sympy/matrices/inverse.py b/sympy/matrices/inverse.py
+index d48fc13..1a13b08 100644
+--- a/sympy/matrices/inverse.py
++++ b/sympy/matrices/inverse.py
+@@ -55,6 +55,26 @@ def _pinv_rank_decomposition(M):
+ 
+     return Cp.multiply(Bp)
+ 
++def _orthonormalize_eigenspaces(P, D):
++    """Make the eigenvector matrix ``P`` unitary by orthonormalizing
++    the columns that share an eigenvalue."""
++    groups = {}
++    for i in range(D.rows):
++        groups.setdefault(D[i, i], []).append(i)
++
++    if all(len(idx) == 1 for idx in groups.values()):
++        return P
++
++    from sympy.matrices.dense import GramSchmidt
++    cols = [P[:, i] for i in range(P.cols)]
++    for idx in groups.values():
++        if len(idx) > 1:
++            vecs = GramSchmidt([cols[i] for i in idx], True)
++            for i, v in zip(idx, vecs):
++                cols[i] = v
++    return P.hstack(*cols)
++
++
+ def _pinv_diagonalization(M):
+     """Subroutine using diagonalization
+ 
+@@ -71,6 +91,7 @@ def _pinv_diagonalization(M):
+     try:
+         if M.rows >= M.cols:
+             P, D   = AH.multiply(A).diagonalize(normalize=True)
++            P      = _orthonormalize_eigenspaces(P, D)
+             D_pinv = D.applyfunc(lambda x: 0 if _iszero(x) else 1 / x)
+ 
+             return P.multiply(D_pinv).multiply(P.H).multiply(AH)
+@@ -78,6 +99,7 @@ def _pinv_diagonalization(M):
+         else:
+             P, D   = A.multiply(AH).diagonalize(
+                         normalize=True)
++            P      = _orthonormalize_eigenspaces(P, D)
+             D_pinv = D.applyfunc(lambda x: 0 if _iszero(x) else 1 / x)
+ 
+             return AH.multiply(P).multiply(D_pinv).multiply(P.H)

@@ -1,0 +1,29 @@
+diff --git a/pylint/checkers/variables.py b/pylint/checkers/variables.py
+index 7f36a35..57c861f 100644
+--- a/pylint/checkers/variables.py
++++ b/pylint/checkers/variables.py
+@@ -620,6 +620,24 @@ scope_type : {self.scope_type}
+                 or n.statement().parent_of(node)
+             ]
+ 
++        # An annotation without a value does not assign a value to the name,
++        # so it must not hide assignments that may not execute. Add it to the
++        # uncertain nodes so it is still marked as consumed, and keep it when
++        # it is the only definition so that _is_only_type_assignment can
++        # still report names that never get a value.
++        if found_nodes and any(
++            not isinstance(n.parent, nodes.AnnAssign) or n.parent.value
++            for n in self.to_consume.get(name, ())
++        ):
++            annotation_only_nodes = [
++                n
++                for n in found_nodes
++                if isinstance(n.parent, nodes.AnnAssign) and n.parent.value is None
++            ]
++            self.consumed_uncertain[name] += annotation_only_nodes
++            annotation_only_nodes_set = set(annotation_only_nodes)
++            found_nodes = [n for n in found_nodes if n not in annotation_only_nodes_set]
++
+         # Filter out assignments guarded by always false conditions
+         if found_nodes:
+             uncertain_nodes = self._uncertain_nodes_if_tests(found_nodes, node)

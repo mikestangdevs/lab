@@ -1,0 +1,66 @@
+diff --git a/sympy/matrices/inverse.py b/sympy/matrices/inverse.py
+index d48fc13..0f6ead2 100644
+--- a/sympy/matrices/inverse.py
++++ b/sympy/matrices/inverse.py
+@@ -55,6 +55,28 @@ def _pinv_rank_decomposition(M):
+ 
+     return Cp.multiply(Bp)
+ 
++def _orthonormalize_eigenvectors(P, D):
++    """Return an orthonormal eigenvector matrix.
++
++    ``diagonalize(normalize=True)`` only normalizes the eigenvector columns,
++    so eigenvectors belonging to a repeated eigenvalue need not be
++    orthogonal. They are orthogonalized here within each eigenspace, which
++    makes ``P`` unitary.
++    """
++
++    groups = {}
++    for i, val in enumerate(D.diagonal()):
++        groups.setdefault(val, []).append(i)
++
++    cols = []
++    for indices in groups.values():
++        vecs = [P[:, i] for i in indices]
++        if len(vecs) > 1:
++            vecs = P.orthogonalize(*vecs, normalize=True)
++        cols.extend(vecs)
++
++    return P.hstack(*cols)
++
+ def _pinv_diagonalization(M):
+     """Subroutine using diagonalization
+ 
+@@ -71,6 +93,7 @@ def _pinv_diagonalization(M):
+     try:
+         if M.rows >= M.cols:
+             P, D   = AH.multiply(A).diagonalize(normalize=True)
++            P      = _orthonormalize_eigenvectors(P, D)
+             D_pinv = D.applyfunc(lambda x: 0 if _iszero(x) else 1 / x)
+ 
+             return P.multiply(D_pinv).multiply(P.H).multiply(AH)
+@@ -78,6 +101,7 @@ def _pinv_diagonalization(M):
+         else:
+             P, D   = A.multiply(AH).diagonalize(
+                         normalize=True)
++            P      = _orthonormalize_eigenvectors(P, D)
+             D_pinv = D.applyfunc(lambda x: 0 if _iszero(x) else 1 / x)
+ 
+             return AH.multiply(P).multiply(D_pinv).multiply(P.H)
+diff --git a/sympy/matrices/tests/test_matrices.py b/sympy/matrices/tests/test_matrices.py
+index 4131ce1..53270ee 100644
+--- a/sympy/matrices/tests/test_matrices.py
++++ b/sympy/matrices/tests/test_matrices.py
+@@ -2709,6 +2709,12 @@ def test_pinv():
+         for i, j in zip(q.subs(reps), w.subs(reps))
+         )
+ 
++    # Repeated eigenvalues: the eigenvectors returned by diagonalize need
++    # not be orthogonal, so P is not necessarily unitary.
++    A2 = eye(3) + ones(3)
++    assert A2.pinv(method="ED") == A2.inv()
++    assert (A2 * A2.pinv(method="ED"))[0, 0] == 1
++
+ 
+ @slow
+ def test_pinv_rank_deficient_when_diagonalization_fails():

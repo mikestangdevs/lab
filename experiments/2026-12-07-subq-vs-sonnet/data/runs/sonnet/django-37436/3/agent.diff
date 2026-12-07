@@ -1,0 +1,26 @@
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+index cadbf06..0e87bc4 100644
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -286,6 +286,10 @@ class DeferredAttribute:
+                     )
+ 
+                 instance._state.fetch_mode.fetch(self, instance)
++                if field_name not in data:
++                    # The row was missing from a bulk fetch; behave like
++                    # FETCH_ONE (e.g. raise DoesNotExist).
++                    self.fetch_one(instance)
+             else:
+                 data[field_name] = val
+         return data[field_name]
+@@ -314,6 +318,10 @@ class DeferredAttribute:
+             .in_bulk({i.pk for i in instances})
+         )
+         for instance in instances:
++            # Don't overwrite values assigned/loaded since the peer was
++            # fetched, and skip peers whose rows no longer exist.
++            if attname in instance.__dict__ or instance.pk not in value_by_pk:
++                continue
+             setattr(instance, attname, value_by_pk[instance.pk])
+ 
+ 

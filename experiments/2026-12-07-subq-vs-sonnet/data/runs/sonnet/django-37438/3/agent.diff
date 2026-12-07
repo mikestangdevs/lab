@@ -1,0 +1,36 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index effe2d4..d9e339f 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -42,7 +42,7 @@ from django.db.models.query_utils import (
+ )
+ from django.db.models.sql.constants import INNER, LOUTER, ORDER_DIR, SINGLE
+ from django.db.models.sql.datastructures import BaseTable, Empty, Join, MultiJoin
+-from django.db.models.sql.where import AND, OR, ExtraWhere, NothingNode, WhereNode
++from django.db.models.sql.where import AND, OR, XOR, ExtraWhere, NothingNode, WhereNode
+ from django.utils.deprecation import RemovedInDjango2028Warning
+ from django.utils.regex_helper import _lazy_re_compile
+ from django.utils.tree import Node
+@@ -2827,7 +2827,11 @@ class JoinPromoter:
+     def __init__(self, connector, num_children, negated):
+         self.connector = connector
+         self.negated = negated
+-        if self.negated:
++        if connector == XOR:
++            # XOR is true for an odd number of true children; when negated it
++            # can be true when all children are false (e.g. NULL joins).
++            self.effective_connector = OR if not self.negated else XOR
++        elif self.negated:
+             if connector == AND:
+                 self.effective_connector = OR
+             else:
+@@ -2874,6 +2878,9 @@ class JoinPromoter:
+             # to rel_a would remove a valid match from the query. So, we need
+             # to promote any existing INNER to LOUTER (it is possible this
+             # promotion in turn will be demoted later on).
++            if self.effective_connector == XOR:
++                to_promote.add(table)
++                continue
+             if self.effective_connector == OR and votes < self.num_children:
+                 to_promote.add(table)
+             # If connector is AND and there is a filter that can match only

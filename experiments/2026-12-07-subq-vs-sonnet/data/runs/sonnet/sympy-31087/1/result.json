@@ -1,0 +1,43 @@
+{
+ "arm": "sonnet",
+ "harness": "claude",
+ "model": "claude-sonnet-5-5",
+ "task": "sympy-31087",
+ "rep": 1,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1800,
+ "start_ct": "2026-12-07T11:15:06-06:00",
+ "end_ct": "2026-12-07T11:18:02-06:00",
+ "wall_s": 175.9,
+ "container_ip": "172.22.0.3",
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 37,
+  "tool_calls": 36,
+  "input": 44755,
+  "cache_read": 1433224,
+  "output": 19815,
+  "reasoning": 0,
+  "errors": [],
+  "claude_cost_usd": 0.5203443999999999,
+  "model": "claude-sonnet-5-5",
+  "results": 1,
+  "first_result_ms": 174681,
+  "billable_output": 19815,
+  "input_includes_cache": false,
+  "est_cost_usd_peak": null
+ },
+ "infra_retry": null,
+ "rc": 0,
+ "f2p_total": 2,
+ "f2p_failed": [],
+ "p2p_total": 159,
+ "p2p_failed": [],
+ "passed": true,
+ "leak": {
+  "flags": [],
+  "kinds": []
+ }
+}

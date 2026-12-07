@@ -1,0 +1,50 @@
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index 697d807..25925bb 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -785,6 +785,10 @@ class SQLCompiler:
+         If 'with_limits' is False, any limit/offset information is not included
+         in the query.
+         """
++        if self.query.combinator and self.query.order_by:
++            # Ordering combined queries may add columns to the query and to
++            # its combined queries; don't leak that to the original query.
++            self.query = self.query.clone()
+         refcounts_before = self.query.alias_refcount.copy()
+         try:
+             combinator = self.query.combinator
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index edc1f7d..c0f8813 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -400,6 +400,8 @@ class Query(BaseExpression):
+         obj.table_map = self.table_map.copy()
+         obj.where = self.where.clone()
+         obj.annotations = self.annotations.copy()
++        if self.selected is not None:
++            obj.selected = self.selected.copy()
+         if self.annotation_select_mask is not None:
+             obj.annotation_select_mask = self.annotation_select_mask.copy()
+         if self.combined_queries:
+diff --git a/tests/queries/test_qs_combinators.py b/tests/queries/test_qs_combinators.py
+index 8adf193..8190476 100644
+--- a/tests/queries/test_qs_combinators.py
++++ b/tests/queries/test_qs_combinators.py
+@@ -270,6 +270,17 @@ class QuerySetSetOperationTests(TestCase):
+             operator.itemgetter("alias"),
+         )
+ 
++    def test_union_values_order_by_unselected_clone(self):
++        ReservedName.objects.create(name="a", order=2)
++        ReservedName.objects.create(name="b", order=1)
++        qs = ReservedName.objects.all()
++        qs = qs.union(qs).values("name").order_by("order")
++        qs2 = qs.all()
++        expected = [{"name": "b"}, {"name": "a"}]
++        self.assertEqual(list(qs), expected)
++        self.assertEqual(list(qs2), expected)
++        self.assertEqual(list(qs.all()), expected)
++
+     def test_union_with_values(self):
+         ReservedName.objects.create(name="a", order=2)
+         qs1 = ReservedName.objects.all()

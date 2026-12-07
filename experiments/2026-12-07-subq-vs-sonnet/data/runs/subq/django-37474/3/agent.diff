@@ -1,0 +1,36 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index edc1f7d..c0f8813 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -400,6 +400,8 @@ class Query(BaseExpression):
+         obj.table_map = self.table_map.copy()
+         obj.where = self.where.clone()
+         obj.annotations = self.annotations.copy()
++        if self.selected is not None:
++            obj.selected = self.selected.copy()
+         if self.annotation_select_mask is not None:
+             obj.annotation_select_mask = self.annotation_select_mask.copy()
+         if self.combined_queries:
+diff --git a/tests/queries/test_qs_combinators.py b/tests/queries/test_qs_combinators.py
+index 8adf193..d5a0469 100644
+--- a/tests/queries/test_qs_combinators.py
++++ b/tests/queries/test_qs_combinators.py
+@@ -282,6 +282,18 @@ class QuerySetSetOperationTests(TestCase):
+         reserved_name = qs1.union(qs1).values_list("order").get()
+         self.assertEqual(reserved_name, (2,))
+ 
++    def test_union_values_order_by_non_selected_field_after_clone(self):
++        qs = (
++            Number.objects.filter(num__gt=0)
++            .union(Number.objects.filter(num__gt=0))
++            .values("num")
++            .order_by("other_num")
++        )
++        qs2 = qs.all()
++        expected = [{"num": num} for num in range(9, 0, -1)]
++        self.assertEqual(list(qs), expected)
++        self.assertEqual(list(qs2), expected)
++
+     def test_union_with_two_annotated_values_list(self):
+         qs1 = (
+             Number.objects.filter(num=1)

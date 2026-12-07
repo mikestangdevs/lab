@@ -115,3 +115,7 @@ fresh real bugs." / "free model, 4M context, 5x faster than sonnet. i put it on 
 `harness.py` (docker commands), `egress.py` + `setup_net.sh` (allowlist proxies), `run_sv.py` (runner), `metrics.py`,
 `leakcheck.py`, `analyze.py`. `data/`: per-run results, trimmed/gzipped logs and diffs. `results.md`: the write-up.
 Runs live on the Spark in `~/lab/runs-sv`; scratch in `~/lab/svwork`.
+
+## Status (added after the run, 2026-12-07 14:15 CT)
+
+All 60 counted runs finished 14:08 CT with 0 infra retries. Results: [results.md](results.md). Nothing above this section was changed after pre-registration.

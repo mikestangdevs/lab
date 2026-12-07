@@ -1,0 +1,37 @@
+diff --git a/sympy/matrices/__pycache__/inverse.cpython-312.pyc b/sympy/matrices/__pycache__/inverse.cpython-312.pyc
+index 91d853d..bcfb03f 100644
+Binary files a/sympy/matrices/__pycache__/inverse.cpython-312.pyc and b/sympy/matrices/__pycache__/inverse.cpython-312.pyc differ
+diff --git a/sympy/matrices/inverse.py b/sympy/matrices/inverse.py
+index d48fc13..fed1f8a 100644
+--- a/sympy/matrices/inverse.py
++++ b/sympy/matrices/inverse.py
+@@ -55,6 +55,13 @@ def _pinv_rank_decomposition(M):
+ 
+     return Cp.multiply(Bp)
+ 
++def _orthonormalize_columns(P):
++    """Gram-Schmidt on the columns of ``P`` (eigenvectors of a Hermitian
++    matrix); eigenvectors of distinct eigenvalues are already orthogonal."""
++    cols = P.orthogonalize(*[P[:, i] for i in range(P.cols)], normalize=True)
++    return P.hstack(*cols)
++
++
+ def _pinv_diagonalization(M):
+     """Subroutine using diagonalization
+ 
+@@ -71,6 +78,7 @@ def _pinv_diagonalization(M):
+     try:
+         if M.rows >= M.cols:
+             P, D   = AH.multiply(A).diagonalize(normalize=True)
++            P      = _orthonormalize_columns(P)
+             D_pinv = D.applyfunc(lambda x: 0 if _iszero(x) else 1 / x)
+ 
+             return P.multiply(D_pinv).multiply(P.H).multiply(AH)
+@@ -78,6 +86,7 @@ def _pinv_diagonalization(M):
+         else:
+             P, D   = A.multiply(AH).diagonalize(
+                         normalize=True)
++            P      = _orthonormalize_columns(P)
+             D_pinv = D.applyfunc(lambda x: 0 if _iszero(x) else 1 / x)
+ 
+             return AH.multiply(P).multiply(D_pinv).multiply(P.H)

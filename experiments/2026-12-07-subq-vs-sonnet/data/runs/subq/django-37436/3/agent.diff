@@ -1,0 +1,115 @@
+diff --git a/django/contrib/contenttypes/fields.py b/django/contrib/contenttypes/fields.py
+index 89e896a..c9d137d 100644
+--- a/django/contrib/contenttypes/fields.py
++++ b/django/contrib/contenttypes/fields.py
+@@ -287,7 +287,7 @@ class GenericForeignKeyDescriptor:
+                 rel_obj._state.fetch_mode = instance._state.fetch_mode
+         self.field.set_cached_value(instance, rel_obj)
+ 
+-    def fetch_many(self, instances):
++    def fetch_many(self, instances, instance=None):
+         is_cached = self.field.is_cached
+         missing_instances = [i for i in instances if not is_cached(i)]
+         return prefetch_related_objects(missing_instances, self.field.name)
+diff --git a/django/db/models/fetch_modes.py b/django/db/models/fetch_modes.py
+index 1c8583b..b1f389d 100644
+--- a/django/db/models/fetch_modes.py
++++ b/django/db/models/fetch_modes.py
+@@ -35,7 +35,7 @@ class FetchPeers(FetchMode):
+             if (peer := peer_weakref()) is not None
+         ]
+         if len(instances) > 1:
+-            fetcher.fetch_many(instances)
++            fetcher.fetch_many(instances, instance)
+         else:
+             fetcher.fetch_one(instance)
+ 
+diff --git a/django/db/models/fields/related_descriptors.py b/django/db/models/fields/related_descriptors.py
+index 45867d6..bd39f5e 100644
+--- a/django/db/models/fields/related_descriptors.py
++++ b/django/db/models/fields/related_descriptors.py
+@@ -287,7 +287,7 @@ class ForwardManyToOneDescriptor:
+         if not remote_field.multiple:
+             remote_field.set_cached_value(rel_obj, instance)
+ 
+-    def fetch_many(self, instances):
++    def fetch_many(self, instances, instance=None):
+         is_cached = self.is_cached
+         missing_instances = [i for i in instances if not is_cached(i)]
+         prefetch_related_objects(missing_instances, self.field.name)
+@@ -569,7 +569,7 @@ class ReverseOneToOneDescriptor:
+             self.related.field.set_cached_value(rel_obj, instance)
+         self.related.set_cached_value(instance, rel_obj)
+ 
+-    def fetch_many(self, instances):
++    def fetch_many(self, instances, instance=None):
+         is_cached = self.is_cached
+         missing_instances = [i for i in instances if not is_cached(i)]
+         prefetch_related_objects(
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+index cadbf06..cffb6c3 100644
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -305,16 +305,29 @@ class DeferredAttribute:
+     def fetch_one(self, instance):
+         instance.refresh_from_db(fields=[self.field.attname])
+ 
+-    def fetch_many(self, instances):
++    def fetch_many(self, instances, instance=None):
+         attname = self.field.attname
+         db = instances[0]._state.db
++        # Locally assigned values must not be overwritten by values from the
++        # database.
++        instances = [i for i in instances if attname not in i.__dict__]
++        if not instances:
++            return
+         value_by_pk = (
+             self.field.model._base_manager.using(db)
+             .values_list(attname, flat=True)
+             .in_bulk({i.pk for i in instances})
+         )
+-        for instance in instances:
+-            setattr(instance, attname, value_by_pk[instance.pk])
++        missing_instance = None
++        for peer in instances:
++            if peer.pk in value_by_pk:
++                setattr(peer, attname, value_by_pk[peer.pk])
++            elif peer is instance:
++                missing_instance = peer
++        if missing_instance is not None:
++            # Keep behavior consistent with FETCH_ONE when the instance being
++            # fetched no longer exists.
++            self.fetch_one(missing_instance)
+ 
+ 
+ class class_or_instance_method:
+diff --git a/tests/defer/tests.py b/tests/defer/tests.py
+index bb7dfbf..eb8eecb 100644
+--- a/tests/defer/tests.py
++++ b/tests/defer/tests.py
+@@ -230,6 +230,25 @@ class DeferTests(AssertionMixin, TestCase):
+         with self.assertNumQueries(1):
+             p1.value
+ 
++    def test_defer_fetch_mode_fetch_peers_preserves_local_value(self):
++        p1, p2 = Primary.objects.fetch_mode(FETCH_PEERS).defer("value")
++        p1.value = "locally changed"
++        with self.assertNumQueries(1):
++            self.assertEqual(p2.value, "yy")
++        self.assertEqual(p1.value, "locally changed")
++
++    def test_defer_fetch_mode_fetch_peers_deleted_peer(self):
++        p1, p2 = Primary.objects.fetch_mode(FETCH_PEERS).defer("value")
++        Primary.objects.filter(pk=p2.pk).delete()
++        with self.assertNumQueries(1):
++            self.assertEqual(p1.value, "xx")
++
++    def test_defer_fetch_mode_fetch_peers_deleted_instance(self):
++        p1, p2 = Primary.objects.fetch_mode(FETCH_PEERS).defer("value")
++        Primary.objects.filter(pk=p1.pk).delete()
++        with self.assertRaises(Primary.DoesNotExist):
++            p1.value
++
+     def test_defer_fk_fetch_mode_fetch_peers(self):
+         p1, p2 = Primary.objects.fetch_mode(FETCH_PEERS).defer("related")
+         with self.assertNumQueries(2):

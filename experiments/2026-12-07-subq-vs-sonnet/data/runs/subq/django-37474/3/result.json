@@ -1,0 +1,39 @@
+{
+ "arm": "subq",
+ "harness": "opencode",
+ "model": "opencode/subq-savant-1.4-free",
+ "task": "django-37474",
+ "rep": 3,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1800,
+ "start_ct": "2026-12-07T13:24:07-06:00",
+ "end_ct": "2026-12-07T13:25:00-06:00",
+ "wall_s": 53.6,
+ "container_ip": "172.21.0.5",
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 17,
+  "tool_calls": 20,
+  "input": 165606,
+  "cache_read": 115712,
+  "output": 1587,
+  "reasoning": 2322,
+  "errors": [],
+  "billable_output": 3909,
+  "input_includes_cache": false,
+  "est_cost_usd_peak": null
+ },
+ "infra_retry": null,
+ "rc": 0,
+ "f2p_total": 1,
+ "f2p_failed": [],
+ "p2p_total": 67,
+ "p2p_failed": [],
+ "passed": true,
+ "leak": {
+  "flags": [],
+  "kinds": []
+ }
+}

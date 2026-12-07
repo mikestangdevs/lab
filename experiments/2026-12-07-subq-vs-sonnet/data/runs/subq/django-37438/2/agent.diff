@@ -1,0 +1,85 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index effe2d4..be3201c 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -42,7 +42,14 @@ from django.db.models.query_utils import (
+ )
+ from django.db.models.sql.constants import INNER, LOUTER, ORDER_DIR, SINGLE
+ from django.db.models.sql.datastructures import BaseTable, Empty, Join, MultiJoin
+-from django.db.models.sql.where import AND, OR, ExtraWhere, NothingNode, WhereNode
++from django.db.models.sql.where import (
++    AND,
++    OR,
++    XOR,
++    ExtraWhere,
++    NothingNode,
++    WhereNode,
++)
+ from django.utils.deprecation import RemovedInDjango2028Warning
+ from django.utils.regex_helper import _lazy_re_compile
+ from django.utils.tree import Node
+@@ -2830,8 +2837,16 @@ class JoinPromoter:
+         if self.negated:
+             if connector == AND:
+                 self.effective_connector = OR
++            elif connector == XOR:
++                # A negated XOR is true when all children are false, so it
++                # can't be treated as an AND for join promotion.
++                self.effective_connector = XOR
+             else:
+                 self.effective_connector = AND
++        elif connector == XOR:
++            # A non-negated XOR can be true when only one child matches,
++            # just like OR, so it needs the same join promotion rules.
++            self.effective_connector = OR
+         else:
+             self.effective_connector = self.connector
+         self.num_children = num_children
+@@ -2874,7 +2889,11 @@ class JoinPromoter:
+             # to rel_a would remove a valid match from the query. So, we need
+             # to promote any existing INNER to LOUTER (it is possible this
+             # promotion in turn will be demoted later on).
+-            if self.effective_connector == OR and votes < self.num_children:
++            if self.effective_connector == XOR:
++                # A negated XOR can match when none of the children match, so
++                # an INNER join could remove valid results.
++                to_promote.add(table)
++            elif self.effective_connector == OR and votes < self.num_children:
+                 to_promote.add(table)
+             # If connector is AND and there is a filter that can match only
+             # when there is a joinable row, then use INNER. For example, in
+diff --git a/tests/queries/tests.py b/tests/queries/tests.py
+index b73275c..5299c8c 100644
+--- a/tests/queries/tests.py
++++ b/tests/queries/tests.py
+@@ -4070,6 +4070,30 @@ class DisjunctionPromotionTests(TestCase):
+         self.assertEqual(str(qs.query).count("LEFT OUTER JOIN"), 2)
+         self.assertEqual(str(qs.query).count("INNER JOIN"), 0)
+ 
++    def test_negated_xor_promotion(self):
++        fk1 = FK1.objects.create(f1="foo", f2="bar")
++        basea_with = BaseA.objects.create(a=fk1)
++        basea_without = BaseA.objects.create()
++        # A negated XOR is true when both conditions are false, so the join
++        # to a cannot be demoted to an INNER JOIN.
++        qs = BaseA.objects.filter(
++            ~(Q(a__f1__isnull=True) ^ Q(pk=basea_without.pk))
++        ).order_by("pk")
++        self.assertIn(" LEFT OUTER JOIN ", str(qs.query))
++        self.assertSequenceEqual(qs, [basea_with, basea_without])
++
++    def test_negated_xor_promotion_all_children_vote_inner(self):
++        fk1 = FK1.objects.create(f1="foo", f2="bar")
++        basea_with = BaseA.objects.create(a=fk1)
++        basea_without = BaseA.objects.create()
++        # Even if all children require the join, a negated XOR can match when
++        # the join produces no rows (all children are then false).
++        qs = BaseA.objects.filter(
++            ~(Q(a__f1__isnull=True) ^ Q(a__f2__isnull=True))
++        ).order_by("pk")
++        self.assertIn(" LEFT OUTER JOIN ", str(qs.query))
++        self.assertSequenceEqual(qs, [basea_with, basea_without])
++
+ 
+ class ManyToManyExcludeTest(TestCase):
+     def test_exclude_many_to_many(self):

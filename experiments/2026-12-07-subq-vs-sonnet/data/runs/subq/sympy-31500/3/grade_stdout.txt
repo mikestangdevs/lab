@@ -1,0 +1,20 @@
+.........................F..........                                     [100%]
+=================================== FAILURES ===================================
+______________________ test_RootSum_rational_symbol_names ______________________
+
+    def test_RootSum_rational_symbol_names():
+        r0 = Symbol('r0')
+        assert RootSum(x**3 + x + 1, Lambda(z, z**2 + r0*z)) == -2
+        assert RootSum(x**3 + x + 1, Lambda(z, 1/(z + r0))) == \
+            (3*r0**2 + 1)/(r0**3 + r0 - 1)
+        s2 = Symbol('s2')
+>       assert RootSum(x**3 + s2*x**2 + x + 1, Lambda(z, z), x) == -s2
+E       assert -1 == -s2
+E        +  where -1 = RootSum(((((x ** 3) + (s2 * (x ** 2))) + x) + 1), Lambda(x, x), x)
+E        +    where Lambda(x, x) = Lambda(z, z)
+
+sympy/polys/tests/test_rootoftools.py:580: AssertionError
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/polys/tests/test_rootoftools.py::test_RootSum_rational_symbol_names
+1 failed, 35 passed, 3 deselected in 1.09s

@@ -1,0 +1,78 @@
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+index cadbf06..801ee4f 100644
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -286,6 +286,14 @@ class DeferredAttribute:
+                     )
+ 
+                 instance._state.fetch_mode.fetch(self, instance)
++                if field_name not in data:
++                    # A peer fetch skips instances whose row no longer
++                    # exists. Match FETCH_ONE by raising for the accessed
++                    # instance, without failing because of another peer.
++                    raise instance.__class__.DoesNotExist(
++                        "%s matching query does not exist."
++                        % instance._meta.object_name
++                    )
+             else:
+                 data[field_name] = val
+         return data[field_name]
+@@ -314,7 +322,17 @@ class DeferredAttribute:
+             .in_bulk({i.pk for i in instances})
+         )
+         for instance in instances:
+-            setattr(instance, attname, value_by_pk[instance.pk])
++            if attname in instance.__dict__:
++                # Don't overwrite a value that was assigned locally since the
++                # queryset was evaluated.
++                continue
++            try:
++                value = value_by_pk[instance.pk]
++            except KeyError:
++                # The instance's row was deleted in the meantime. Skip it so a
++                # missing peer doesn't break fetching for the others.
++                continue
++            setattr(instance, attname, value)
+ 
+ 
+ class class_or_instance_method:
+diff --git a/tests/defer/tests.py b/tests/defer/tests.py
+index bb7dfbf..f0f2a9b 100644
+--- a/tests/defer/tests.py
++++ b/tests/defer/tests.py
+@@ -230,6 +230,35 @@ class DeferTests(AssertionMixin, TestCase):
+         with self.assertNumQueries(1):
+             p1.value
+ 
++    def test_defer_fetch_mode_fetch_peers_keeps_local_assignment(self):
++        qs = Primary.objects.fetch_mode(FETCH_PEERS).defer("value").order_by("name")
++        p1, p2 = qs
++        p1.value = "locally changed"
++        self.assertEqual(p2.value, "yy")
++        self.assertEqual(p1.value, "locally changed")
++
++    def test_defer_fetch_mode_fetch_peers_deleted_peer(self):
++        qs = Primary.objects.fetch_mode(FETCH_PEERS).defer("value").order_by("name")
++        p1, p2 = qs
++        Primary.objects.filter(pk=p1.pk).delete()
++        self.assertEqual(p2.value, "yy")
++
++    def test_defer_fetch_mode_fetch_peers_deleted_instance(self):
++        qs = Primary.objects.fetch_mode(FETCH_PEERS).defer("value").order_by("name")
++        p1, p2 = qs
++        Primary.objects.filter(pk=p1.pk).delete()
++        self.assertEqual(p2.value, "yy")
++        msg = "Primary matching query does not exist."
++        with self.assertRaisesMessage(Primary.DoesNotExist, msg):
++            p1.value
++
++    def test_defer_fetch_mode_fetch_one_deleted_instance(self):
++        p1 = Primary.objects.defer("value").get(name="p1")
++        Primary.objects.filter(pk=p1.pk).delete()
++        msg = "Primary matching query does not exist."
++        with self.assertRaisesMessage(Primary.DoesNotExist, msg):
++            p1.value
++
+     def test_defer_fk_fetch_mode_fetch_peers(self):
+         p1, p2 = Primary.objects.fetch_mode(FETCH_PEERS).defer("related")
+         with self.assertNumQueries(2):

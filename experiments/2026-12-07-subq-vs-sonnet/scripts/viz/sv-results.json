@@ -1,0 +1,146 @@
+{
+ "summary": {
+  "subq": {
+   "n": 30,
+   "passes": 13,
+   "ci": [
+    0.2737723743061511,
+    0.6080299045459127
+   ],
+   "clean_passes": 8,
+   "clean_n": 9,
+   "tasks_solved_any": 6,
+   "median_wall_s": 597.5999999999999,
+   "total_wall_s": 25376.2,
+   "median_first_edit_s": 68.44800000000001,
+   "runs_without_edit_tool": 2,
+   "median_model_s": 128.7,
+   "agg_out_tok_per_model_s": 71.8,
+   "median_tok_per_wall_s": 35.995,
+   "median_calls": 35.5,
+   "median_input": 111554.5,
+   "median_cache_read": 525824.0,
+   "median_out_tokens": 22354.0,
+   "total_out_tokens": 718527,
+   "total_cost_usd": 0,
+   "median_cost_usd": 0.0,
+   "cost_per_fix": 0.0,
+   "infra_retries": 0,
+   "timeouts": 9,
+   "outcomes": {
+    "partial fix": 5,
+    "partial fix + broke existing tests": 1,
+    "pass": 13,
+    "timeout (30 min)": 5,
+    "wrong/no fix (all target tests still fail)": 6
+   },
+   "models_seen": [
+    "opencode/subq-savant-1.4-free"
+   ]
+  },
+  "sonnet": {
+   "n": 30,
+   "passes": 12,
+   "ci": [
+    0.24590394326083403,
+    0.5767994750172616
+   ],
+   "clean_passes": 8,
+   "clean_n": 9,
+   "tasks_solved_any": 5,
+   "median_wall_s": 28.099999999999998,
+   "total_wall_s": 3322.0,
+   "median_first_edit_s": 6.72,
+   "runs_without_edit_tool": 0,
+   "median_model_s": 17.0,
+   "agg_out_tok_per_model_s": 118.2,
+   "median_tok_per_wall_s": 78.405,
+   "median_calls": 7.5,
+   "median_input": 10154.5,
+   "median_cache_read": 166691.5,
+   "median_out_tokens": 1973.0,
+   "total_out_tokens": 122698,
+   "total_cost_usd": 3.7837,
+   "median_cost_usd": 0.075625,
+   "cost_per_fix": 0.3153,
+   "infra_retries": 0,
+   "timeouts": 0,
+   "outcomes": {
+    "broke existing tests": 1,
+    "partial fix": 8,
+    "partial fix + broke existing tests": 3,
+    "pass": 12,
+    "wrong/no fix (all target tests still fail)": 6
+   },
+   "models_seen": [
+    "claude-sonnet-5-5"
+   ]
+  }
+ },
+ "grid": {
+  "django-37436": {
+   "subq": "PP.",
+   "sonnet": "..."
+  },
+  "sympy-31087": {
+   "subq": "P..",
+   "sonnet": "P.."
+  },
+  "pandas-72030": {
+   "subq": "...",
+   "sonnet": "..."
+  },
+  "pylint-11527": {
+   "subq": "...",
+   "sonnet": "..."
+  },
+  "django-37474": {
+   "subq": "PPP",
+   "sonnet": "PPP"
+  },
+  "sympy-31500": {
+   "subq": "...",
+   "sonnet": "..."
+  },
+  "pandas-72220": {
+   "subq": "...",
+   "sonnet": "..."
+  },
+  "sympy-31248": {
+   "subq": "PPP",
+   "sonnet": "P.P"
+  },
+  "django-37438": {
+   "subq": "PP.",
+   "sonnet": "PPP"
+  },
+  "sympy-31181": {
+   "subq": "PP.",
+   "sonnet": "PPP"
+  }
+ },
+ "flags": {
+  "django-37436": "ticket covers local edits being overwritten and deleted peers; hidden tests also require a peer whose pk was set to None to be skipped (with a specific AttributeError message) and pin exact query counts with assertNumQueries",
+  "django-37474": null,
+  "django-37438": "ticket reports only the negated-XOR case and the wrong rows; hidden tests also cover plain (non-negated) XOR and assert the exact number of LEFT OUTER / INNER JOINs in the SQL",
+  "sympy-31087": "issue is about Dummy vs Symbol leaking into free_symbols; hidden test_Subs also adds Subs(x + Symbol('_0'), x, 0) != Subs(2*x, x, 0), a Subs-equality case the issue does not mention",
+  "sympy-31500": "issue names symbols r0..r(n-1); hidden test also checks a coefficient symbol named s2 (RootSum(x**3 + s2*x**2 + x + 1, Lambda(z, z), x) == -s2), which the issue does not mention",
+  "sympy-31248": null,
+  "sympy-31181": null,
+  "pandas-72030": "issue is the NaN/NaT row-assignment coercion; hidden tests also cover extension-dtype columns, large ints not being rounded, object columns, and no PerformanceWarning/fragmentation on row expansion",
+  "pandas-72220": "issue is about Series.value_counts(bins=, dropna=False); hidden tests also cover DataFrameGroupBy/SeriesGroupBy value_counts(bins=, dropna=False)",
+  "pylint-11527": "issue asks for possibly-used-before-assignment; the hidden functional test expects used-before-assignment (a different message) at exact lines/columns, plus try/finally cases and several must-not-warn cases"
+ },
+ "card": {
+  "title": "\"5x faster than Sonnet\"? I timed both on 10 fresh bugs",
+  "sub": "SubQ Savant 1.4 in OpenCode vs Sonnet 5.5 in Claude Code \u00b7 Django, SymPy, pandas, pylint \u00b7 60 runs \u00b7 maintainers' hidden tests",
+  "callout": "The claim flipped: Sonnet\u2019s median run took 28.1 s, SubQ\u2019s 597.6 s (21.3\u00d7 slower) \u2014 yet SubQ still solved 13/30 to Sonnet\u2019s 12/30.",
+  "calloutTask": null,
+  "speedNote": {
+   "sonnet": "21.3\u00d7 faster",
+   "subq": "baseline"
+  },
+  "foot1": "PRs merged Oct\u2013Dec 2026 \u00b7 130k\u2013815k-line repos \u00b7 3 runs/bug \u00b7 no web \u00b7 history cut at parent \u00b7 Wilson 95% CI \u00b7 30-min cap",
+  "foot2": "out tokens incl. reasoning \u00b7 Sonnet $ = Claude Code total_cost_usd (list price) \u00b7 github.com/mikestangdevs/lab"
+ }
+}

@@ -1,0 +1,37 @@
+icingTests.test_empty_sliced_subquery) ... ok
+test_empty_sliced_subquery_exclude (queries.tests.WeirdQuerysetSlicingTests.test_empty_sliced_subquery_exclude) ... ok
+test_tickets_7698_10202 (queries.tests.WeirdQuerysetSlicingTests.test_tickets_7698_10202) ... ok
+test_zero_length_values_slicing (queries.tests.WeirdQuerysetSlicingTests.test_zero_length_values_slicing) ... ok
+test_emptyqueryset_values (queries.tests.EmptyQuerySetTests.test_emptyqueryset_values) ... ok
+test_ticket_19151 (queries.tests.EmptyQuerySetTests.test_ticket_19151) ... ok
+test_values_subquery (queries.tests.EmptyQuerySetTests.test_values_subquery) ... ok
+test_empty_string_promotion (queries.tests.EmptyStringPromotionTests.test_empty_string_promotion) ... ok
+test_ticket10432 (queries.tests.GeneratorExpressionTests.test_ticket10432) ... ok
+test_invalid_order_by (queries.tests.QuerySetExceptionTests.test_invalid_order_by) ... ok
+test_invalid_order_by_raw_column_alias (queries.tests.QuerySetExceptionTests.test_invalid_order_by_raw_column_alias) ... ok
+test_invalid_queryset_model (queries.tests.QuerySetExceptionTests.test_invalid_queryset_model) ... ok
+test_invalid_values (queries.tests.TestInvalidValuesRelation.test_invalid_values) ... ok
+test_ticket_18785 (queries.tests.Ticket18785Tests.test_ticket_18785) ... ok
+test_empty_full_handling_conjunction (queries.tests.WhereNodeTest.test_empty_full_handling_conjunction) ... ok
+test_empty_full_handling_disjunction (queries.tests.WhereNodeTest.test_empty_full_handling_disjunction) ... ok
+test_empty_nodes (queries.tests.WhereNodeTest.test_empty_nodes) ... ok
+test_annotated_default_ordering (queries.tests.QuerysetOrderedTests.test_annotated_default_ordering) ... ok
+test_annotated_ordering (queries.tests.QuerysetOrderedTests.test_annotated_ordering) ... ok
+test_annotated_values_default_ordering (queries.tests.QuerysetOrderedTests.test_annotated_values_default_ordering) ... ok
+test_cleared_default_ordering (queries.tests.QuerysetOrderedTests.test_cleared_default_ordering) ... ok
+test_empty_queryset (queries.tests.QuerysetOrderedTests.test_empty_queryset) ... ok
+test_explicit_ordering (queries.tests.QuerysetOrderedTests.test_explicit_ordering) ... ok
+test_no_default_or_explicit_ordering (queries.tests.QuerysetOrderedTests.test_no_default_or_explicit_ordering) ... ok
+test_order_by_extra (queries.tests.QuerysetOrderedTests.test_order_by_extra) ... ok
+test_AB_ACB (queries.tests.UnionTests.test_AB_ACB) ... ok
+test_A_AB (queries.tests.UnionTests.test_A_AB) ... ok
+test_A_AB2 (queries.tests.UnionTests.test_A_AB2) ... ok
+test_BAB_BAC (queries.tests.UnionTests.test_BAB_BAC) ... ok
+test_BAB_BACB (queries.tests.UnionTests.test_BAB_BACB) ... ok
+test_BA_BCA__BAB_BAC_BCA (queries.tests.UnionTests.test_BA_BCA__BAB_BAC_BCA) ... ok
+
+----------------------------------------------------------------------
+Ran 316 tests in 0.278s
+
+OK (skipped=3, expected failures=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

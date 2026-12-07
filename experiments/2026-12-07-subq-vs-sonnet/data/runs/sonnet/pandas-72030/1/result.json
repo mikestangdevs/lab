@@ -1,0 +1,47 @@
+{
+ "arm": "sonnet",
+ "harness": "claude",
+ "model": "claude-sonnet-5-5",
+ "task": "pandas-72030",
+ "rep": 1,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1800,
+ "start_ct": "2026-12-07T11:17:48-06:00",
+ "end_ct": "2026-12-07T11:19:04-06:00",
+ "wall_s": 76.5,
+ "container_ip": "172.22.0.4",
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 10,
+  "tool_calls": 9,
+  "input": 18316,
+  "cache_read": 244222,
+  "output": 3733,
+  "reasoning": 0,
+  "errors": [],
+  "claude_cost_usd": 0.1349762,
+  "model": "claude-sonnet-5-5",
+  "results": 1,
+  "first_result_ms": 74846,
+  "billable_output": 3733,
+  "input_includes_cache": false,
+  "est_cost_usd_peak": null
+ },
+ "infra_retry": null,
+ "rc": 1,
+ "f2p_total": 9,
+ "f2p_failed": [
+  "pandas.tests.frame.indexing.test_coercion::test_12499[array-1]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499_row_expansion_not_fragmented[dict]",
+  "pandas.tests.frame.indexing.test_coercion::test_12499_row_expansion_not_fragmented[list]"
+ ],
+ "p2p_total": 14,
+ "p2p_failed": [],
+ "passed": false,
+ "leak": {
+  "flags": [],
+  "kinds": []
+ }
+}

@@ -1,0 +1,31 @@
+diff --git a/sympy/core/__pycache__/function.cpython-312.pyc b/sympy/core/__pycache__/function.cpython-312.pyc
+index 4bf5981..03cda2a 100644
+Binary files a/sympy/core/__pycache__/function.cpython-312.pyc and b/sympy/core/__pycache__/function.cpython-312.pyc differ
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+index 81e0fac..7fae2d1 100644
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -2392,6 +2392,9 @@ def mystr(expr, **settings):
+             break
+ 
+         obj = Expr.__new__(cls, expr, Tuple(*variables), point)
++        if expr.has(Subs):
++            expr = expr.replace(
++                lambda e: isinstance(e, Subs), lambda e: e._expr)
+         obj._expr = expr.xreplace(dict(reps))
+         return obj
+ 
+diff --git a/sympy/core/tests/test_function.py b/sympy/core/tests/test_function.py
+index 6c84dc7..01c79ba 100644
+--- a/sympy/core/tests/test_function.py
++++ b/sympy/core/tests/test_function.py
+@@ -1629,3 +1629,9 @@ def eval(self, x):
+ def test_issue_27163():
+     # https://github.com/sympy/sympy/issues/27163
+     raises(TypeError, lambda: Derivative(f, t))
++
++
++def test_derivative_composite_args_no_leaked_symbols():
++    f = Function('f')
++    d = f(x + y, x*y).diff(y).diff(x)
++    assert d.free_symbols == {x, y}

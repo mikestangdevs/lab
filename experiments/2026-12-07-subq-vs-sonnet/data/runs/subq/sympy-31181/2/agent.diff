@@ -1,0 +1,77 @@
+diff --git a/sympy/ntheory/modular.py b/sympy/ntheory/modular.py
+index d69495e..dd7eaff 100644
+--- a/sympy/ntheory/modular.py
++++ b/sympy/ntheory/modular.py
+@@ -31,9 +31,9 @@ def crt(m, v, symmetric=False, check=True):
+     returned, else \|f\| will be less than or equal to the LCM of the
+     moduli, and thus f may be negative.
+ 
+-    If the moduli are not co-prime the correct result will be returned
+-    if/when the test of the result is found to be incorrect. This result
+-    will be None if there is no solution.
++    If the moduli are not co-prime, the correct result (with modulus equal
++    to the LCM of the moduli) will be returned if a solution exists, and
++    None if there is no solution.
+ 
+     The keyword ``check`` can be set to False if it is known that the moduli
+     are coprime.
+@@ -71,8 +71,10 @@ def crt(m, v, symmetric=False, check=True):
+ 
+     Programmer's note: rather than checking that all pairs of moduli share
+     no GCD (an O(n**2) test) and rather than factoring all moduli and seeing
+-    that there is no factor in common, a check that the result gives the
+-    indicated residuals is performed -- an O(n) operation.
++    that there is no factor in common, a running product is formed while
++    checking that each modulus is coprime to it -- an O(n) operation. If a
++    common factor is found, solve_congruence is used since gf_crt assumes
++    pairwise coprime moduli.
+ 
+     See Also
+     ========
+@@ -83,17 +85,19 @@ def crt(m, v, symmetric=False, check=True):
+     if check:
+         m = list(map(as_int, m))
+         v = list(map(as_int, v))
++        mm = 1
++        for mi in m:
++            if gcd(mm, mi) != 1:
++                result = solve_congruence(*list(zip(v, m)),
++                        check=False, symmetric=symmetric)
++                if result is None:
++                    return result
++                return int(result[0]), int(result[1])
++            mm *= mi
++    else:
++        mm = prod(m)
+ 
+     result = gf_crt(v, m, ZZ)
+-    mm = prod(m)
+-
+-    if check:
+-        if not all(v % m == result % m for v, m in zip(v, m)):
+-            result = solve_congruence(*list(zip(v, m)),
+-                    check=False, symmetric=symmetric)
+-            if result is None:
+-                return result
+-            result, mm = result
+ 
+     if symmetric:
+         return int(symmetric_residue(result, mm)), int(mm)
+diff --git a/sympy/ntheory/tests/test_modular.py b/sympy/ntheory/tests/test_modular.py
+index c44ac88..db5954b 100644
+--- a/sympy/ntheory/tests/test_modular.py
++++ b/sympy/ntheory/tests/test_modular.py
+@@ -17,6 +17,13 @@ def mcrt(m, v, r, symmetric=False):
+ 
+     assert crt([656, 350], [811, 133], symmetric=True) == (-56917, 114800)
+ 
++    assert crt([3, 6], [0, 3]) == (3, 6)
++    assert crt([3, 6], [0, 3], symmetric=True) == (3, 6)
++    assert crt([2, 4, 3], [0, 0, 1]) == (4, 12)
++    assert crt([2, 4, 3], [0, 0, 1], symmetric=True) == (4, 12)
++    assert crt([4, 6], [0, 0]) == (0, 12)
++    assert crt([12, 6, 17], [3, 4, 2]) is None
++
+ 
+ def test_modular():
+     assert solve_congruence(*list(zip([3, 4, 2], [12, 35, 17]))) == (1719, 7140)

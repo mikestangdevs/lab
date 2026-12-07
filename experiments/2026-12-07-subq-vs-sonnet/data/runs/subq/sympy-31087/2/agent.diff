@@ -1,0 +1,67 @@
+diff --git a/sympy/core/__pycache__/function.cpython-312.pyc b/sympy/core/__pycache__/function.cpython-312.pyc
+index 4bf5981..bbcab12 100644
+Binary files a/sympy/core/__pycache__/function.cpython-312.pyc and b/sympy/core/__pycache__/function.cpython-312.pyc differ
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+index 81e0fac..366dbc3 100644
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -2374,7 +2374,8 @@ def mystr(expr, **settings):
+             p = CustomStrPrinter(settings)
+             return p.doprint(expr)
+         while 1:
+-            s_pts = {p: Symbol(pre + mystr(p)) for p in pts}
++            c_pts = {p: Symbol(pre + mystr(p)) for p in pts}
++            s_pts = {p: Dummy(pre + mystr(p)) for p in pts}
+             reps = [(v, s_pts[p])
+                 for v, p in zip(variables, point)]
+             # if any underscore-prepended symbol is already a free symbol
+@@ -2383,16 +2384,17 @@ def mystr(expr, **settings):
+             # because the new symbol that would be created is _1 but _1
+             # is already mapped to 0 so __0 and __1 are used for the new
+             # symbols
+-            if any(r in expr.free_symbols and
+-                   r in variables and
+-                   Symbol(pre + mystr(point[variables.index(r)])) != r
+-                   for _, r in reps):
++            if any(c in expr.free_symbols and
++                   c in variables and
++                   c_pts[point[variables.index(c)]] != c
++                   for c in c_pts.values()):
+                 pre += "_"
+                 continue
+             break
+ 
+         obj = Expr.__new__(cls, expr, Tuple(*variables), point)
+         obj._expr = expr.xreplace(dict(reps))
++        obj._expr_canonical = {s_pts[p]: c_pts[p] for p in pts}
+         return obj
+ 
+     def _eval_is_commutative(self):
+@@ -2510,7 +2512,8 @@ def __hash__(self):
+         return super().__hash__()
+ 
+     def _hashable_content(self):
+-        return (self._expr.xreplace(self.canonical_variables),
++        return (self._expr.xreplace(self._expr_canonical).xreplace(
++            self.canonical_variables),
+             ) + tuple(ordered([(v, p) for v, p in
+             zip(self.variables, self.point) if not self.expr.has(v)]))
+ 
+diff --git a/sympy/core/tests/test_function.py b/sympy/core/tests/test_function.py
+index 6c84dc7..d799108 100644
+--- a/sympy/core/tests/test_function.py
++++ b/sympy/core/tests/test_function.py
+@@ -613,6 +613,13 @@ def test_deriv1():
+     assert f(x, g(y)).diff(g(y)) == Derivative(f(x, g(y)), g(y))
+ 
+ 
++def test_derivative_composite_args():
++    # Subs must not leak non-Dummy symbols named after the point values
++    e = f(x + y, x*y).diff(y).diff(x)
++    assert e.free_symbols == {x, y}
++    assert all(isinstance(s, Dummy) for s in e.atoms(Symbol) - {x, y})
++
++
+ def test_deriv2():
+     assert (x**3).diff(x) == 3*x**2
+     assert (x**3).diff(x, evaluate=False) != 3*x**2

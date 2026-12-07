@@ -1,0 +1,90 @@
+diff --git a/pandas/core/indexing.py b/pandas/core/indexing.py
+index 5ae5bed..eb3a63b 100644
+--- a/pandas/core/indexing.py
++++ b/pandas/core/indexing.py
+@@ -3206,6 +3206,14 @@ class _iLocIndexer(_LocationIndexer):
+                     if len(value) != len(self.obj.columns):
+                         raise ValueError("cannot set a row with mismatched columns")
+ 
++                    if (
++                        len(self.obj)
++                        and all(is_scalar(v) for v in value)
++                        and any(isna(v) for v in value)
++                        and self._setitem_missing_row_values(indexer, value)
++                    ):
++                        return
++
+                 value = Series(value, index=self.obj.columns, name=indexer)
+ 
+             if not len(self.obj):
+@@ -3228,6 +3236,42 @@ class _iLocIndexer(_LocationIndexer):
+             else:
+                 self.obj._mgr = self.obj._append_internal(value)._mgr
+ 
++    def _setitem_missing_row_values(self, indexer, value) -> bool:
++        """
++        Set ``value`` into a new row, column by column.
++
++        Each column keeps its own dtype instead of inferring one dtype for the
++        whole row, which would coerce e.g. NaN to NaT (GH#12499).  Return
++        False, without modifying the object, if a value cannot be set this
++        way so the caller can fall back to appending the row.
++        """
++        original_mgr = self.obj._mgr
++        try:
++            # append a row filled with the appropriate NA values
++            labels = self.obj.index.insert(len(self.obj.index), indexer)
++            taker = np.arange(len(labels), dtype=np.intp)
++            taker[-1] = -1
++            new_obj = self.obj._reindex_with_indexers(
++                {0: (labels, taker)}, allow_dups=True
++            )
++            self.obj._mgr = new_obj._mgr
++
++            for loc, val in enumerate(value):
++                dtype = self.obj.dtypes.iloc[loc]
++                if (
++                    is_scalar(val)
++                    and isna(val)
++                    and dtype.kind in "mM"
++                    and not is_valid_na_for_dtype(val, dtype)
++                ):
++                    # e.g. np.datetime64("NaT") for a tz-aware column
++                    val = na_value_for_dtype(dtype, compat=False)
++                self._setitem_single_column(loc, val, len(labels) - 1)
++        except (TypeError, ValueError, LossySetitemError):
++            self.obj._mgr = original_mgr
++            return False
++        return True
++
+     def _ensure_iterable_column_indexer(self, column_indexer):
+         """
+         Ensure that our column indexer is something that can be iterated over.
+diff --git a/pandas/tests/frame/indexing/test_coercion.py b/pandas/tests/frame/indexing/test_coercion.py
+index 80f9021..6a4d2e1 100644
+--- a/pandas/tests/frame/indexing/test_coercion.py
++++ b/pandas/tests/frame/indexing/test_coercion.py
+@@ -119,12 +119,9 @@ def test_iloc_setitem_unnecesssary_float_upcasting():
+     tm.assert_frame_equal(df, orig)
+ 
+ 
+-@pytest.mark.xfail(reason="unwanted casting to dt64")
+ def test_12499():
+-    # TODO: OP in GH#12499 used np.datetim64("NaT") instead of pd.NaT,
+-    #  which has consequences for the expected df["two"] (though i think at
+-    #  the time it might not have because of a separate bug). See if it makes
+-    #  a difference which one we use here.
++    # GH#12499 row assignment must not infer a single dtype for all columns,
++    #  which coerced NaN to NaT in non-datetime columns
+     ts = pd.Timestamp("2016-03-01 03:13:22.98986", tz="UTC")
+ 
+     data = [{"one": 0, "two": ts}]
+@@ -135,7 +132,7 @@ def test_12499():
+     expected = pd.DataFrame(
+         {
+             "one": [0, np.nan],
+-            "two": pd.Series([ts, pd.NaT], dtype="datetime64[ns, UTC]"),
++            "two": pd.Series([ts, pd.NaT], dtype=orig["two"].dtype),
+         }
+     )
+     tm.assert_frame_equal(df, expected)

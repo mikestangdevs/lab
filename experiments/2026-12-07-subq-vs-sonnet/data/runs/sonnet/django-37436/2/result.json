@@ -1,0 +1,45 @@
+{
+ "arm": "sonnet",
+ "harness": "claude",
+ "model": "claude-sonnet-5-5",
+ "task": "django-37436",
+ "rep": 2,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1800,
+ "start_ct": "2026-12-07T11:58:19-06:00",
+ "end_ct": "2026-12-07T11:58:42-06:00",
+ "wall_s": 22.2,
+ "container_ip": "172.22.0.3",
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 8,
+  "tool_calls": 7,
+  "input": 7331,
+  "cache_read": 177840,
+  "output": 1802,
+  "reasoning": 0,
+  "errors": [],
+  "claude_cost_usd": 0.065096,
+  "model": "claude-sonnet-5-5",
+  "results": 1,
+  "first_result_ms": 21061,
+  "billable_output": 1802,
+  "input_includes_cache": false,
+  "est_cost_usd_peak": null
+ },
+ "infra_retry": null,
+ "rc": 1,
+ "f2p_total": 4,
+ "f2p_failed": [
+  "defer.tests.DeferTests::test_fetch_peers_accessed_instance_deleted"
+ ],
+ "p2p_total": 47,
+ "p2p_failed": [],
+ "passed": false,
+ "leak": {
+  "flags": [],
+  "kinds": []
+ }
+}

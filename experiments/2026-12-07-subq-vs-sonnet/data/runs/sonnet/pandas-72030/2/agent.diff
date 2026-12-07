@@ -1,0 +1,71 @@
+diff --git a/build/.ninja_log b/build/.ninja_log
+index e11a24e..859f704 100644
+--- a/build/.ninja_log
++++ b/build/.ninja_log
+@@ -156,3 +156,8 @@
+ 35737	154051	1796661845917903034	pandas/_libs/algos.cpython-312-aarch64-linux-gnu.so.p/meson-generated_algos.pyx.c.o	9a350a2e18a07517
+ 154051	154128	1796661964232452889	pandas/_libs/algos.cpython-312-aarch64-linux-gnu.so	741ec4efd2fa8bd7
+ 17	56	1796661965030547808	_version_meson.py	bbf4bacd64e153cb
++11	181	1796667792533989799	_version_meson.py	bbf4bacd64e153cb
++6	107	1796667806626592928	_version_meson.py	bbf4bacd64e153cb
++4	93	1796667807891021792	_version_meson.py	bbf4bacd64e153cb
++7	89	1796667814429482694	_version_meson.py	bbf4bacd64e153cb
++3	42	1796667815595718280	_version_meson.py	bbf4bacd64e153cb
+diff --git a/build/__pycache__/_version_meson.cpython-312.pyc b/build/__pycache__/_version_meson.cpython-312.pyc
+index 09bc177..d1c8db0 100644
+Binary files a/build/__pycache__/_version_meson.cpython-312.pyc and b/build/__pycache__/_version_meson.cpython-312.pyc differ
+diff --git a/pandas/core/indexing.py b/pandas/core/indexing.py
+index 5ae5bed..2956c8d 100644
+--- a/pandas/core/indexing.py
++++ b/pandas/core/indexing.py
+@@ -3201,12 +3201,26 @@ class _iLocIndexer(_LocationIndexer):
+                 )
+             else:
+                 # a list-list
++                orig_value = value
+                 if is_list_like_indexer(value):
+                     # must have conforming columns
+                     if len(value) != len(self.obj.columns):
+                         raise ValueError("cannot set a row with mismatched columns")
+ 
+                 value = Series(value, index=self.obj.columns, name=indexer)
++                if (
++                    len(self.obj)
++                    and not is_object_dtype(value.dtype)
++                    and is_list_like_indexer(orig_value)
++                    and not has_dtype
++                ):
++                    # inference may have lumped e.g. [nan, NaT] together
++                    value = Series(
++                        list(orig_value),
++                        index=self.obj.columns,
++                        name=indexer,
++                        dtype=object,
++                    )
+ 
+             if not len(self.obj):
+                 # We will ignore the existing dtypes instead of using
+@@ -3226,6 +3240,23 @@ class _iLocIndexer(_LocationIndexer):
+                     df = df.infer_objects()
+                 self.obj._mgr = df._mgr
+             else:
++                if is_object_dtype(value.dtype) and not has_dtype:
++                    # match each NA to the NA appropriate for its column
++                    new_vals = value._values.copy()
++                    changed = False
++                    for i, dtype in enumerate(self.obj.dtypes):
++                        val = new_vals[i]
++                        if (
++                            is_scalar(val)
++                            and not is_object_dtype(dtype)
++                            and is_valid_na_for_dtype(val, dtype)
++                        ):
++                            new_vals[i] = na_value_for_dtype(dtype, compat=False)
++                            changed = True
++                    if changed:
++                        value = Series(
++                            new_vals, index=value.index, name=value.name, dtype=object
++                        )
+                 self.obj._mgr = self.obj._append_internal(value)._mgr
+ 
+     def _ensure_iterable_column_indexer(self, column_indexer):

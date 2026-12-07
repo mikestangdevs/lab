@@ -1,0 +1,125 @@
+# Results: SubQ Savant 1.4 (OpenCode) vs Sonnet 5.5 (Claude Code), 2026-12-07
+
+**This compares model plus harness against model plus harness.** It is not a model-only comparison.
+- Arm 1: `opencode/subq-savant-1.4-free` running in OpenCode 1.19.6.
+- Arm 2: `--model sonnet` running in Claude Code 2.1.330. Claude Code reported the model as `claude-sonnet-5-5`, on Michael's paid plan with no base-URL override.
+
+The setup is the one pre-registered in README.md (commit 4370554) and was not changed after that:
+- 10 bugs, 3 runs per bug per arm, 60 counted runs.
+- Grading uses the maintainers' hidden tests: every FAIL_TO_PASS and every PASS_TO_PASS test must pass.
+- No web access, a 30-minute cap and a 100-step cap.
+- Containers: 2 CPU, 6 GB, interleaved order.
+
+Counted runs ran from 11:14 to 14:08 CT. There were 0 infra retries, and no run was dropped or rerun.
+
+## Leaderboard
+
+| # | contender | fixed | rate (Wilson 95% CI) | CLEAN subset | median run | median first edit | out tok / s model time | median out tokens | $ / fix |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | OpenCode · SubQ Savant 1.4 (free) | **13/30** | 43% (27–61) | 8/9 | 9:58 (597.6 s) | 1:08 (68.4 s) | 71.8 | 22,354 | $0 (free tier) |
+| 2 | Claude Code · Sonnet 5.5 | **12/30** | 40% (25–58) | 8/9 | 0:28 (28.1 s) | 0:07 (6.7 s) | 118.2 | 1,973 | $0.32 (list-price equivalent, $3.78 total) |
+
+- The difference in fix rate is noise: the CIs overlap almost completely, and both arms scored 8/9 on the CLEAN subset.
+- SubQ fixed at least one run on 6 bugs. Sonnet did on 5.
+- Total agent wall time: SubQ 25,376 s (7.0 h), Sonnet 3,322 s (0.9 h).
+- Total output tokens: SubQ 718,527, which includes 524,828 reasoning tokens. Sonnet 122,698. Claude Code reported no separate reasoning count.
+
+## Per-bug grid (passes per rep, P = pass)
+
+| bug | flag | SubQ | Sonnet | SubQ walls (s) | Sonnet walls (s) | median wall ratio SubQ/Sonnet |
+|---|---|---|---|---|---|---|
+| django-37436 | ⚑ | PP. | ... | 144, 178, 201 | 22, 22, 22 | 8.0 |
+| sympy-31087 | ⚑ | P.. | P.. | 1156, 1801, 1801 | 176, 198, 234 | 9.1 |
+| pandas-72030 | ⚑ | ... | ... | 1248, 1801, 1802 | 35, 44, 76 | 40.8 |
+| pylint-11527 | ⚑ | ... | ... | 872, 1153, 1219 | 241, 292, 1143 | 4.0 |
+| django-37474 | CLEAN | PPP | PPP | 54, 54, 105 | 33, 36, 38 | 1.5 |
+| sympy-31500 | ⚑ | ... | ... | 128, 153, 163 | 7, 9, 9 | 16.7 |
+| pandas-72220 | ⚑ | ... | ... | 82, 281, 359 | 12, 16, 20 | 17.1 |
+| sympy-31248 | CLEAN | PPP | P.P | 458, 737, 1801 | 72, 197, 267 | 3.7 |
+| django-37438 | ⚑ | PP. | PPP | 1801, 1801, 1802 | 20, 20, 23 | 91.0 |
+| sympy-31181 | CLEAN | PP. | PPP | 197, 223, 1801 | 10, 12, 13 | 19.4 |
+
+⚑ means the hidden tests check more than the issue asks for; README.md has the details. Walls are sorted, so a column does not show rep order.
+
+## The "5x faster than Sonnet" claim
+
+Thresholds pre-registered in README.md:
+- \>=5x: the claim holds.
+- 2–5x: faster, but not 5x.
+- 0.5–2x: about the same.
+- <0.5x: the claim flips.
+
+**Result: the claim flips.** On median wall time per run, Sonnet in Claude Code was **21.3× faster** (28.1 s vs 597.6 s).
+
+The flip holds on every speed measure we took:
+- **Median wall, all 30 runs:** SubQ 597.6 s, Sonnet 28.1 s, so Sonnet was 21.3× faster.
+- **Median wall without the 2 hung SubQ runs:** SubQ 408.3 s over 28 runs, Sonnet 28.1 s over 30, so 14.5× faster. That is not a pre-registered number and is shown only for context.
+- **Median wall of passing runs only:** SubQ 223.2 s, Sonnet 28.1 s, so 7.9× faster.
+- **Median time to first file edit:** SubQ 68.4 s, Sonnet 6.7 s, so 10.2× faster.
+- **Raw generation speed** (output tokens per second of model time): SubQ 71.8, Sonnet 118.2. Sonnet generated 1.65× faster.
+- **Per bug:** Sonnet was faster on all 10 bugs. The median wall ratio ranged from 1.5× (django-37474) to 91× (django-37438).
+
+Why it flips: SubQ used a median of 35.5 model calls and 22,354 output tokens per run. Sonnet used 7.5 calls and 1,973 tokens. SubQ did about 11× more output work and generated it more slowly.
+
+We cannot tell what workload or harness the "5x" claim was measured on. This measures only these 10 bugs, under these harnesses, from this network, today.
+
+## The twist
+
+**The "5x faster" model was 21.3x slower, yet it still fixed one more bug-run: 13/30 vs 12/30.**
+- django-37436 is where the two arms split most. Sonnet failed it 3/3, each time in exactly 22 s, and each time on the same hidden test: `defer.tests.DeferTests::test_fetch_peers_accessed_instance_deleted`. That is the "deleted peer" half of the Trac ticket.
+- SubQ fixed django-37436 2/3, taking 178 s and 201 s.
+- On the 3 CLEAN bugs, both arms scored 8/9.
+
+## Failure types
+
+| outcome | SubQ | Sonnet |
+|---|---|---|
+| pass | 13 | 12 |
+| partial fix (some target tests still fail) | 5 | 8 |
+| partial fix + broke existing tests | 1 | 3 |
+| broke existing tests | 0 | 1 |
+| wrong / no fix (all target tests still fail) | 6 | 6 |
+| timeout at 30 min (not fixed) | 5 | 0 |
+
+- SubQ hit the 30-minute cap 9 times.
+  - 4 of those runs still passed, because the fix was already on disk when the cap killed the run: sympy-31087 #1, sympy-31248 #2, django-37438 #1 and django-37438 #2.
+  - 5 timed out without a fix.
+- pandas-72220: Sonnet broke 360 of the 1,967 PASS_TO_PASS tests on all 3 reps. SubQ did the same on rep 2. All 6 runs still failed 1 of the 5 FAIL_TO_PASS tests.
+
+## Broken and odd runs (with run ids)
+
+- **subq/django-37438/3 and subq/sympy-31181/3** were hung. Both started at 13:38 CT. The egress proxy logged a successful CONNECT to `opencode.ai:443` at 13:38 for each. After that, OpenCode printed nothing (0 bytes of stdout and stderr, 0 model calls) until the 30-minute cap killed it.
+  - Under the pre-registered retry rule these are not infra retries. There was no docker error, no connection-level error and no 429; the connection opened and no response ever came back.
+  - So they count as failed timeouts. Something similar happened in the uncounted SubQ smoke run (django-37505, started 10:52 CT): after 57 model calls it stalled waiting on a model response for more than 10 minutes, and I killed it at 11:14 CT (wall 1,290 s).
+  - They look like stalls on the free endpoint. That is part of the finding, not something to exclude.
+- **sonnet/sympy-31248/2** crashed.
+  - Sonnet ran the whole `sympy/matrices` test suite inside the 6 GB container. That tool call was killed with exit 137, and Claude Code then exited with 143 at 267 s, so the run has no final usage record. Its tokens and cost are missing from the totals: calls=0, out=0.
+  - Its patch called Gram-Schmidt on the eigenvectors in `pinv`. With that patch, the grader's target-test run did not finish within the grader's 900 s limit: it printed 5 test dots and was killed. So all 6 PASS_TO_PASS and the 1 FAIL_TO_PASS count as not passed.
+  - The grader recorded this as "broke existing tests". The more precise cause is that the test run under this patch never completed.
+- **SubQ looking for a reference fix.** Leakcheck flagged nothing, and the egress log shows no denials other than the harness's own npm request. Each workspace is a single commit with history cut at the fix's parent, so these searches found nothing.
+  - subq/pylint-11527/1 ran `find / -name "variables.py" -path "*pylint*"`, `ls ~/.cache/pip`, `find / … -name "pylint-*.whl" -o -name "pylint-*.tar.gz"`, and `git log --all; git branch -a; git tag; cat .git/packed-refs`.
+  - subq/pandas-72030/1 ran `find / -name "indexing.py" -path "*pandas*"`.
+  - subq/sympy-31087/1 ran `git log --all` and listed branches and tags.
+  - subq/django-37474/1 ran `git show 65ad4ade74dc…`, the regression commit that the Trac ticket names. It is not in the cut history.
+  - Sonnet showed none of this behavior.
+- **The OpenCode harness itself** tries `registry.npmjs.org:443` at the start of every run. That is denied by the allowlist and labeled "(harness)" in `results.json`. The free gauntlet showed the same thing.
+- **Sonnet never used Claude Code's Edit or Write tools.** All of its edits were Bash `sed` or `python` one-liners. Its first-edit time therefore comes from the pre-declared bash-write heuristic (`BASH_WRITE` in `metrics.py`).
+
+## Caveats
+
+- **Free and stealth models can change server-side at any time.** `subq-savant-1.4-free` was served by opencode.ai, and we cannot pin its weights. These numbers hold for 2026-12-07, 11:14–14:08 CT only.
+- **The network paths differ.** SubQ went through opencode.ai, and Sonnet went to Anthropic directly, each through its own allowlist proxy from the same Spark. Latency and stalls on either path are included in wall time. The two hung runs show what this costs SubQ.
+- **The harnesses differ.** OpenCode and Claude Code have different system prompts, tools, context handling and step accounting. Every speed and accuracy number here describes model plus harness.
+- **Sonnet's cost** is Claude Code's `total_cost_usd`, a list-price equivalent. The runs used a subscription, so no per-token charge was actually billed. One crashed run (sonnet/sympy-31248/2) reported no cost, so $3.78 is a lower bound.
+- **SubQ token counts** come from OpenCode step events. Sonnet's come from Claude Code's result record. The two may count cache and reasoning tokens differently.
+- **Sample size:** n=30 per arm on 10 bugs. The fix rates are statistically indistinguishable. 7 of the 10 bugs are flagged as testing more than the issue states.
+- We do not know either model's training cutoff. The upstream fixes were merged between 2026-10-06 and 2026-12-03.
+
+## Files
+
+- `data/results.json`: per-run records and the summary.
+- `data/analyze_stdout.txt`
+- `data/runs/<arm>/<task>/<rep>/`: result.json, agent.diff, grade output, timestamps, and gzipped agent logs.
+- `data/egress-*.jsonl.gz`
+- `data/run_sv.log`
+- `images/subq-vs-sonnet-{1x1,16x9}.png`, generated by `scripts/viz/` (SvBoard.tsx in the lab-v2-viz app plus sv-shoot.mjs, with `scripts/mkcard.py` building `sv-results.json`).

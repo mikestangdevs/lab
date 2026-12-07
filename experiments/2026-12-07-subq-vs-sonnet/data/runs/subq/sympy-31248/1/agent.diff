@@ -1,0 +1,82 @@
+diff --git a/sympy/matrices/inverse.py b/sympy/matrices/inverse.py
+index d48fc13..0dd3f6e 100644
+--- a/sympy/matrices/inverse.py
++++ b/sympy/matrices/inverse.py
+@@ -55,6 +55,39 @@ def _pinv_rank_decomposition(M):
+ 
+     return Cp.multiply(Bp)
+ 
++def _orthonormalize_eigenvectors(P, D):
++    """Orthonormalize the columns of ``P`` within degenerate eigenspaces.
++
++    ``diagonalize(normalize=True)`` only normalizes each eigenvector, so for
++    repeated eigenvalues the columns of ``P`` spanning an eigenspace need not
++    be orthogonal. This applies Gram-Schmidt to each such group of columns so
++    that ``P`` is unitary.
++    """
++
++    diag = [D[i, i] for i in range(D.rows)]
++    cols = [P[:, i] for i in range(P.cols)]
++    new_cols = list(cols)
++
++    i = 0
++    while i < len(cols):
++        j = i + 1
++        while j < len(cols) and diag[j] == diag[i]:
++            j += 1
++
++        if j - i > 1:
++            ortho = []
++            for v in cols[i:j]:
++                w = v
++                for q in ortho:
++                    w = w - q.multiply((q.H.multiply(w))[0])
++                w = w / w.norm()
++                ortho.append(w)
++            new_cols[i:j] = ortho
++
++        i = j
++
++    return P.hstack(*new_cols)
++
+ def _pinv_diagonalization(M):
+     """Subroutine using diagonalization
+ 
+@@ -71,6 +104,7 @@ def _pinv_diagonalization(M):
+     try:
+         if M.rows >= M.cols:
+             P, D   = AH.multiply(A).diagonalize(normalize=True)
++            P      = _orthonormalize_eigenvectors(P, D)
+             D_pinv = D.applyfunc(lambda x: 0 if _iszero(x) else 1 / x)
+ 
+             return P.multiply(D_pinv).multiply(P.H).multiply(AH)
+@@ -78,6 +112,7 @@ def _pinv_diagonalization(M):
+         else:
+             P, D   = A.multiply(AH).diagonalize(
+                         normalize=True)
++            P      = _orthonormalize_eigenvectors(P, D)
+             D_pinv = D.applyfunc(lambda x: 0 if _iszero(x) else 1 / x)
+ 
+             return AH.multiply(P).multiply(D_pinv).multiply(P.H)
+diff --git a/sympy/matrices/tests/test_matrices.py b/sympy/matrices/tests/test_matrices.py
+index 4131ce1..efdbb22 100644
+--- a/sympy/matrices/tests/test_matrices.py
++++ b/sympy/matrices/tests/test_matrices.py
+@@ -2710,6 +2710,17 @@ def test_pinv():
+         )
+ 
+ 
++def test_pinv_ED_repeated_eigenvalues():
++    # The eigenvector matrix for a repeated eigenvalue is not necessarily
++    # unitary after diagonalize(normalize=True).
++    A = eye(3) + ones(3)
++    assert A.pinv(method="ED") == A.inv()
++
++    # A rank-deficient matrix whose non-zero eigenvalue is repeated.
++    B = eye(3) - ones(3)/3
++    assert B.pinv(method="ED") == B
++
++
+ @slow
+ def test_pinv_rank_deficient_when_diagonalization_fails():
+     # Test the four properties of the pseudoinverse for matrices when

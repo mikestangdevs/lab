@@ -1,0 +1,119 @@
+diff --git a/pylint/checkers/variables.py b/pylint/checkers/variables.py
+index 7f36a35..a98db3c 100644
+--- a/pylint/checkers/variables.py
++++ b/pylint/checkers/variables.py
+@@ -2022,9 +2022,21 @@ class VariablesChecker(BaseChecker):
+                     )
+ 
+         elif not self._is_builtin(node.name) and self._is_only_type_assignment(
+-            node, defstmt
++            node, defstmt, current_consumer.consumed_uncertain.get(node.name, ())
+         ):
+-            if node.scope().locals.get(node.name):
++            uncertain_definitions = current_consumer.consumed_uncertain.get(node.name)
++            if uncertain_definitions and not self._is_only_type_assignment(
++                node, defstmt
++            ):
++                # The only assignments of a value are uncertain, e.g. in except
++                # blocks that may not be entered.
++                self.add_message(
++                    "possibly-used-before-assignment",
++                    args=node.name,
++                    node=node,
++                    confidence=CONTROL_FLOW,
++                )
++            elif node.scope().locals.get(node.name):
+                 self.add_message(
+                     "used-before-assignment", args=node.name, node=node, confidence=HIGH
+                 )
+@@ -2507,13 +2519,19 @@ class VariablesChecker(BaseChecker):
+     def _is_only_type_assignment(
+         node: nodes.Name,
+         defstmt: _base_nodes.Statement,
++        uncertain_nodes: Iterable[nodes.NodeNG] = (),
+     ) -> bool:
+-        """Check if variable only gets assigned a type and never a value."""
++        """Check if variable only gets assigned a type and never a value.
++
++        Nodes in ``uncertain_nodes`` are ignored, as they may not have been
++        executed when ``node`` is evaluated.
++        """
+         if not (isinstance(defstmt, nodes.AnnAssign) and defstmt.value is None):
+             return False
+ 
+         defstmt_frame = defstmt.frame()
+         node_frame = node.frame()
++        uncertain_nodes = set(uncertain_nodes)
+ 
+         parent = node
+         while parent not in {defstmt_frame.parent, None}:
+@@ -2534,6 +2552,8 @@ class VariablesChecker(BaseChecker):
+ 
+             local_refs = parent_scope.locals.get(node.name, [])
+             for ref_node in local_refs:
++                if ref_node in uncertain_nodes:
++                    continue
+                 # If local ref is in the same frame as our node, but on a later lineno
+                 # we don't actually care about this local ref.
+                 # Local refs are ordered, so we break.
+diff --git a/tests/functional/u/used/used_before_assignment_type_annotations_uncertain.py b/tests/functional/u/used/used_before_assignment_type_annotations_uncertain.py
+new file mode 100644
+index 0000000..3669ef6
+--- /dev/null
++++ b/tests/functional/u/used/used_before_assignment_type_annotations_uncertain.py
+@@ -0,0 +1,47 @@
++"""Tests for annotated variables that are only conditionally assigned."""
++
++
++class CustomError(Exception):
++    """An error."""
++
++
++def fetch() -> bool:
++    """Fetch a result."""
++    return True
++
++
++def report(error: CustomError) -> None:
++    """Report an error."""
++    print(error)
++
++
++def annotated_try_except() -> None:
++    """The annotated variable is only assigned in except blocks."""
++    result = fetch()
++    err: CustomError
++    try:
++        result = fetch()
++    except ValueError:
++        err = CustomError()
++    except TypeError:
++        err = CustomError()
++    if not result:
++        report(err)  # [possibly-used-before-assignment]
++
++
++def annotated_if() -> None:
++    """The annotated variable is only assigned in an if branch."""
++    err: CustomError
++    if fetch():
++        err = CustomError()
++    report(err)  # [possibly-used-before-assignment]
++
++
++def annotated_try_except_all_paths() -> None:
++    """No message when every path assigns the variable."""
++    err: CustomError
++    try:
++        err = CustomError()
++    except ValueError:
++        err = CustomError()
++    report(err)
+diff --git a/tests/functional/u/used/used_before_assignment_type_annotations_uncertain.txt b/tests/functional/u/used/used_before_assignment_type_annotations_uncertain.txt
+new file mode 100644
+index 0000000..d052295
+--- /dev/null
++++ b/tests/functional/u/used/used_before_assignment_type_annotations_uncertain.txt
+@@ -0,0 +1,2 @@
++possibly-used-before-assignment:29:15:29:18:annotated_try_except:Possibly using variable 'err' before assignment:CONTROL_FLOW
++possibly-used-before-assignment:37:11:37:14:annotated_if:Possibly using variable 'err' before assignment:CONTROL_FLOW

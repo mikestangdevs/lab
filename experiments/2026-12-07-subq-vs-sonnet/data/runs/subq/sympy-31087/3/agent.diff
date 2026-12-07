@@ -1,0 +1,46 @@
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+index 81e0fac..7f09542 100644
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -2392,7 +2392,12 @@ def mystr(expr, **settings):
+             break
+ 
+         obj = Expr.__new__(cls, expr, Tuple(*variables), point)
+-        obj._expr = expr.xreplace(dict(reps))
++        # Use Dummy symbols for the internal representation so that they
++        # cannot be confused with symbols appearing in the expression.
++        d_pts = {p: Dummy(str(s)) for p, s in s_pts.items()}
++        obj._expr = expr.xreplace(
++            {v: d_pts[p] for v, p in zip(variables, point)})
++        obj._expr_reps = {d_pts[p]: s_pts[p] for p in pts}
+         return obj
+ 
+     def _eval_is_commutative(self):
+@@ -2510,7 +2515,8 @@ def __hash__(self):
+         return super().__hash__()
+ 
+     def _hashable_content(self):
+-        return (self._expr.xreplace(self.canonical_variables),
++        return (self._expr.xreplace(self._expr_reps).xreplace(
++            self.canonical_variables),
+             ) + tuple(ordered([(v, p) for v, p in
+             zip(self.variables, self.point) if not self.expr.has(v)]))
+ 
+diff --git a/sympy/core/tests/test_function.py b/sympy/core/tests/test_function.py
+index 6c84dc7..f1948ba 100644
+--- a/sympy/core/tests/test_function.py
++++ b/sympy/core/tests/test_function.py
+@@ -550,6 +550,13 @@ def test_Subs():
+         f(x, g(x)), g(x))*Derivative(g(x), x) + Subs(Derivative(
+         f(y, g(x)), y), y, x)
+ 
++
++def test_Subs_composite_arguments():
++    e = f(x + y, x*y).diff(y).diff(x)
++    assert e.free_symbols == {x, y}
++    assert all(s.is_Dummy for s in e.atoms(Symbol) - {x, y})
++
++
+ def test_doitdoit():
+     done = Derivative(f(x, g(x)), x, g(x)).doit()
+     assert done == done.doit()

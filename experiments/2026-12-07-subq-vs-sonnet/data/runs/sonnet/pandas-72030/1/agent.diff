@@ -1,0 +1,49 @@
+diff --git a/build/.ninja_log b/build/.ninja_log
+index e11a24e..33afe25 100644
+--- a/build/.ninja_log
++++ b/build/.ninja_log
+@@ -156,3 +156,12 @@
+ 35737	154051	1796661845917903034	pandas/_libs/algos.cpython-312-aarch64-linux-gnu.so.p/meson-generated_algos.pyx.c.o	9a350a2e18a07517
+ 154051	154128	1796661964232452889	pandas/_libs/algos.cpython-312-aarch64-linux-gnu.so	741ec4efd2fa8bd7
+ 17	56	1796661965030547808	_version_meson.py	bbf4bacd64e153cb
++27	111	1796663872243170096	_version_meson.py	bbf4bacd64e153cb
++3	44	1796663881554578810	_version_meson.py	bbf4bacd64e153cb
++4	109	1796663882601295878	_version_meson.py	bbf4bacd64e153cb
++5	84	1796663885675757020	_version_meson.py	bbf4bacd64e153cb
++5	45	1796663890834921149	_version_meson.py	bbf4bacd64e153cb
++4	44	1796663891860363780	_version_meson.py	bbf4bacd64e153cb
++6	87	1796663902273060709	_version_meson.py	bbf4bacd64e153cb
++4	45	1796663910741625510	_version_meson.py	bbf4bacd64e153cb
++7	87	1796663911927698647	_version_meson.py	bbf4bacd64e153cb
+diff --git a/build/__pycache__/_version_meson.cpython-312.pyc b/build/__pycache__/_version_meson.cpython-312.pyc
+index 09bc177..b42061b 100644
+Binary files a/build/__pycache__/_version_meson.cpython-312.pyc and b/build/__pycache__/_version_meson.cpython-312.pyc differ
+diff --git a/pandas/core/indexing.py b/pandas/core/indexing.py
+index 5ae5bed..4de0b33 100644
+--- a/pandas/core/indexing.py
++++ b/pandas/core/indexing.py
+@@ -3206,7 +3206,23 @@ class _iLocIndexer(_LocationIndexer):
+                     if len(value) != len(self.obj.columns):
+                         raise ValueError("cannot set a row with mismatched columns")
+ 
+-                value = Series(value, index=self.obj.columns, name=indexer)
++                if (
++                    not has_dtype
++                    and len(self.obj)
++                    and is_list_like_indexer(value)
++                    and len(value) == len(self.obj.columns)
++                ):
++                    # GH#12435 mixed NA-likes (e.g. NaN and NaT) should be
++                    #  coerced to the NA appropriate for each column
++                    vals = list(value)
++                    for i, (val, dt) in enumerate(zip(vals, self.obj.dtypes)):
++                        if is_scalar(val) and is_valid_na_for_dtype(val, dt):
++                            vals[i] = na_value_for_dtype(dt, compat=False)
++                    value = Series(
++                        vals, index=self.obj.columns, name=indexer, dtype=object
++                    )
++                else:
++                    value = Series(value, index=self.obj.columns, name=indexer)
+ 
+             if not len(self.obj):
+                 # We will ignore the existing dtypes instead of using

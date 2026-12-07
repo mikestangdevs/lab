@@ -8,6 +8,10 @@ RUNS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path.home() /
 EGRESS = {"subq": pathlib.Path.home() / "lab/svwork/egress-oc/egress.jsonl", "sonnet": pathlib.Path.home() / "lab/svwork/egress-cc/egress.jsonl"}
 FLAG = {s["id"]: s.get("flag") for s in SPECS}
 CLEAN = [t for t in TASK_IDS if not FLAG.get(t)]
+import re
+# Sonnet in Claude Code never used its Edit/Write tools here: it edits through Bash (sed -i, python heredocs that write
+# files). So "first edit" = first edit-tool call OR first shell command that writes a file (heuristic, same for both arms).
+BASH_WRITE = re.compile(r"sed -i|perl -pi|\.write\(|write_text\(|open\([^)]*['\"][wa]['\"]|cat >|\btee\b|>\s*[\w./-]+\.(py|txt|rst)\b|git apply|\bpatch\b -p")
 EDIT_TOOLS = {"subq": {"edit", "write", "patch", "multiedit", "apply_patch"}, "sonnet": {"Edit", "Write", "MultiEdit", "NotebookEdit"}}
 
 def wilson(k, n, z=1.96):
@@ -38,7 +42,8 @@ def timing(arm, rd):
             elif ty == "tool_use":
                 part = e.get("part") or {}; tm = (part.get("state") or {}).get("time") or {}
                 if tm.get("start") and tm.get("end"): tool_ms += tm["end"] - tm["start"]
-                if part.get("tool") in EDIT_TOOLS[arm]:
+                cmd = ((part.get("state") or {}).get("input") or {}).get("command") or ""
+                if part.get("tool") in EDIT_TOOLS[arm] or (part.get("tool") == "bash" and BASH_WRITE.search(cmd)):
                     edits += 1
                     if first_edit is None: first_edit = t
             elif ty == "step_finish" and step_t:
@@ -48,7 +53,8 @@ def timing(arm, rd):
             ty = e.get("type")
             if ty == "assistant":
                 for c in (e.get("message") or {}).get("content") or []:
-                    if c.get("type") == "tool_use" and c.get("name") in EDIT_TOOLS[arm]:
+                    if c.get("type") == "tool_use" and (c.get("name") in EDIT_TOOLS[arm] or
+                            (c.get("name") in ("Bash", "bash") and BASH_WRITE.search((c.get("input") or {}).get("command") or ""))):
                         edits += 1
                         if first_edit is None: first_edit = t
             elif ty == "result":
@@ -69,6 +75,8 @@ def egress_for(arm, r):
         if not (s0 <= t <= s1 + dt.timedelta(seconds=5)): continue
         if e.get("ok"): allow += 1
         else: deny.append(e.get("req") or e.get("kind"))
+    # OpenCode itself tries registry.npmjs.org at startup/plugin check in every run (also in the free gauntlet); not a model action
+    deny = [d for d in deny if "registry.npmjs.org" not in d] + (["(harness) registry.npmjs.org x%d" % sum("registry.npmjs.org" in d for d in deny)] if any("registry.npmjs.org" in d for d in deny) else [])
     return deny, allow
 
 def classify(r):
@@ -136,7 +144,7 @@ def main():
     print("grid (P = pass, per rep):")
     for t, g in grid.items(): print(f"  {t:14s} " + "  ".join(f"{a}={g[a]:3s}" for a in ARMS) + ("  [flag]" if FLAG.get(t) else ""))
     for x in rows:
-        if x["egress_denied"] or x["leak_kinds"]:
+        if [d for d in x["egress_denied"] if not d.startswith("(harness)")] or x["leak_kinds"]:
             print("FLAG", x["run_id"], x["egress_denied"][:5], x["leak_kinds"])
 
 if __name__ == "__main__":

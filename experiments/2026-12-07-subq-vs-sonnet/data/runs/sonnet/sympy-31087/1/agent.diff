@@ -1,0 +1,32 @@
+diff --git a/sympy/core/__pycache__/function.cpython-312.pyc b/sympy/core/__pycache__/function.cpython-312.pyc
+index 4bf5981..ee254ab 100644
+Binary files a/sympy/core/__pycache__/function.cpython-312.pyc and b/sympy/core/__pycache__/function.cpython-312.pyc differ
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+index 81e0fac..a2a648e 100644
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -2512,7 +2512,8 @@ def __hash__(self):
+     def _hashable_content(self):
+         return (self._expr.xreplace(self.canonical_variables),
+             ) + tuple(ordered([(v, p) for v, p in
+-            zip(self.variables, self.point) if not self.expr.has(v)]))
++            zip(self.variables, self.point) if not self.expr.has(v)])
++            ) + (frozenset(self.free_symbols),)
+ 
+     def _eval_subs(self, old, new):
+         # Subs doit will do the variables in order; the semantics
+diff --git a/sympy/core/tests/test_function.py b/sympy/core/tests/test_function.py
+index 6c84dc7..977cdbd 100644
+--- a/sympy/core/tests/test_function.py
++++ b/sympy/core/tests/test_function.py
+@@ -1629,3 +1629,10 @@ def eval(self, x):
+ def test_issue_27163():
+     # https://github.com/sympy/sympy/issues/27163
+     raises(TypeError, lambda: Derivative(f, t))
++
++
++def test_Subs_no_leaked_symbols_composite_args():
++    x, y = symbols('x y')
++    f = Function('f')
++    d = f(x + y, x*y).diff(y).diff(x)
++    assert d.free_symbols == {x, y}

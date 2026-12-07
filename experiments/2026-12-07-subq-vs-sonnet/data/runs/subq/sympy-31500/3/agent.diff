@@ -1,0 +1,43 @@
+diff --git a/sympy/polys/rootoftools.py b/sympy/polys/rootoftools.py
+index e6e38e7..838b8e0 100644
+--- a/sympy/polys/rootoftools.py
++++ b/sympy/polys/rootoftools.py
+@@ -1237,7 +1237,7 @@ def _is_func_rational(cls, poly, func):
+     @classmethod
+     def _rational_case(cls, poly, func):
+         """Handle the rational function case. """
+-        roots = symbols('r:%d' % poly.degree())
++        roots = symbols('r:%d' % poly.degree(), cls=Dummy)
+         var, expr = func.variables[0], func.expr
+ 
+         f = sum(expr.subs(var, r) for r in roots)
+diff --git a/sympy/polys/tests/test_rootoftools.py b/sympy/polys/tests/test_rootoftools.py
+index 10204ca..88e8641 100644
+--- a/sympy/polys/tests/test_rootoftools.py
++++ b/sympy/polys/tests/test_rootoftools.py
+@@ -16,6 +16,7 @@
+ from sympy.core.numbers import (Float, I, Rational)
+ from sympy.core.relational import Eq
+ from sympy.core.singleton import S
++from sympy.core.symbol import Symbol
+ from sympy.functions.elementary.exponential import (exp, log)
+ from sympy.functions.elementary.miscellaneous import sqrt
+ from sympy.functions.elementary.trigonometric import tan
+@@ -498,6 +499,17 @@ def test_RootSum___new__():
+         RootSum(x**3 + x + 1, Lambda(x, tan(x/a)))
+ 
+ 
++def test_RootSum__rational_case_symbol_names():
++    # Symbols named r0, r1, ... must not clash with the roots used
++    # internally by RootSum._rational_case.
++    r0 = Symbol('r0')
++    f = x**3 + x + 1
++
++    assert RootSum(f, Lambda(x, x**2 + r0*x)) == -2
++    assert RootSum(f, Lambda(x, 1/(x + r0))) == \
++        (3*r0**2 + 1)/(r0**3 + r0 - 1)
++
++
+ def test_RootSum_free_symbols():
+     assert RootSum(x**3 + x + 3, Lambda(r, exp(r))).free_symbols == set()
+     assert RootSum(x**3 + x + 3, Lambda(r, exp(a*r))).free_symbols == {a}

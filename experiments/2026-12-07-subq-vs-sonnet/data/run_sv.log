@@ -1,0 +1,126 @@
+12-07 10:49:27 start sonnet django-37505 #1
+12-07 10:50:34 done  sonnet django-37505 #1 pass=True wall=63s rc=0 model=claude-sonnet-5-5 calls=22 out=5248 errs=0 f2p_fail=0/0 p2p_fail=0/67 leakflags=0
+12-07 10:52:43 start subq django-37505 #1
+12-07 11:14:19 done  subq django-37505 #1 pass=True wall=1290s rc=137 model=None calls=57 out=6515 errs=0 f2p_fail=0/0 p2p_fail=0/67 leakflags=0
+12-07 11:14:39 runner start: 60 jobs, 3 workers
+12-07 11:14:39 start sonnet django-37436 #1
+12-07 11:14:44 start subq django-37436 #1
+12-07 11:14:49 start subq sympy-31087 #1
+12-07 11:15:06 done  sonnet django-37436 #1 pass=False wall=22s rc=0 model=claude-sonnet-5-5 calls=7 out=1527 errs=0 f2p_fail=1/4 p2p_fail=0/47 leakflags=0
+12-07 11:15:06 start sonnet sympy-31087 #1
+12-07 11:17:46 done  subq django-37436 #1 pass=True wall=178s rc=0 model=None calls=38 out=4554 errs=0 f2p_fail=0/4 p2p_fail=0/47 leakflags=0
+12-07 11:17:46 start sonnet pandas-72030 #1
+12-07 11:18:10 done  sonnet sympy-31087 #1 pass=True wall=176s rc=0 model=claude-sonnet-5-5 calls=37 out=19815 errs=0 f2p_fail=0/2 p2p_fail=0/159 leakflags=0
+12-07 11:18:10 start subq pandas-72030 #1
+12-07 11:19:08 done  sonnet pandas-72030 #1 pass=False wall=76s rc=0 model=claude-sonnet-5-5 calls=10 out=3733 errs=0 f2p_fail=3/9 p2p_fail=0/14 leakflags=0
+12-07 11:19:08 start subq pylint-11527 #1
+12-07 11:33:48 done  subq pylint-11527 #1 pass=False wall=872s rc=0 model=None calls=54 out=7193 errs=0 f2p_fail=1/1 p2p_fail=0/22 leakflags=0
+12-07 11:33:49 start sonnet pylint-11527 #1
+12-07 11:45:04 done  subq sympy-31087 #1 pass=True wall=1801s rc=124 model=None calls=95 out=18089 errs=0 f2p_fail=0/2 p2p_fail=0/159 leakflags=0
+12-07 11:45:04 start sonnet django-37474 #1
+12-07 11:45:49 done  sonnet django-37474 #1 pass=True wall=36s rc=0 model=claude-sonnet-5-5 calls=12 out=3131 errs=0 f2p_fail=0/1 p2p_fail=0/67 leakflags=0
+12-07 11:45:49 start subq django-37474 #1
+12-07 11:47:37 done  subq django-37474 #1 pass=True wall=105s rc=0 model=None calls=22 out=3665 errs=0 f2p_fail=0/1 p2p_fail=0/67 leakflags=0
+12-07 11:47:38 start subq sympy-31500 #1
+12-07 11:48:15 done  subq pandas-72030 #1 pass=False wall=1801s rc=124 model=None calls=84 out=15910 errs=0 f2p_fail=2/9 p2p_fail=0/14 leakflags=0
+12-07 11:48:15 start sonnet sympy-31500 #1
+12-07 11:48:25 done  sonnet sympy-31500 #1 pass=False wall=7s rc=0 model=claude-sonnet-5-5 calls=3 out=529 errs=0 f2p_fail=1/1 p2p_fail=0/35 leakflags=0
+12-07 11:48:26 start sonnet pandas-72220 #1
+12-07 11:48:55 done  sonnet pandas-72220 #1 pass=False wall=12s rc=0 model=claude-sonnet-5-5 calls=5 out=1225 errs=0 f2p_fail=1/5 p2p_fail=360/1967 leakflags=0
+12-07 11:48:55 start subq pandas-72220 #1
+12-07 11:50:17 done  subq sympy-31500 #1 pass=False wall=153s rc=0 model=None calls=18 out=2096 errs=0 f2p_fail=1/1 p2p_fail=0/35 leakflags=0
+12-07 11:50:17 start subq sympy-31248 #1
+12-07 11:52:57 done  sonnet pylint-11527 #1 pass=False wall=1143s rc=0 model=claude-sonnet-5-5 calls=27 out=5435 errs=0 f2p_fail=1/1 p2p_fail=0/22 leakflags=0
+12-07 11:52:58 start sonnet sympy-31248 #1
+12-07 11:53:48 done  subq pandas-72220 #1 pass=False wall=281s rc=0 model=None calls=49 out=8799 errs=0 f2p_fail=1/5 p2p_fail=0/1967 leakflags=0
+12-07 11:53:48 start sonnet django-37438 #1
+12-07 11:54:15 done  sonnet django-37438 #1 pass=True wall=20s rc=0 model=claude-sonnet-5-5 calls=6 out=1423 errs=0 f2p_fail=0/2 p2p_fail=0/311 leakflags=0
+12-07 11:54:15 start subq django-37438 #1
+12-07 11:54:15 done  sonnet sympy-31248 #1 pass=True wall=72s rc=0 model=claude-sonnet-5-5 calls=9 out=2911 errs=0 f2p_fail=0/1 p2p_fail=0/6 leakflags=0
+12-07 11:54:15 start subq sympy-31181 #1
+12-07 11:58:02 done  subq sympy-31248 #1 pass=True wall=458s rc=0 model=None calls=39 out=6968 errs=0 f2p_fail=0/1 p2p_fail=0/6 leakflags=0
+12-07 11:58:02 start sonnet sympy-31181 #1
+12-07 11:58:06 done  subq sympy-31181 #1 pass=True wall=223s rc=0 model=None calls=17 out=3159 errs=0 f2p_fail=0/1 p2p_fail=0/2 leakflags=0
+12-07 11:58:06 start subq django-37436 #2
+12-07 11:58:19 done  sonnet sympy-31181 #1 pass=True wall=13s rc=0 model=claude-sonnet-5-5 calls=4 out=1324 errs=0 f2p_fail=0/1 p2p_fail=0/2 leakflags=0
+12-07 11:58:19 start sonnet django-37436 #2
+12-07 11:58:44 done  sonnet django-37436 #2 pass=False wall=22s rc=0 model=claude-sonnet-5-5 calls=8 out=1802 errs=0 f2p_fail=1/4 p2p_fail=0/47 leakflags=0
+12-07 11:58:44 start sonnet sympy-31087 #2
+12-07 12:01:31 done  subq django-37436 #2 pass=True wall=201s rc=0 model=None calls=40 out=5726 errs=0 f2p_fail=0/4 p2p_fail=0/47 leakflags=0
+12-07 12:01:31 start subq sympy-31087 #2
+12-07 12:02:10 done  sonnet sympy-31087 #2 pass=False wall=198s rc=0 model=claude-sonnet-5-5 calls=25 out=13606 errs=0 f2p_fail=1/2 p2p_fail=0/159 leakflags=0
+12-07 12:02:11 start subq pandas-72030 #2
+12-07 12:23:07 done  subq pandas-72030 #2 pass=False wall=1248s rc=0 model=None calls=81 out=11046 errs=0 f2p_fail=4/9 p2p_fail=0/14 leakflags=0
+12-07 12:23:07 start sonnet pandas-72030 #2
+12-07 12:23:56 done  sonnet pandas-72030 #2 pass=False wall=44s rc=0 model=claude-sonnet-5-5 calls=7 out=3084 errs=0 f2p_fail=3/9 p2p_fail=0/14 leakflags=0
+12-07 12:23:56 start sonnet pylint-11527 #2
+12-07 12:24:19 done  subq django-37438 #1 pass=True wall=1802s rc=124 model=None calls=48 out=6501 errs=0 f2p_fail=0/2 p2p_fail=0/311 leakflags=0
+12-07 12:24:19 start subq pylint-11527 #2
+12-07 12:28:56 done  sonnet pylint-11527 #2 pass=False wall=292s rc=0 model=claude-sonnet-5-5 calls=19 out=4168 errs=0 f2p_fail=1/1 p2p_fail=0/22 leakflags=0
+12-07 12:28:56 start subq django-37474 #2
+12-07 12:29:56 done  subq django-37474 #2 pass=True wall=54s rc=0 model=None calls=17 out=2146 errs=0 f2p_fail=0/1 p2p_fail=0/67 leakflags=0
+12-07 12:29:57 start sonnet django-37474 #2
+12-07 12:30:33 done  sonnet django-37474 #2 pass=True wall=33s rc=0 model=claude-sonnet-5-5 calls=12 out=3109 errs=0 f2p_fail=0/1 p2p_fail=0/67 leakflags=0
+12-07 12:30:33 start sonnet sympy-31500 #2
+12-07 12:30:48 done  sonnet sympy-31500 #2 pass=False wall=9s rc=0 model=claude-sonnet-5-5 calls=3 out=758 errs=0 f2p_fail=1/1 p2p_fail=0/35 leakflags=0
+12-07 12:30:48 start subq sympy-31500 #2
+12-07 12:31:39 done  subq sympy-31087 #2 pass=False wall=1801s rc=124 model=None calls=62 out=10694 errs=0 f2p_fail=1/2 p2p_fail=0/159 leakflags=0
+12-07 12:31:39 start subq pandas-72220 #2
+12-07 12:33:17 done  subq pandas-72220 #2 pass=False wall=82s rc=0 model=None calls=29 out=4248 errs=0 f2p_fail=1/5 p2p_fail=360/1967 leakflags=0
+12-07 12:33:17 start sonnet pandas-72220 #2
+12-07 12:33:35 done  subq sympy-31500 #2 pass=False wall=163s rc=0 model=None calls=17 out=1781 errs=0 f2p_fail=1/1 p2p_fail=0/35 leakflags=0
+12-07 12:33:35 start sonnet sympy-31248 #2
+12-07 12:33:49 done  sonnet pandas-72220 #2 pass=False wall=16s rc=0 model=claude-sonnet-5-5 calls=7 out=1296 errs=0 f2p_fail=1/5 p2p_fail=360/1967 leakflags=0
+12-07 12:33:49 start subq sympy-31248 #2
+12-07 12:43:37 done  subq pylint-11527 #2 pass=False wall=1153s rc=0 model=None calls=58 out=8224 errs=0 f2p_fail=1/1 p2p_fail=0/22 leakflags=0
+12-07 12:43:37 start subq django-37438 #2
+12-07 12:53:04 done  sonnet sympy-31248 #2 pass=False wall=267s rc=143 model=claude-sonnet-5-5 calls=0 out=0 errs=0 f2p_fail=1/1 p2p_fail=6/6 leakflags=0
+12-07 12:53:04 start sonnet django-37438 #2
+12-07 12:53:29 done  sonnet django-37438 #2 pass=True wall=23s rc=0 model=claude-sonnet-5-5 calls=7 out=2004 errs=0 f2p_fail=0/2 p2p_fail=0/311 leakflags=0
+12-07 12:53:29 start sonnet sympy-31181 #2
+12-07 12:53:43 done  sonnet sympy-31181 #2 pass=True wall=10s rc=0 model=claude-sonnet-5-5 calls=3 out=1199 errs=0 f2p_fail=0/1 p2p_fail=0/2 leakflags=0
+12-07 12:53:43 start subq sympy-31181 #2
+12-07 12:57:04 done  subq sympy-31181 #2 pass=True wall=197s rc=0 model=None calls=17 out=3181 errs=0 f2p_fail=0/1 p2p_fail=0/2 leakflags=0
+12-07 12:57:04 start sonnet django-37436 #3
+12-07 12:57:28 done  sonnet django-37436 #3 pass=False wall=22s rc=0 model=claude-sonnet-5-5 calls=8 out=1642 errs=0 f2p_fail=1/4 p2p_fail=0/47 leakflags=0
+12-07 12:57:28 start subq django-37436 #3
+12-07 12:59:56 done  subq django-37436 #3 pass=False wall=144s rc=0 model=None calls=31 out=5417 errs=0 f2p_fail=1/4 p2p_fail=0/47 leakflags=0
+12-07 12:59:57 start subq sympy-31087 #3
+12-07 13:03:55 done  subq sympy-31248 #2 pass=True wall=1801s rc=124 model=None calls=30 out=5606 errs=0 f2p_fail=0/1 p2p_fail=0/6 leakflags=0
+12-07 13:03:55 start sonnet sympy-31087 #3
+12-07 13:07:57 done  sonnet sympy-31087 #3 pass=False wall=234s rc=0 model=claude-sonnet-5-5 calls=40 out=26800 errs=0 f2p_fail=1/2 p2p_fail=0/159 leakflags=0
+12-07 13:07:57 start sonnet pandas-72030 #3
+12-07 13:08:35 done  sonnet pandas-72030 #3 pass=False wall=35s rc=0 model=claude-sonnet-5-5 calls=10 out=2403 errs=0 f2p_fail=3/9 p2p_fail=0/14 leakflags=0
+12-07 13:08:35 start subq pandas-72030 #3
+12-07 13:13:41 done  subq django-37438 #2 pass=True wall=1801s rc=124 model=None calls=33 out=4723 errs=0 f2p_fail=0/2 p2p_fail=0/311 leakflags=0
+12-07 13:13:42 start subq pylint-11527 #3
+12-07 13:19:19 done  subq sympy-31087 #3 pass=False wall=1156s rc=0 model=None calls=67 out=10159 errs=0 f2p_fail=1/2 p2p_fail=0/159 leakflags=0
+12-07 13:19:19 start sonnet pylint-11527 #3
+12-07 13:23:26 done  sonnet pylint-11527 #3 pass=False wall=241s rc=0 model=claude-sonnet-5-5 calls=24 out=5241 errs=0 f2p_fail=1/1 p2p_fail=0/22 leakflags=0
+12-07 13:23:26 start sonnet django-37474 #3
+12-07 13:24:06 done  sonnet django-37474 #3 pass=True wall=38s rc=0 model=claude-sonnet-5-5 calls=12 out=3672 errs=0 f2p_fail=0/1 p2p_fail=0/67 leakflags=0
+12-07 13:24:07 start subq django-37474 #3
+12-07 13:25:03 done  subq django-37474 #3 pass=True wall=54s rc=0 model=None calls=17 out=1587 errs=0 f2p_fail=0/1 p2p_fail=0/67 leakflags=0
+12-07 13:25:03 start subq sympy-31500 #3
+12-07 13:27:15 done  subq sympy-31500 #3 pass=False wall=128s rc=0 model=None calls=16 out=1869 errs=0 f2p_fail=1/1 p2p_fail=0/35 leakflags=0
+12-07 13:27:16 start sonnet sympy-31500 #3
+12-07 13:27:29 done  sonnet sympy-31500 #3 pass=False wall=9s rc=0 model=claude-sonnet-5-5 calls=3 out=777 errs=0 f2p_fail=1/1 p2p_fail=0/35 leakflags=0
+12-07 13:27:29 start sonnet pandas-72220 #3
+12-07 13:28:05 done  sonnet pandas-72220 #3 pass=False wall=20s rc=0 model=claude-sonnet-5-5 calls=6 out=1942 errs=0 f2p_fail=1/5 p2p_fail=360/1967 leakflags=0
+12-07 13:28:05 start subq pandas-72220 #3
+12-07 13:34:06 done  subq pylint-11527 #3 pass=False wall=1219s rc=0 model=None calls=65 out=9265 errs=0 f2p_fail=1/1 p2p_fail=0/22 leakflags=0
+12-07 13:34:06 start subq sympy-31248 #3
+12-07 13:34:16 done  subq pandas-72220 #3 pass=False wall=359s rc=0 model=None calls=57 out=8316 errs=0 f2p_fail=1/5 p2p_fail=0/1967 leakflags=0
+12-07 13:34:16 start sonnet sympy-31248 #3
+12-07 13:37:40 done  sonnet sympy-31248 #3 pass=True wall=197s rc=0 model=claude-sonnet-5-5 calls=20 out=5576 errs=0 f2p_fail=0/1 p2p_fail=0/6 leakflags=0
+12-07 13:37:40 start sonnet django-37438 #3
+12-07 13:38:05 done  sonnet django-37438 #3 pass=True wall=20s rc=0 model=claude-sonnet-5-5 calls=5 out=1335 errs=0 f2p_fail=0/2 p2p_fail=0/311 leakflags=0
+12-07 13:38:06 start subq django-37438 #3
+12-07 13:38:41 done  subq pandas-72030 #3 pass=False wall=1802s rc=124 model=None calls=90 out=17610 errs=0 f2p_fail=3/9 p2p_fail=0/14 leakflags=0
+12-07 13:38:41 start subq sympy-31181 #3
+12-07 13:46:29 done  subq sympy-31248 #3 pass=True wall=737s rc=0 model=None calls=28 out=5167 errs=0 f2p_fail=0/1 p2p_fail=0/6 leakflags=0
+12-07 13:46:29 start sonnet sympy-31181 #3
+12-07 13:46:44 done  sonnet sympy-31181 #3 pass=True wall=12s rc=0 model=claude-sonnet-5-5 calls=3 out=1231 errs=0 f2p_fail=0/1 p2p_fail=0/2 leakflags=0
+12-07 14:08:12 done  subq django-37438 #3 pass=False wall=1801s rc=124 model=None calls=0 out=0 errs=0 f2p_fail=2/2 p2p_fail=0/311 leakflags=0
+12-07 14:08:46 done  subq sympy-31181 #3 pass=False wall=1801s rc=124 model=None calls=0 out=0 errs=0 f2p_fail=1/1 p2p_fail=0/2 leakflags=0
+12-07 14:08:46 runner finished

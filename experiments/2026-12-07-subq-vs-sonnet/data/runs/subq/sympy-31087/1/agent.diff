@@ -1,0 +1,36 @@
+diff --git a/sympy/core/__pycache__/function.cpython-312.pyc b/sympy/core/__pycache__/function.cpython-312.pyc
+index 4bf5981..a21dcf9 100644
+Binary files a/sympy/core/__pycache__/function.cpython-312.pyc and b/sympy/core/__pycache__/function.cpython-312.pyc differ
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+index 81e0fac..eb0a9db 100644
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -2511,6 +2511,7 @@ def __hash__(self):
+ 
+     def _hashable_content(self):
+         return (self._expr.xreplace(self.canonical_variables),
++            frozenset(self.free_symbols),
+             ) + tuple(ordered([(v, p) for v, p in
+             zip(self.variables, self.point) if not self.expr.has(v)]))
+ 
+diff --git a/sympy/core/tests/test_function.py b/sympy/core/tests/test_function.py
+index 6c84dc7..bbd3d1c 100644
+--- a/sympy/core/tests/test_function.py
++++ b/sympy/core/tests/test_function.py
+@@ -550,6 +550,16 @@ def test_Subs():
+         f(x, g(x)), g(x))*Derivative(g(x), x) + Subs(Derivative(
+         f(y, g(x)), y), y, x)
+ 
++def test_Subs_hashable_content_free_symbols():
++    # Subs with the same canonical substitution but different free symbols
++    # must not compare equal, otherwise internal symbols can leak out.
++    x, y = symbols('x y')
++    f = Function('f')
++    dexpr = f(x + y, x*y).diff(y).diff(x)
++    assert dexpr.free_symbols == {x, y}
++    assert all(s.is_Dummy for s in dexpr.atoms(Symbol) - {x, y})
++
++
+ def test_doitdoit():
+     done = Derivative(f(x, g(x)), x, g(x)).doit()
+     assert done == done.doit()

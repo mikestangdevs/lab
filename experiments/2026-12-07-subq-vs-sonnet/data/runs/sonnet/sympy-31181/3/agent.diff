@@ -1,0 +1,49 @@
+diff --git a/sympy/ntheory/__pycache__/modular.cpython-312.pyc b/sympy/ntheory/__pycache__/modular.cpython-312.pyc
+index c9a91fa..c3b7e3c 100644
+Binary files a/sympy/ntheory/__pycache__/modular.cpython-312.pyc and b/sympy/ntheory/__pycache__/modular.cpython-312.pyc differ
+diff --git a/sympy/ntheory/modular.py b/sympy/ntheory/modular.py
+index d69495e..f75c75a 100644
+--- a/sympy/ntheory/modular.py
++++ b/sympy/ntheory/modular.py
+@@ -69,10 +69,8 @@ def crt(m, v, symmetric=False, check=True):
+     Note: the order of gf_crt's arguments is reversed relative to crt,
+     and that solve_congruence takes residue, modulus pairs.
+ 
+-    Programmer's note: rather than checking that all pairs of moduli share
+-    no GCD (an O(n**2) test) and rather than factoring all moduli and seeing
+-    that there is no factor in common, a check that the result gives the
+-    indicated residuals is performed -- an O(n) operation.
++    Programmer's note: pairwise coprimality is checked in O(n) by testing
++    that each modulus is coprime to the running product of the previous ones.
+ 
+     See Also
+     ========
+@@ -83,17 +81,19 @@ def crt(m, v, symmetric=False, check=True):
+     if check:
+         m = list(map(as_int, m))
+         v = list(map(as_int, v))
++        mm = 1
++        for mi in m:
++            if gcd(mm, mi) != 1:
++                result = solve_congruence(*zip(v, m), check=False,
++                        symmetric=symmetric)
++                if result is None:
++                    return None
++                return int(result[0]), int(result[1])
++            mm *= mi
++    else:
++        mm = prod(m)
+ 
+     result = gf_crt(v, m, ZZ)
+-    mm = prod(m)
+-
+-    if check:
+-        if not all(v % m == result % m for v, m in zip(v, m)):
+-            result = solve_congruence(*list(zip(v, m)),
+-                    check=False, symmetric=symmetric)
+-            if result is None:
+-                return result
+-            result, mm = result
+ 
+     if symmetric:
+         return int(symmetric_residue(result, mm)), int(mm)

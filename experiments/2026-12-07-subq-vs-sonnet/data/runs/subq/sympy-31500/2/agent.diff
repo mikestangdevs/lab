@@ -1,0 +1,31 @@
+diff --git a/sympy/polys/rootoftools.py b/sympy/polys/rootoftools.py
+index e6e38e7..838b8e0 100644
+--- a/sympy/polys/rootoftools.py
++++ b/sympy/polys/rootoftools.py
+@@ -1237,7 +1237,7 @@ def _is_func_rational(cls, poly, func):
+     @classmethod
+     def _rational_case(cls, poly, func):
+         """Handle the rational function case. """
+-        roots = symbols('r:%d' % poly.degree())
++        roots = symbols('r:%d' % poly.degree(), cls=Dummy)
+         var, expr = func.variables[0], func.expr
+ 
+         f = sum(expr.subs(var, r) for r in roots)
+diff --git a/sympy/polys/tests/test_rootoftools.py b/sympy/polys/tests/test_rootoftools.py
+index 10204ca..0be1c65 100644
+--- a/sympy/polys/tests/test_rootoftools.py
++++ b/sympy/polys/tests/test_rootoftools.py
+@@ -483,6 +483,13 @@ def test_RootSum___new__():
+     assert RootSum(f, Lambda(x, 1/(x + x**2))) == Rational(11, 3)
+     assert RootSum(f, Lambda(x, y/(x + x**2))) == Rational(11, 3)*y
+ 
++    # the roots used internally must not clash with user symbols
++    r0 = sympify('r0')
++    f = x**3 + x + 1
++    assert RootSum(f, Lambda(x, x**2 + r0*x)) == -2
++    assert RootSum(f, Lambda(x, 1/(x + r0))) == \
++        (3*r0**2 + 1)/(r0**3 + r0 - 1)
++
+     assert RootSum(x**2 - 1, Lambda(x, 3*x**2), x) == 6
+     assert RootSum(x**2 - y, Lambda(x, 3*x**2), x) == 6*y
+ 

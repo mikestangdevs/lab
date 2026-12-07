@@ -1,0 +1,57 @@
+diff --git a/pylint/checkers/variables.py b/pylint/checkers/variables.py
+index 7f36a35..d1ed3a8 100644
+--- a/pylint/checkers/variables.py
++++ b/pylint/checkers/variables.py
+@@ -620,6 +620,23 @@ scope_type : {self.scope_type}
+                 or n.statement().parent_of(node)
+             ]
+ 
++        # A bare annotation (`x: int`) does not define a value; ignore it
++        # when other definitions exist so that control-flow checks apply to them.
++        if found_nodes:
++            valued_nodes = [
++                n
++                for n in found_nodes
++                if not (
++                    isinstance(n.parent, nodes.AnnAssign) and n.parent.value is None
++                )
++            ]
++            if valued_nodes:
++                # Still mark the bare annotations as used
++                self.consumed_uncertain[node.name] += [
++                    n for n in found_nodes if n not in valued_nodes
++                ]
++                found_nodes = valued_nodes
++
+         # Filter out assignments guarded by always false conditions
+         if found_nodes:
+             uncertain_nodes = self._uncertain_nodes_if_tests(found_nodes, node)
+diff --git a/tests/functional/u/used/used_before_assignment_type_annotations.py b/tests/functional/u/used/used_before_assignment_type_annotations.py
+index f4534fd..581b805 100644
+--- a/tests/functional/u/used/used_before_assignment_type_annotations.py
++++ b/tests/functional/u/used/used_before_assignment_type_annotations.py
+@@ -107,3 +107,15 @@ def loop_conditional_annotated_assignment():
+             data={"cat": "harf"}
+     token: str = data.get("cat")  # [possibly-used-before-assignment]
+     print(token)
++
++
++def annotated_then_assigned_in_except(func):
++    """Bare annotation must not hide a possibly-unassigned variable."""
++    err: str
++    try:
++        func()
++    except ValueError:
++        err = "a"
++    except KeyError:
++        err = "b"
++    print(err)  # [used-before-assignment]
+diff --git a/tests/functional/u/used/used_before_assignment_type_annotations.txt b/tests/functional/u/used/used_before_assignment_type_annotations.txt
+index 9b01f2f..aac497d 100644
+--- a/tests/functional/u/used/used_before_assignment_type_annotations.txt
++++ b/tests/functional/u/used/used_before_assignment_type_annotations.txt
+@@ -3,3 +3,4 @@ used-before-assignment:28:10:28:18:value_assignment_after_access:Using variable
+ undefined-variable:62:14:62:17:decorator_returning_incorrect_function.wrapper_with_type_and_no_value:Undefined variable 'var':HIGH
+ possibly-used-before-assignment:97:17:97:21:conditional_annotated_assignment:Possibly using variable 'data' before assignment:CONTROL_FLOW
+ possibly-used-before-assignment:108:17:108:21:loop_conditional_annotated_assignment:Possibly using variable 'data' before assignment:CONTROL_FLOW
++used-before-assignment:121:10:121:13:annotated_then_assigned_in_except:Using variable 'err' before assignment:CONTROL_FLOW

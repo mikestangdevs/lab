@@ -1,0 +1,52 @@
+diff --git a/pylint/checkers/variables.py b/pylint/checkers/variables.py
+index 7f36a35..ca4e02a 100644
+--- a/pylint/checkers/variables.py
++++ b/pylint/checkers/variables.py
+@@ -661,6 +661,19 @@ scope_type : {self.scope_type}
+             uncertain_nodes_set = set(uncertain_nodes)
+             found_nodes = [n for n in found_nodes if n not in uncertain_nodes_set]
+ 
++        # A bare annotation (``x: int``) does not bind a value: if every remaining
++        # definition is one and other definitions were filtered out as uncertain,
++        # the name is not reliably bound.
++        if (
++            found_nodes
++            and self.consumed_uncertain[node.name]
++            and all(
++                isinstance(n.parent, nodes.AnnAssign) and n.parent.value is None
++                for n in found_nodes
++            )
++        ):
++            return []
++
+         return found_nodes
+ 
+     def _inferred_to_define_name_raise_or_return(
+diff --git a/tests/functional/u/used/used_before_assignment_annotated_try.py b/tests/functional/u/used/used_before_assignment_annotated_try.py
+new file mode 100644
+index 0000000..a4957ca
+--- /dev/null
++++ b/tests/functional/u/used/used_before_assignment_annotated_try.py
+@@ -0,0 +1,15 @@
++"""Bare annotation followed by assignments only in except handlers."""
++# pylint: disable=missing-function-docstring,missing-class-docstring,unused-variable
++
++
++def func(fetch_result):
++    result = None
++    err: str
++    try:
++        result = fetch_result()
++    except ValueError:
++        err = "a"
++    except KeyError:
++        err = "b"
++    if not result:
++        print(err)  # [used-before-assignment]
+diff --git a/tests/functional/u/used/used_before_assignment_annotated_try.txt b/tests/functional/u/used/used_before_assignment_annotated_try.txt
+new file mode 100644
+index 0000000..facd054
+--- /dev/null
++++ b/tests/functional/u/used/used_before_assignment_annotated_try.txt
+@@ -0,0 +1 @@
++used-before-assignment:15:14:15:17:func:Using variable 'err' before assignment:CONTROL_FLOW

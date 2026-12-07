@@ -1,0 +1,16 @@
+diff --git a/sympy/polys/__pycache__/rootoftools.cpython-312.pyc b/sympy/polys/__pycache__/rootoftools.cpython-312.pyc
+index 0fbf3ef..951eb69 100644
+Binary files a/sympy/polys/__pycache__/rootoftools.cpython-312.pyc and b/sympy/polys/__pycache__/rootoftools.cpython-312.pyc differ
+diff --git a/sympy/polys/rootoftools.py b/sympy/polys/rootoftools.py
+index e6e38e7..48f2d56 100644
+--- a/sympy/polys/rootoftools.py
++++ b/sympy/polys/rootoftools.py
+@@ -1237,7 +1237,7 @@ def _is_func_rational(cls, poly, func):
+     @classmethod
+     def _rational_case(cls, poly, func):
+         """Handle the rational function case. """
+-        roots = symbols('r:%d' % poly.degree())
++        roots = [Dummy('r%d' % i) for i in range(poly.degree())]
+         var, expr = func.variables[0], func.expr
+ 
+         f = sum(expr.subs(var, r) for r in roots)

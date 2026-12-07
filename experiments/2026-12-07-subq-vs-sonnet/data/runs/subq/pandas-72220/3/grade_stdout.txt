@@ -1,0 +1,20 @@
+l     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-False-True-True-proportion-True-[0, 5]-['1st', '2nd']-5-50-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-False-True-True-proportion-True-[0, 5]-'2nd'-20-10-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-False-True-True-proportion-True-[0, 5]-'2nd'-5-10-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-False-True-True-proportion-True-[0, 5]-'2nd'-5-10-False]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-True-False-False-count-False-[0, 5]-['1st', '2nd']-5-50-False]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-True-True-False-count-False-[0, 5]-'1st'-20-50-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-True-False-True-proportion-True-[0, 5]-'1st'-20-10-False]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-True-False-False-count-False-[0, 5]-'2nd'-20-50-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[True-False-True-True-proportion-False-[0, 5]-['1st', '2nd']-20-50-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[True-False-True-False-count-False-[0, 5]-'2nd'-5-10-False]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-False-True-True-proportion-True-[0, 5]-'1st'-20-50-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-False-True-True-proportion-True-[0, 5]-'1st'-5-10-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-False-True-True-proportion-True-[0, 5]-'1st'-20-10-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-True-True-True-proportion-False-[0, 5]-['1st', '2nd']-20-50-False]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-False-True-True-proportion-True-[0, 5]-'1st'-5-50-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-False-True-True-proportion-True-None-['1st', '2nd']-20-50-True]
+0.01s call     pandas/tests/groupby/methods/test_value_counts.py::test_series_groupby_value_counts[False-False-False-False-count-True-[0, 5]-['1st', '2nd']-5-50-True]
+=========================== short test summary info ============================
+FAILED pandas/tests/groupby/methods/test_value_counts.py::test_value_counts_with_bins_dropna_false
+1 failed, 1971 passed, 60 skipped in 9.00s

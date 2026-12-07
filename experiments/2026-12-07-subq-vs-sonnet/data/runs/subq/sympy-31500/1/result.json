@@ -1,0 +1,41 @@
+{
+ "arm": "subq",
+ "harness": "opencode",
+ "model": "opencode/subq-savant-1.4-free",
+ "task": "sympy-31500",
+ "rep": 1,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1800,
+ "start_ct": "2026-12-07T11:47:40-06:00",
+ "end_ct": "2026-12-07T11:50:13-06:00",
+ "wall_s": 153.3,
+ "container_ip": "172.21.0.4",
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 18,
+  "tool_calls": 22,
+  "input": 18846,
+  "cache_read": 249856,
+  "output": 2096,
+  "reasoning": 2410,
+  "errors": [],
+  "billable_output": 4506,
+  "input_includes_cache": false,
+  "est_cost_usd_peak": null
+ },
+ "infra_retry": null,
+ "rc": 1,
+ "f2p_total": 1,
+ "f2p_failed": [
+  "sympy.polys.tests.test_rootoftools::test_RootSum_rational_symbol_names"
+ ],
+ "p2p_total": 35,
+ "p2p_failed": [],
+ "passed": false,
+ "leak": {
+  "flags": [],
+  "kinds": []
+ }
+}

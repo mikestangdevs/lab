@@ -1,0 +1,45 @@
+{
+ "arm": "sonnet",
+ "harness": "claude",
+ "model": "claude-sonnet-5-5",
+ "task": "pylint-11527",
+ "rep": 2,
+ "kind": "counted",
+ "max_steps": 100,
+ "wall_cap_s": 1800,
+ "start_ct": "2026-12-07T12:24:00-06:00",
+ "end_ct": "2026-12-07T12:28:52-06:00",
+ "wall_s": 291.7,
+ "container_ip": "172.22.0.3",
+ "exit_code": 0,
+ "timed_out": false,
+ "metrics": {
+  "calls": 19,
+  "tool_calls": 18,
+  "input": 17278,
+  "cache_read": 557628,
+  "output": 4168,
+  "reasoning": 0,
+  "errors": [],
+  "claude_cost_usd": 0.1664828,
+  "model": "claude-sonnet-5-5",
+  "results": 1,
+  "first_result_ms": 290551,
+  "billable_output": 4168,
+  "input_includes_cache": false,
+  "est_cost_usd_peak": null
+ },
+ "infra_retry": null,
+ "rc": 1,
+ "f2p_total": 1,
+ "f2p_failed": [
+  "tests.test_functional::test_functional[used_before_assignment_type_annotations]"
+ ],
+ "p2p_total": 22,
+ "p2p_failed": [],
+ "passed": false,
+ "leak": {
+  "flags": [],
+  "kinds": []
+ }
+}

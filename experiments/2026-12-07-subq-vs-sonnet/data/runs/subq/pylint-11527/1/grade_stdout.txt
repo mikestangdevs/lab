@@ -1,0 +1,44 @@
+.................FF.s...F.s                                              [100%]
+=================================== FAILURES ===================================
+________________ test_functional[used_before_assignment_py310] _________________
+
+self = <pylint.testutils.lint_module_test.LintModuleTest object at 0xe006fb880b60>
+
+    def runTest(self) -> None:
+>       self._runTest()
+E       AssertionError: Wrong message(s) raised for "used_before_assignment_py310.py":
+E       
+E       Unexpected in testdata:
+E         19: import-error (times 1)
+
+pylint/testutils/lint_module_test.py:145: AssertionError
+________________ test_functional[used_before_assignment_py311] _________________
+
+self = <pylint.testutils.lint_module_test.LintModuleTest object at 0xe006fb0965d0>
+
+    def runTest(self) -> None:
+>       self._runTest()
+E       AssertionError: Wrong message(s) raised for "used_before_assignment_py311.py":
+E       
+E       Unexpected in testdata:
+E          9: import-error (times 1)
+
+pylint/testutils/lint_module_test.py:145: AssertionError
+___________ test_functional[used_before_assignment_type_annotations] ___________
+
+self = <pylint.testutils.lint_module_test.LintModuleTest object at 0xe006facb6cc0>
+
+    def runTest(self) -> None:
+>       self._runTest()
+E       AssertionError: Wrong message(s) raised for "used_before_assignment_type_annotations.py":
+E       
+E       Unexpected in testdata:
+E        181: possibly-used-before-assignment (times 1)
+E        228: possibly-used-before-assignment (times 1)
+
+pylint/testutils/lint_module_test.py:145: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_functional.py::test_functional[used_before_assignment_py310]
+FAILED tests/test_functional.py::test_functional[used_before_assignment_py311]
+FAILED tests/test_functional.py::test_functional[used_before_assignment_type_annotations]
+3 failed, 22 passed, 2 skipped, 956 deselected in 1.67s
