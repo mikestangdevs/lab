@@ -1,0 +1,46 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 2426a08..ddb9df0 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -6770,9 +6770,13 @@ class Parser:
+                 self._retreat(unit_index)
+ 
+             if len(parts) == 1:
+-                this = exp.Literal.string(parts[0][0])
++                amount = parts[0][0]
++                if re.search(r"(?i)\bago\s*$", this.name):
++                    amount = amount[1:] if amount.startswith("-") else f"-{amount}"
++
++                this = exp.Literal.string(amount)
+                 unit = self.expression(exp.Var(this=parts[0][1].upper()))
+-                fraction_in_string = "." in parts[0][0]
++                fraction_in_string = "." in amount
+ 
+         if self.INTERVAL_SPANS and self._match_text_seq("TO"):
+             unit = self.expression(
+diff --git a/tests/dialects/test_duckdb.py b/tests/dialects/test_duckdb.py
+index bba18f3..1c3624c 100644
+--- a/tests/dialects/test_duckdb.py
++++ b/tests/dialects/test_duckdb.py
+@@ -2840,6 +2840,21 @@ class TestDuckDB(Validator):
+             "SELECT INTERVAL '1 quarter'",
+             write={"duckdb": "SELECT INTERVAL '1' QUARTER"},
+         )
++        self.validate_all(
++            "SELECT INTERVAL '-1' DAY",
++            read={
++                "duckdb": "SELECT INTERVAL '1 day ago'",
++                "postgres": "SELECT INTERVAL '1 day ago'",
++            },
++        )
++        self.validate_all(
++            "SELECT INTERVAL '-2' DAYS",
++            read={
++                "duckdb": "SELECT INTERVAL '2 days ago'",
++                "postgres": "SELECT INTERVAL '2 days ago'",
++            },
++        )
++        self.validate_identity("SELECT INTERVAL '2 days 3 hours ago'")
+         self.validate_identity("SELECT INTERVAL '1.5 DAY'")
+         self.validate_identity("SELECT INTERVAL '1.5' DAY")
+         self.validate_identity("SELECT INTERVAL '1.5' MONTH")

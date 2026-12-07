@@ -1,0 +1,40 @@
+diff --git a/markdown_it/rules_inline/backticks.py b/markdown_it/rules_inline/backticks.py
+index 67b5b5a..dd30caf 100644
+--- a/markdown_it/rules_inline/backticks.py
++++ b/markdown_it/rules_inline/backticks.py
+@@ -61,10 +61,12 @@ def backtick(state: StateInline, silent: bool) -> bool:
+             return True
+ 
+         # Some different length found, put it in cache as upper limit of where closer can be found
+-        state.backticks[closerLength] = matchStart
++        if not silent:
++            state.backticks[closerLength] = matchStart
+ 
+     # Scanned through the end, didn't find anything
+-    state.backticksScanned = True
++    if not silent:
++        state.backticksScanned = True
+ 
+     if not silent:
+         state.append_pending(marker)
+diff --git a/tests/test_port/fixtures/issue-fixes.md b/tests/test_port/fixtures/issue-fixes.md
+index e53b295..7c534db 100644
+--- a/tests/test_port/fixtures/issue-fixes.md
++++ b/tests/test_port/fixtures/issue-fixes.md
+@@ -108,3 +108,16 @@ Image alt keeps escapes, entities and code span text together
+ .
+ <p><img src="/u" alt="a * c&lt;d &amp; e" /></p>
+ .
++
++#1201 Unclosed link or image label does not hide a later code span
++.
++[foo `bar` baz`
++
++![alt `code` x`
++
++[`a` `` x
++.
++<p>[foo <code>bar</code> baz`</p>
++<p>![alt <code>code</code> x`</p>
++<p>[<code>a</code> `` x</p>
++.

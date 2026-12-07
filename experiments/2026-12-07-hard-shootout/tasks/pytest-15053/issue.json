@@ -1,0 +1,5 @@
+{
+  "body": "In the `--fixtures-per-test` output e.g. this part:\n\n```\n---- fixtures used by test_callspec2_renamed ----\n---- (testing/deprecated_test.py:357) ---\nmonkeypatch -- src/_pytest/monkeypatch.py:36\n    A convenient fixture for monkey-patching.\n```\n\nthe 357 should be 356.",
+  "title": "fixtures: `--fixtures-per-test` has an off-by-one on item's lineno",
+  "url": "https://github.com/pytest-dev/pytest/issues/15052"
+}

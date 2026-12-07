@@ -1,0 +1,68 @@
+1' placeholders.
+    
+        Regression test for https://github.com/python-babel/babel/issues/1234
+        """
+        locales = ('aa', 'de', 'fr', 'he', 'ja', 'no')
+        cold = {}
+        for name in locales:
+>           localedata.clear_caches()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'babel.localedata' has no attribute 'clear_caches'
+
+tests/test_localedata.py:92: AttributeError
+___________________ test_no_cross_locale_contamination[True] ___________________
+
+reverse = True
+
+    @pytest.mark.parametrize('reverse', (False, True))
+    def test_no_cross_locale_contamination(reverse):
+        """
+        Alias-heavy calendar data (e.g. what `format_date(..., 'LLLL')` reads)
+        must be identical whether a locale is loaded into a cold cache or after
+        other locales have already been read: e.g.
+        * reading 'he' must not turn Norwegian month names Hebrew
+        * reading 'aa' must not turn everyone else's stand-alone quarters into root's 'Q1' placeholders.
+    
+        Regression test for https://github.com/python-babel/babel/issues/1234
+        """
+        locales = ('aa', 'de', 'fr', 'he', 'ja', 'no')
+        cold = {}
+        for name in locales:
+>           localedata.clear_caches()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'babel.localedata' has no attribute 'clear_caches'
+
+tests/test_localedata.py:92: AttributeError
+________________________ test_manual_locale_data_writes ________________________
+
+request = <FixtureRequest for <Function test_manual_locale_data_writes>>
+
+    def test_manual_locale_data_writes(request):
+        """Writes into `Locale(...)._data` (misguided as they may be) must be
+        visible to subsequent reads."""
+    
+        # Note that this test codifies how Babel has traditionally worked;
+        # if you're working on e.g. locale immutability, this test should not
+        # be made to pass under that scheme.
+    
+>       localedata.clear_caches()
+        ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'babel.localedata' has no attribute 'clear_caches'
+
+tests/test_localedata.py:112: AttributeError
+____________________________ test_load_inheritance _____________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xeed484ee54f0>
+
+    def test_load_inheritance(monkeypatch):
+>       localedata.clear_caches()
+        ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'babel.localedata' has no attribute 'clear_caches'
+
+tests/test_localedata.py:142: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_localedata.py::test_no_cross_locale_contamination[False] - ...
+FAILED tests/test_localedata.py::test_no_cross_locale_contamination[True] - A...
+FAILED tests/test_localedata.py::test_manual_locale_data_writes - AttributeEr...
+FAILED tests/test_localedata.py::test_load_inheritance - AttributeError: modu...
+4 failed, 2462 passed, 1106 skipped, 1 xfailed in 1.68s

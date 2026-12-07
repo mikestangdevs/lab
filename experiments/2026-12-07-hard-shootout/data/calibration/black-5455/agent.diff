@@ -1,0 +1,110 @@
+diff --git a/current.patch b/current.patch
+new file mode 100644
+index 0000000..456a4d0
+--- /dev/null
++++ b/current.patch
+@@ -0,0 +1,41 @@
++diff --git a/src/black/linegen.py b/src/black/linegen.py
++index 30b7365..92f98f0 100644
++--- a/src/black/linegen.py
+++++ b/src/black/linegen.py
++@@ -12,6 +12,7 @@
++ 
++ from black.brackets import (
++     COMMA_PRIORITY,
+++    MATH_PRIORITIES,
++     COMPARATOR_PRIORITY,
++     DOT_PRIORITY,
++     LOGIC_PRIORITY,
++@@ -862,6 +863,28 @@ def transform_line(
++             else:
++                 transformers = [right_hand_split_with_omits]
++ 
+++        try:
+++            max_delimiter_priority = line.bracket_tracker.max_delimiter_priority()
+++        except ValueError:
+++            max_delimiter_priority = 0
+++        if (
+++            line.inside_brackets
+++            and line.leaves
+++            and line.leaves[0].type == STANDALONE_COMMENT
+++            and max_delimiter_priority < MATH_PRIORITIES[token.VBAR]
+++            and not contains_fmt_directive(line.leaves[0].value.splitlines()[0])
+++            and standalone_comment_split in transformers
+++            and delimiter_split in transformers
+++        ):
+++            # Split a leading standalone comment off before splitting the
+++            # following expression at a delimiter. Otherwise the comment makes
+++            # the line look too long to keep together and the expression is
+++            # unnecessarily exploded (#4299).
+++            transformers.remove(standalone_comment_split)
+++            transformers.insert(
+++                transformers.index(delimiter_split), standalone_comment_split
+++            )
+++
++     if Preview.simplify_power_operator_hugging not in mode:
++         # It's always safe to attempt hugging of power operations and pretty much every
++         # line could match.
+diff --git a/src/black/linegen.py b/src/black/linegen.py
+index 30b7365..5e32610 100644
+--- a/src/black/linegen.py
++++ b/src/black/linegen.py
+@@ -862,6 +862,29 @@ def transform_line(
+             else:
+                 transformers = [right_hand_split_with_omits]
+ 
++        try:
++            max_delimiter_priority = line.bracket_tracker.max_delimiter_priority(
++                exclude={id(line.leaves[-1])}
++            )
++        except ValueError:
++            max_delimiter_priority = 0
++        if (
++            line.inside_brackets
++            and line.leaves
++            and line.leaves[0].type == STANDALONE_COMMENT
++            and max_delimiter_priority < COMMA_PRIORITY
++            and not contains_fmt_directive(line.leaves[0].value.splitlines()[0])
++            and standalone_comment_split in transformers
++            and delimiter_split in transformers
++        ):
++            # A leading standalone comment shouldn't force an expression without
++            # comma delimiters to be split just because the comment makes the
++            # line look too long. Split the comment off first.
++            transformers.remove(standalone_comment_split)
++            transformers.insert(
++                transformers.index(delimiter_split), standalone_comment_split
++            )
++
+     if Preview.simplify_power_operator_hugging not in mode:
+         # It's always safe to attempt hugging of power operations and pretty much every
+         # line could match.
+diff --git a/tests/data/cases/comments_in_double_parens.py b/tests/data/cases/comments_in_double_parens.py
+index 80e7a5e..4d961f1 100644
+--- a/tests/data/cases/comments_in_double_parens.py
++++ b/tests/data/cases/comments_in_double_parens.py
+@@ -85,8 +85,7 @@ def return_true():
+ if (
+     # a long comment about
+     # the condition below
+-    a
+-    or b
++    a or b
+ ):
+     pass
+ 
+diff --git a/tests/data/cases/function_trailing_comma.py b/tests/data/cases/function_trailing_comma.py
+index 63cf399..c4b0f3f 100644
+--- a/tests/data/cases/function_trailing_comma.py
++++ b/tests/data/cases/function_trailing_comma.py
+@@ -252,9 +252,7 @@ def foo() -> (
+ 
+ def foo() -> (
+     # comment inside parenthesised new union return type
+-    int
+-    | str
+-    | bytes
++    int | str | bytes
+ ): ...
+ 
+ 

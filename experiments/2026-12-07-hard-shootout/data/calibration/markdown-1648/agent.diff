@@ -1,0 +1,152 @@
+diff --git a/markdown/extensions/md_in_html.py b/markdown/extensions/md_in_html.py
+index d02d7a4..9181ef5 100644
+--- a/markdown/extensions/md_in_html.py
++++ b/markdown/extensions/md_in_html.py
+@@ -152,6 +152,7 @@ class HTMLExtractorExtra(HTMLExtractor):
+                     self.handle_data(self.md.htmlStash.store(text))
+                 else:
+                     self.handle_data(text)
++                self._push_inline_tag(tag)
+                 if tag in self.CDATA_CONTENT_ELEMENTS:
+                     # This is presumably a standalone tag in a code span (see #1036).
+                     self.clear_cdata_mode()
+@@ -232,6 +233,7 @@ class HTMLExtractorExtra(HTMLExtractor):
+                     self.handle_data(self.md.htmlStash.store(text))
+                 else:
+                     self.handle_data(text)
++                self._pop_inline_tag(tag)
+         else:
+             # Span level tag
+             if self.inraw:
+@@ -242,6 +244,7 @@ class HTMLExtractorExtra(HTMLExtractor):
+                     self.handle_data(self.md.htmlStash.store(text))
+                 else:
+                     self.handle_data(text)
++                self._pop_inline_tag(tag)
+ 
+     def handle_startendtag(self, tag, attrs):
+         if tag in self.empty_tags:
+diff --git a/markdown/htmlparser.py b/markdown/htmlparser.py
+index d92dc0d..e92f912 100644
+--- a/markdown/htmlparser.py
++++ b/markdown/htmlparser.py
+@@ -92,6 +92,12 @@ htmlparser.locatetagend = re.compile(r"""
+ # The newlines may be preceded by additional whitespace.
+ blank_line_re = re.compile(r'^([ ]*\n){2}')
+ 
++# Void elements do not have a closing tag.
++VOID_ELEMENTS = {
++    'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
++    'meta', 'param', 'source', 'track', 'wbr'
++}
++
+ 
+ class _HTMLParser(htmlparser.HTMLParser):
+     """Handle special start and end tags."""
+@@ -146,6 +152,7 @@ class HTMLExtractor(htmlparser.HTMLParser):
+         self.inraw = False
+         self.intail = False
+         self.stack: list[str] = []  # When `inraw==True`, stack contains a list of tags
++        self.inline_stack: list[str] = []  # Open inline (non-raw) HTML tags
+         self._cache: list[str] = []
+         self.cleandoc: list[str] = []
+         self.lineno_start_cache = [0]
+@@ -193,6 +200,18 @@ class HTMLExtractor(htmlparser.HTMLParser):
+         # Confirm up to first 3 chars are whitespace
+         return self.rawdata[self.line_offset:self.line_offset + self.offset].strip() == ''
+ 
++    def _push_inline_tag(self, tag: str) -> None:
++        """Track an open inline (non-raw) HTML tag."""
++        if tag not in VOID_ELEMENTS:
++            self.inline_stack.append(tag)
++
++    def _pop_inline_tag(self, tag: str) -> None:
++        """Remove an inline HTML tag and any unclosed children from the stack."""
++        if tag in self.inline_stack:
++            while self.inline_stack:
++                if self.inline_stack.pop() == tag:
++                    break
++
+     def get_endtag_text(self, tag: str) -> str:
+         """
+         Returns the text of the end tag.
+@@ -225,6 +244,7 @@ class HTMLExtractor(htmlparser.HTMLParser):
+             self._cache.append(text)
+         else:
+             self.cleandoc.append(text)
++            self._push_inline_tag(tag)
+             if tag in self.CDATA_CONTENT_ELEMENTS:
+                 # This is presumably a standalone tag in a code span (see #1036).
+                 self.clear_cdata_mode()
+@@ -255,6 +275,7 @@ class HTMLExtractor(htmlparser.HTMLParser):
+                 self._cache = []
+         else:
+             self.cleandoc.append(text)
++            self._pop_inline_tag(tag)
+ 
+     def handle_data(self, data: str):
+         if self.intail and '\n' in data:
+@@ -297,8 +318,10 @@ class HTMLExtractor(htmlparser.HTMLParser):
+         self.handle_empty_tag('&{};'.format(name), is_block=False)
+ 
+     def handle_comment(self, data: str):
+-        # Check if the comment is unclosed, if so, we need to override position
+-        self.handle_empty_tag('<!--{}-->'.format(data), is_block=True)
++        # A comment is only a block-level element when it is not nested within
++        # inline raw HTML. Otherwise, the surrounding inline HTML would be split
++        # into separate blocks.
++        self.handle_empty_tag('<!--{}-->'.format(data), is_block=not self.inline_stack)
+ 
+     def handle_decl(self, data: str):
+         self.handle_empty_tag('<!{}>'.format(data), is_block=True)
+diff --git a/tests/test_syntax/blocks/test_html_blocks.py b/tests/test_syntax/blocks/test_html_blocks.py
+index 1f2f877..015e514 100644
+--- a/tests/test_syntax/blocks/test_html_blocks.py
++++ b/tests/test_syntax/blocks/test_html_blocks.py
+@@ -1004,6 +1004,46 @@ class TestHTMLBlocks(TestCase):
+             )
+         )
+ 
++    def test_comment_in_inline_html_preserves_block(self):
++        self.assertMarkdownRenders(
++            self.dedent(
++                """
++                <picture>
++                  <!-- TODO: comment -->
++                  <source media="(prefers-color-scheme: dark)" srcset="example.svg">
++                  <img alt="Example" src="example.svg">
++                </picture>
++                """
++            ),
++            self.dedent(
++                """
++                <p><picture>
++                  <!-- TODO: comment -->
++                  <source media="(prefers-color-scheme: dark)" srcset="example.svg">
++                  <img alt="Example" src="example.svg">
++                </picture></p>
++                """
++            )
++        )
++
++    def test_comment_in_inline_span_preserves_block(self):
++        self.assertMarkdownRenders(
++            self.dedent(
++                """
++                <span>
++                <!-- *foo* -->
++                </span>
++                """
++            ),
++            self.dedent(
++                """
++                <p><span>
++                <!-- *foo* -->
++                </span></p>
++                """
++            )
++        )
++
+     def test_comment_in_code_block(self):
+         self.assertMarkdownRenders(
+             '    <!-- *foo* -->',

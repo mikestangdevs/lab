@@ -1,0 +1,18 @@
+{
+ "task": "pydsettings-1006",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T19:04:00-06:00",
+ "wall_s": 203.1,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 5 files changed, 93 insertions(+), 17 deletions(-)"
+ ],
+ "rc": 0,
+ "f2p_total": 42,
+ "f2p_failed": [],
+ "p2p_total": 355,
+ "p2p_failed": [],
+ "passed": true
+}

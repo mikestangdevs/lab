@@ -1,0 +1,37 @@
+name:
+  /tmp/pytest-of-unknown/pytest-0/test_fixture_named_request0/test_fixture_named_request.py:8
+=========================== short test summary info ============================
+ERROR test_fixture_named_request.py - Failed: 'request' is a reserved word fo...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.07s ===============================
+=============================== warnings summary ===============================
+testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_deprecated_nodeid_fixture
+  /tmp/pytest-of-unknown/pytest-0/test_show_fixtures_deprecated_nodeid_fixture0/conftest.py:4: PytestRemovedIn10Warning: Passing nodeid to _register_fixture is deprecated. Pass node instead for fixture scoping.
+    session._fixturemanager._register_fixture(
+
+testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_deprecated_nodeid_fixture
+  /work/src/_pytest/fixtures.py:2094: PytestRemovedIn10Warning: Passing baseid to FixtureDef is deprecated. Pass node instead for fixture scoping.
+    fixture_def = FixtureDef(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED testing/python/show_fixtures_per_test.py::test_fixtures_in_module - Fa...
+FAILED testing/python/show_fixtures_per_test.py::test_fixtures_in_conftest - ...
+FAILED testing/python/show_fixtures_per_test.py::test_should_show_fixtures_used_by_test
+FAILED testing/python/show_fixtures_per_test.py::test_verbose_include_private_fixtures_and_loc
+FAILED testing/python/show_fixtures_per_test.py::test_multiline_docstring_in_module
+FAILED testing/python/show_fixtures_per_test.py::test_verbose_include_multiline_docstring
+FAILED testing/python/show_fixtures_per_test.py::test_should_show_parametrized_fixtures_used_by_test
+FAILED testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_testmodule
+FAILED testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_trimmed_doc
+FAILED testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_indented_doc
+FAILED testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_indented_doc_first_line_unindented
+FAILED testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_indented_in_class
+FAILED testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_different_files
+FAILED testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_with_same_name
+FAILED testing/python/fixtures.py::TestParameterizedSubRequest::test_call_from_fixture
+FAILED testing/python/fixtures.py::TestParameterizedSubRequest::test_call_from_test
+FAILED testing/python/fixtures.py::TestParameterizedSubRequest::test_external_fixture
+FAILED testing/python/fixtures.py::TestParameterizedSubRequest::test_non_relative_path
+FAILED testing/python/fixtures.py::test_fixture_named_request - Failed: nomat...
+19 failed, 233 passed, 3 xfailed, 2 warnings in 6.06s

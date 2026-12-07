@@ -1,0 +1,29 @@
+{
+ "task": "markdown-1696",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T18:44:45-06:00",
+ "wall_s": 258.2,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 2 files changed, 27 insertions(+), 1 deletion(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 11,
+ "f2p_failed": [
+  "tests.test_syntax.inline.test_emphasis.TestEmphasis::test_advanced_nesting",
+  "tests.test_syntax.inline.test_emphasis.TestEmphasisRuleOfThree::test_ambiguous_closer_pairs_with_partially_consumed_opener",
+  "tests.test_syntax.inline.test_emphasis.TestEmphasisRuleOfThree::test_ambiguous_closer_rejected_by_original_run_length",
+  "tests.test_syntax.inline.test_emphasis.TestEmphasisRuleOfThree::test_ambiguous_closer_skips_rejected_opener",
+  "tests.test_syntax.inline.test_emphasis.TestEmphasisRuleOfThree::test_ambiguous_closer_skips_rejected_opener_asterisk",
+  "tests.test_syntax.inline.test_emphasis.TestEmphasisRuleOfThree::test_attribute_list_like_content",
+  "tests.test_syntax.inline.test_emphasis.TestEmphasisRuleOfThree::test_remainder_classified_by_original_context",
+  "tests.test_syntax.inline.test_emphasis.TestEmphasisRuleOfThree::test_remainder_classified_by_original_context_three",
+  "tests.test_syntax.inline.test_emphasis.TestEmphasisRuleOfThree::test_rule_of_3_skipped_opener_removed",
+  "tests.test_syntax.inline.test_emphasis.TestEmphasisRuleOfThree::test_unused_tokens_in_returned_element_tail"
+ ],
+ "p2p_total": 125,
+ "p2p_failed": [],
+ "passed": false
+}

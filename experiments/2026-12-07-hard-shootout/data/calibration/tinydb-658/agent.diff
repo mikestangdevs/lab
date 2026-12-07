@@ -1,0 +1,61 @@
+diff --git a/.coverage b/.coverage
+new file mode 100644
+index 0000000..fb97e99
+Binary files /dev/null and b/.coverage differ
+diff --git a/tests/test_tinydb.py b/tests/test_tinydb.py
+index d6cd779..3edab03 100644
+--- a/tests/test_tinydb.py
++++ b/tests/test_tinydb.py
+@@ -122,6 +122,31 @@ def test_insert_multiple_with_doc_ids(db: TinyDB):
+         db.insert_multiple([Document({'int': 1, 'char': 'a'}, 12)])
+ 
+ 
++def test_insert_multiple_failure_resets_next_id(db: TinyDB):
++    db.drop_tables()
++
++    def generator():
++        yield {'a': 1}
++        yield {'a': 2}
++        raise ValueError('boom')
++
++    with pytest.raises(ValueError):
++        db.insert_multiple(generator())
++
++    assert db.all() == []
++    assert db.insert({'z': 0}) == 1
++
++
++def test_insert_multiple_duplicate_doc_id_resets_next_id(db: TinyDB):
++    db.drop_tables()
++
++    with pytest.raises(ValueError):
++        db.insert_multiple([{'a': 1}, Document({'a': 2}, doc_id=1)])
++
++    assert db.all() == []
++    assert db.insert({'z': 0}) == 1
++
++
+ def test_insert_multiple_mixed_document_and_dict(db: TinyDB):
+     db.drop_tables()
+ 
+diff --git a/tinydb/table.py b/tinydb/table.py
+index d4e1214..689f77e 100644
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -876,8 +876,14 @@ class Table:
+             for doc_id, doc in raw_table.items()
+         }
+ 
+-        # Perform the table update operation
+-        updater(table)
++        # Perform the table update operation. If it fails, roll back the
++        # document ID counter as well, since no documents were written.
++        next_id = self._next_id
++        try:
++            updater(table)
++        except Exception:
++            self._next_id = next_id
++            raise
+ 
+         # Convert the document IDs back to strings.
+         # This is required as some storages (most notably the JSON file format)

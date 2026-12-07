@@ -1,0 +1,47 @@
+dialect),
+                    "SELECT INTERVAL '1 day ago' AS delta",
+                )
+E               AssertionError: "SELECT INTERVAL '-1' DAY AS delta" != "SELECT INTERVAL '1 day ago' AS delta"
+E               - SELECT INTERVAL '-1' DAY AS delta
+E               ?                  -  ----
+E               + SELECT INTERVAL '1 day ago' AS delta
+E               ?                   ++++++++
+
+tests/test_parser.py:1254: AssertionError
+_____________ TestParser.test_parse_intervals (dialect='postgres') _____________
+
+self = <tests.test_parser.TestParser testMethod=test_parse_intervals>
+
+    def test_parse_intervals(self):
+        ast = parse_one(
+            "SELECT a FROM tbl WHERE a <= DATE '1998-12-01' - INTERVAL '71 days' GROUP BY b"
+        )
+    
+        self.assertEqual(ast.find(exp.Interval).this.sql(), "'71'")
+        self.assertEqual(ast.find(exp.Interval).unit.assert_is(exp.Var).sql(), "DAYS")
+    
+        for dialect in ("duckdb", "postgres"):
+            with self.subTest(dialect=dialect):
+>               self.assertEqual(
+                    parse_one("SELECT INTERVAL '1 day ago' delta", read=dialect).sql(dialect),
+                    "SELECT INTERVAL '1 day ago' AS delta",
+                )
+E               AssertionError: "SELECT INTERVAL '-1 DAY' AS delta" != "SELECT INTERVAL '1 day ago' AS delta"
+E               - SELECT INTERVAL '-1 DAY' AS delta
+E               ?                  -  ^^^
+E               + SELECT INTERVAL '1 day ago' AS delta
+E               ?                    ^^^^^^^
+
+tests/test_parser.py:1254: AssertionError
+=========================== short test summary info ============================
+SUBFAILED[SELECT DATE '2024-01-01' + INTERVAL '1 day' AS value] tests/dialects/test_postgres.py::TestPostgres::test_date_interval_timestamp
+SUBFAILED[SELECT INTERVAL '1 day' + DATE '2024-01-01' AS value] tests/dialects/test_postgres.py::TestPostgres::test_date_interval_timestamp
+SUBFAILED[SELECT DATE '2024-01-02' - INTERVAL '1 day' AS value] tests/dialects/test_postgres.py::TestPostgres::test_date_interval_timestamp
+SUBFAILED[SELECT DATE '2024-01-01' + INTERVAL '1 hour' AS value] tests/dialects/test_postgres.py::TestPostgres::test_date_interval_timestamp
+SUBFAILED[SELECT INTERVAL '1 hour' + (DATE '2024-01-01' + INTERVAL '1 day') AS value] tests/dialects/test_postgres.py::TestPostgres::test_date_interval_timestamp
+SUBFAILED[SELECT DATE '2024-01-10' + INTERVAL '- 1 day' -> mysql] (literal='- 1 day') tests/dialects/test_postgres.py::TestPostgres::test_single_unit_interval
+SUBFAILED[SELECT DATE '2024-01-10' + INTERVAL 'P1M' AS delta -> mysql] (literal='P1M') tests/dialects/test_postgres.py::TestPostgres::test_single_unit_iso_interval
+FAILED tests/dialects/test_postgres.py::TestPostgres::test_single_unit_iso_interval
+SUBFAILED(dialect='duckdb') tests/test_parser.py::TestParser::test_parse_intervals
+SUBFAILED(dialect='postgres') tests/test_parser.py::TestParser::test_parse_intervals
+10 failed, 221 passed, 2238 subtests passed in 18.85s

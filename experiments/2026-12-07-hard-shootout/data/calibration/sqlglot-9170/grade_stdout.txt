@@ -1,0 +1,37 @@
+
+>               self.assertEqual(scope.columns, [exp.column("b"), exp.column("b")])
+E               AssertionError: Lists differ: [Colu[82 chars]oted=False)), Column(
+E                 this=Identifier(this=b, quoted=False))] != [Colu[82 chars]oted=False))]
+E               
+E               First list contains 1 additional elements.
+E               First extra element 2:
+E               Column(
+E                 this=Identifier(this=b, quoted=False))
+E               
+E                 [Column(
+E                   this=Identifier(this=b, quoted=False)),
+E                  Column(
+E               -   this=Identifier(this=b, quoted=False)),
+E               -  Column(
+E                   this=Identifier(this=b, quoted=False))]
+
+tests/test_optimizer.py:3296: AssertionError
+=========================== short test summary info ============================
+SUBFAILED[EXCLUDE only affects its own star] tests/test_optimizer.py::TestOptimizer::test_qualify_columns
+SUBFAILED[RENAME only affects its own star] tests/test_optimizer.py::TestOptimizer::test_qualify_columns
+SUBFAILED[REPLACE only affects its own star] tests/test_optimizer.py::TestOptimizer::test_qualify_columns
+SUBFAILED[REPLACE only affects its own qualified star] tests/test_optimizer.py::TestOptimizer::test_qualify_columns
+SUBFAILED(source='x', name='mixedCase', replace=False) tests/test_optimizer.py::TestOptimizer::test_qualify_star_rename_quoted
+SUBFAILED(source='x', name='mixedCase', replace=True) tests/test_optimizer.py::TestOptimizer::test_qualify_star_rename_quoted
+SUBFAILED(source='x', name='B', replace=False) tests/test_optimizer.py::TestOptimizer::test_qualify_star_rename_quoted
+SUBFAILED(source='x', name='B', replace=True) tests/test_optimizer.py::TestOptimizer::test_qualify_star_rename_quoted
+SUBFAILED(source='x FULL JOIN y USING (b)', name='mixedCase', replace=False) tests/test_optimizer.py::TestOptimizer::test_qualify_star_rename_quoted
+SUBFAILED(source='x FULL JOIN y USING (b)', name='mixedCase', replace=True) tests/test_optimizer.py::TestOptimizer::test_qualify_star_rename_quoted
+SUBFAILED(source='x FULL JOIN y USING (b)', name='B', replace=False) tests/test_optimizer.py::TestOptimizer::test_qualify_star_rename_quoted
+SUBFAILED(source='x FULL JOIN y USING (b)', name='B', replace=True) tests/test_optimizer.py::TestOptimizer::test_qualify_star_rename_quoted
+SUBFAILED(sql='SELECT * RENAME(b AS new_b) FROM x FULL JOIN y USING (b)') tests/test_optimizer.py::TestOptimizer::test_qualify_star_rename_unexpanded
+SUBFAILED(sql='SELECT * RENAME(b AS new_b) FROM (SELECT a, a, b FROM x) AS x FULL JOIN y USING (b)') tests/test_optimizer.py::TestOptimizer::test_qualify_star_rename_unexpanded
+FAILED tests/test_optimizer.py::TestOptimizer::test_qualify_star_replace_rename_unexpanded
+SUBFAILED(star='*') tests/test_optimizer.py::TestOptimizer::test_scope_star_rename
+SUBFAILED(star='x.*') tests/test_optimizer.py::TestOptimizer::test_scope_star_rename
+17 failed, 163 passed, 6019 subtests passed in 24.74s

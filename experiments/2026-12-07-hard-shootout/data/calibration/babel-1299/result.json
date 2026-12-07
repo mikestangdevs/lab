@@ -1,0 +1,23 @@
+{
+ "task": "babel-1299",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T19:00:18-06:00",
+ "wall_s": 140.6,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 2 files changed, 23 insertions(+), 1 deletion(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 5,
+ "f2p_failed": [
+  "tests.test_localedata::test_load_inheritance",
+  "tests.test_localedata::test_manual_locale_data_writes",
+  "tests.test_localedata::test_no_cross_locale_contamination[False]",
+  "tests.test_localedata::test_no_cross_locale_contamination[True]"
+ ],
+ "p2p_total": 2461,
+ "p2p_failed": [],
+ "passed": false
+}

@@ -1,0 +1,54 @@
+options["langPrefix"] = ""
+        text = md.render(input)
+        if text.rstrip() != expected.rstrip():
+            print(text)
+>       assert text.rstrip() == expected.rstrip()
+E       AssertionError: assert '<p><code> \xa0 </code></p>' == '<p><code>\xa0</code></p>'
+E         
+E         - <p><code> </code></p>
+E         + <p><code>   </code></p>
+E         ?          + +
+
+tests/test_port/test_fixtures.py:88: AssertionError
+----------------------------- Captured stdout call -----------------------------
+<p><code>   </code></p>
+
+____ test_backtick_closer_must_end_within_pos_max[closer-measured-in-full] _____
+
+src = '``a``` ``', pos_max = 5
+
+    @pytest.mark.parametrize(
+        ("src", "pos_max"),
+        [
+            # the closer run starts inside the parse range but ends beyond posMax
+            pytest.param("``a``", 4, id="closer-straddles-posMax"),
+            # a run straddling posMax is measured in full, not up to posMax,
+            # so its in-range part cannot pass for a closer of the opener's length
+            # (the trailing run keeps a same-length closer in the backticks cache)
+            pytest.param("``a``` ``", 5, id="closer-measured-in-full"),
+        ],
+    )
+    def test_backtick_closer_must_end_within_pos_max(src, pos_max):
+        """A code span closer must lie entirely within the current parse range
+        (as in markdown-it 15.0.3), so a nested parse or lookahead bounded by
+        posMax cannot take a closer from beyond it.
+        Core rules never set posMax inside a backtick run, so this drives the rule
+        directly."""
+        tokens: list[Token] = []
+        state = StateInline(src, MarkdownIt("commonmark"), {}, tokens)
+        state.posMax = pos_max
+        assert backtick(state, False)
+>       assert tokens == []
+E       AssertionError: assert [Token(type='...hidden=False)] == []
+E         
+E         Left contains one more item: Token(type='code_inline', tag='code', nesting=0, attrs={}, map=None, level=0, children=None, content='a', markup='``', info='', meta={}, block=False, hidden=False)
+E         Use -v to get more diff
+
+tests/test_port/test_misc.py:121: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_port/test_fixtures.py::test_commonmark_extras[790-A longer backtick run outside a link label must not close a shorter opener.-[`](``)\n-<p><a href="%60%60">`</a></p>\n]
+FAILED tests/test_port/test_fixtures.py::test_commonmark_extras[797-A code span opener inside a valid link label must not pair with a longer run outside the link.-[`a](/x)``b\n-<p><a href="/x">`a</a>``b</p>\n]
+FAILED tests/test_port/test_fixtures.py::test_commonmark_extras[818-title66-` \t `\n-<p><code>\t</code></p>\n]
+FAILED tests/test_port/test_fixtures.py::test_commonmark_extras[825-title67-` \xa0 `\n-<p><code>\xa0</code></p>\n]
+FAILED tests/test_port/test_misc.py::test_backtick_closer_must_end_within_pos_max[closer-measured-in-full]
+5 failed, 322 passed, 31 skipped in 0.23s

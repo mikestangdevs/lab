@@ -1,0 +1,18 @@
+{
+ "task": "tenacity-653",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T18:51:02-06:00",
+ "wall_s": 188.4,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 5 files changed, 89 insertions(+), 8 deletions(-)"
+ ],
+ "rc": 0,
+ "f2p_total": 2,
+ "f2p_failed": [],
+ "p2p_total": 154,
+ "p2p_failed": [],
+ "passed": true
+}

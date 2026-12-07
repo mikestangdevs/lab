@@ -1,0 +1,41 @@
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:77: in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+E   AssertionError: '<p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em>h***</p>' != '<p><em><strong>a</strong>b</em>cd<em>e**f</em>g<em>h</em>**</p>'
+E   - <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em>h***</p>
+E   ?                                       ^^^^^^^^ ---------      ^
+E   + <p><em><strong>a</strong>b</em>cd<em>e**f</em>g<em>h</em>**</p>
+E   ?                                       ^^      +++++ ^^^^^
+_____ TestEmphasisRuleOfThree.test_unused_tokens_in_returned_element_tail ______
+
+self = <tests.test_syntax.inline.test_emphasis.TestEmphasisRuleOfThree testMethod=test_unused_tokens_in_returned_element_tail>
+
+    def test_unused_tokens_in_returned_element_tail(self):
+        """Test tokens inside an element's tail are not processed against regions cached for the parent text."""
+    
+>       self.assertMarkdownRenders(
+            '__*)a.* *ab_a_ _)_(*',
+            '<p>_<em><em>)a.</em> *ab_a</em> <em>)</em>(*</p>'
+        )
+
+tests/test_syntax/inline/test_emphasis.py:934: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:77: in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+E   AssertionError: '<p>_<em><em>)a.</em> <em>a</em>_a</em> <em>)</em>(*</p>' != '<p>_<em><em>)a.</em> *ab_a</em> <em>)</em>(*</p>'
+E   - <p>_<em><em>)a.</em> <em>a</em>_a</em> <em>)</em>(*</p>
+E   ?                      ^^^^ ^^^^^
+E   + <p>_<em><em>)a.</em> *ab_a</em> <em>)</em>(*</p>
+E   ?                      ^ ^
+=========================== short test summary info ============================
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_ambiguous_closer_pairs_with_partially_consumed_opener
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_ambiguous_closer_rejected_by_original_run_length
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_ambiguous_closer_skips_rejected_opener
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_ambiguous_closer_skips_rejected_opener_asterisk
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_attribute_list_like_content
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_remainder_classified_by_original_context
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_remainder_classified_by_original_context_three
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_rule_of_3_skipped_opener_removed
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasisRuleOfThree::test_unused_tokens_in_returned_element_tail
+10 failed, 126 passed, 16 subtests passed in 0.13s

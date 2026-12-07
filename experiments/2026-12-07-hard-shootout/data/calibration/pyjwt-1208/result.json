@@ -1,0 +1,24 @@
+{
+ "task": "pyjwt-1208",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T18:51:01-06:00",
+ "wall_s": 169.4,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 2 files changed, 29 insertions(+), 2 deletions(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 9,
+ "f2p_failed": [
+  "tests.test_api_jwk.TestPyJWKSet::test_jwk_with_invalid_component_type_raises_invalid_key_error",
+  "tests.test_api_jwk.TestPyJWKSet::test_keyset_of_only_non_object_members_raises_set_error",
+  "tests.test_api_jwk.TestPyJWKSet::test_keyset_skips_members_that_are_not_objects",
+  "tests.test_api_jwk.TestPyJWKSet::test_keyset_skips_members_with_invalid_component_types",
+  "tests.test_jwks_client.TestPyJWKClient::test_cache_put_rejects_a_value_that_is_not_a_jwk_set"
+ ],
+ "p2p_total": 61,
+ "p2p_failed": [],
+ "passed": false
+}

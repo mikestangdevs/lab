@@ -7,3 +7,6 @@ __pycache__/
 RUNNING
 *.log
 runs/
+v2work/
+tools/
+__pycache__/

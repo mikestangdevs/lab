@@ -1,0 +1,5 @@
+{
+  "body": "When a star with `REPLACE` or `RENAME` is expanded over a `JOIN ... USING`, the modifier is dropped for the USING column.\n\n```python\nfrom sqlglot.optimizer import optimize\n\nschema = {\"x\": {\"a\": \"int\", \"b\": \"int\"}, \"y\": {\"b\": \"int\", \"c\": \"int\"}}\n\noptimize(\"SELECT * REPLACE (b * 2 AS b) FROM x JOIN y USING (b)\", schema=schema, dialect=\"duckdb\").sql(\"duckdb\")\n# SELECT \"x\".\"a\" AS \"a\", COALESCE(\"x\".\"b\", \"y\".\"b\") AS \"b\", \"y\".\"c\" AS \"c\" FROM ...\n\noptimize(\"SELECT * RENAME (b AS new_b) FROM x FULL JOIN y USING (b)\", schema=schema, dialect=\"duckdb\").sql(\"duckdb\")\n# SELECT \"x\".\"a\" AS \"a\", COALESCE(\"x\".\"b\", \"y\".\"b\") AS \"b\", \"y\".\"c\" AS \"c\" FROM ...\n```\n\nWith `x = (1, 10)` and `y = (10, 100)`, DuckDB returns `b = 20` for the first query, but the optimized one returns `b = 10`. For the second, the column should be called `new_b` but comes out as `b`.\n\nVersion: main (30.32.0)\n",
+  "title": "qualify_columns: star REPLACE / RENAME is dropped for a JOIN ... USING column",
+  "url": "https://github.com/tobymao/sqlglot/issues/9169"
+}

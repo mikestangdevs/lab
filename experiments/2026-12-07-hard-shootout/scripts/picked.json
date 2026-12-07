@@ -1,0 +1,468 @@
+[
+ {
+  "repo": "tobymao/sqlglot",
+  "stars": 9846,
+  "pr": 9436,
+  "url": "https://github.com/tobymao/sqlglot/pull/9436",
+  "title": "fix(duckdb,postgres): parse 'ago' modifier in INTERVAL strings",
+  "merged": "2026-12-03T13:48:25Z",
+  "merge_sha": "976ddf9a80b83d3dfeb9b88b875e44f8d1f6c075",
+  "issues": [
+   "https://github.com/tobymao/sqlglot/issues/9429"
+  ],
+  "issue_titles": [
+   "INTERVAL '1 day ago' loses \"ago\" and becomes a positive interval"
+  ],
+  "labels": [],
+  "n_src": 3,
+  "src_lines": 42,
+  "n_test": 2,
+  "files_total": 6,
+  "src": [
+   "sqlglot/expressions/builders.py",
+   "sqlglot/parser.py",
+   "sqlglot/parsers/postgres.py"
+  ],
+  "tests": [
+   "tests/dialects/test_postgres.py",
+   "tests/test_parser.py"
+  ]
+ },
+ {
+  "repo": "tobymao/sqlglot",
+  "stars": 9846,
+  "pr": 9170,
+  "url": "https://github.com/tobymao/sqlglot/pull/9170",
+  "title": "fix(optimizer): apply star REPLACE / RENAME to USING join columns [CLAUDE]",
+  "merged": "2026-11-17T11:52:29Z",
+  "merge_sha": "88972576a2d84ccdd9dcff25279a016d4e08071c",
+  "issues": [
+   "https://github.com/tobymao/sqlglot/issues/9169"
+  ],
+  "issue_titles": [
+   "qualify_columns: star REPLACE / RENAME is dropped for a JOIN ... USING column"
+  ],
+  "labels": [],
+  "n_src": 2,
+  "src_lines": 30,
+  "n_test": 1,
+  "files_total": 4,
+  "src": [
+   "sqlglot/optimizer/qualify_columns.py",
+   "sqlglot/optimizer/scope.py"
+  ],
+  "tests": [
+   "tests/test_optimizer.py"
+  ]
+ },
+ {
+  "repo": "python-poetry/tomlkit",
+  "stars": 873,
+  "pr": 717,
+  "url": "https://github.com/python-poetry/tomlkit/pull/717",
+  "title": "fix: support out-of-order table header after dotted keys (#632)",
+  "merged": "2026-11-24T06:59:36Z",
+  "merge_sha": "f91f20ca955cb526b154cc58fb937c4be68a2bc1",
+  "issues": [
+   "https://github.com/python-poetry/tomlkit/issues/632"
+  ],
+  "issue_titles": [
+   "tomlkit 0.15.1 fails on out-of-order table header"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 33,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "tomlkit/container.py"
+  ],
+  "tests": [
+   "tests/test_toml_document.py"
+  ]
+ },
+ {
+  "repo": "python-poetry/tomlkit",
+  "stars": 873,
+  "pr": 716,
+  "url": "https://github.com/python-poetry/tomlkit/pull/716",
+  "title": "fix: implement __deepcopy__ on Container and Table to avoid RecursionError (#714)",
+  "merged": "2026-11-22T12:26:19Z",
+  "merge_sha": "1c551e5d2e7d9adb6918c71ba7533e9faf5c51a3",
+  "issues": [
+   "https://github.com/python-poetry/tomlkit/issues/714"
+  ],
+  "issue_titles": [
+   "RecursionError from `parse()` on a valid document whose dotted key is within the nesting limit"
+  ],
+  "labels": [],
+  "n_src": 3,
+  "src_lines": 55,
+  "n_test": 1,
+  "files_total": 4,
+  "src": [
+   "tomlkit/container.py",
+   "tomlkit/items.py",
+   "tomlkit/parser.py"
+  ],
+  "tests": [
+   "tests/test_api.py"
+  ]
+ },
+ {
+  "repo": "networkx/networkx",
+  "stars": 17446,
+  "pr": 8881,
+  "url": "https://github.com/networkx/networkx/pull/8881",
+  "title": "BUG: Group betweenness skips adjustments if any sigma is zero",
+  "merged": "2026-08-30T01:49:18Z",
+  "merge_sha": "c279073cc33dab38777e701370210d0a7a98849a",
+  "issues": [
+   "https://github.com/networkx/networkx/issues/8827"
+  ],
+  "issue_titles": [
+   "group_betweenness_centrality is inaccurate for groups of 3+ nodes, even on connected graphs"
+  ],
+  "labels": [
+   "type: Bug fix",
+   "Question"
+  ],
+  "n_src": 1,
+  "src_lines": 64,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "networkx/algorithms/centrality/group.py"
+  ],
+  "tests": [
+   "networkx/algorithms/centrality/tests/test_group.py"
+  ]
+ },
+ {
+  "repo": "executablebooks/markdown-it-py",
+  "stars": 1412,
+  "pr": 439,
+  "url": "https://github.com/executablebooks/markdown-it-py/pull/439",
+  "title": "\ud83d\udc1b FIX: Preserve code spans after unclosed labels (#438)",
+  "merged": "2026-11-09T22:48:44Z",
+  "merge_sha": "f5af61fc11ca1c8f8601f2cc8df3cb2955a45f6d",
+  "issues": [
+   "https://github.com/executablebooks/markdown-it-py/issues/438"
+  ],
+  "issue_titles": [
+   "An unclosed link or image label makes a later code span render as literal text (upstream markdown-it#1201, fixed in markdown-it 15.0.1)"
+  ],
+  "labels": [],
+  "n_src": 2,
+  "src_lines": 112,
+  "n_test": 1,
+  "files_total": 4,
+  "src": [
+   "markdown_it/rules_inline/backticks.py",
+   "markdown_it/rules_inline/state_inline.py"
+  ],
+  "tests": [
+   "tests/test_port/test_misc.py"
+  ]
+ },
+ {
+  "repo": "python-babel/babel",
+  "stars": 1473,
+  "pr": 1299,
+  "url": "https://github.com/python-babel/babel/pull/1299",
+  "title": "Memoize resolved locale data per instance, share LocaleDataDicts",
+  "merged": "2026-07-30T10:28:28Z",
+  "merge_sha": "dd3c275f95548739edeca2cd02d42286c73c371a",
+  "issues": [
+   "https://github.com/python-babel/babel/issues/1234"
+  ],
+  "issue_titles": [
+   "Hebrew Locale Corrupts Subsequent Locale Formatting"
+  ],
+  "labels": [
+   "bug",
+   "enhancement",
+   "area/CLDR",
+   "bug"
+  ],
+  "n_src": 2,
+  "src_lines": 43,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "babel/core.py",
+   "babel/localedata.py"
+  ],
+  "tests": [
+   "tests/test_localedata.py"
+  ]
+ },
+ {
+  "repo": "psf/black",
+  "stars": 42263,
+  "pr": 5533,
+  "url": "https://github.com/psf/black/pull/5533",
+  "title": "Fix lambda turned into a tuple by a comment in its default",
+  "merged": "2026-10-22T17:01:41Z",
+  "merge_sha": "4b23648387b5c41b7963837d5c60690fbc9b8002",
+  "issues": [
+   "https://github.com/psf/black/issues/5536"
+  ],
+  "issue_titles": [
+   "Lambda becomes a tuple when its default has a standalone comment"
+  ],
+  "labels": [],
+  "n_src": 3,
+  "src_lines": 42,
+  "n_test": 2,
+  "files_total": 6,
+  "src": [
+   "src/black/linegen.py",
+   "src/black/lines.py",
+   "src/black/nodes.py"
+  ],
+  "tests": [
+   "tests/data/cases/comments_in_lambda_default.py",
+   "tests/data/cases/skip_magic_trailing_comma.py"
+  ]
+ },
+ {
+  "repo": "psf/black",
+  "stars": 42263,
+  "pr": 5455,
+  "url": "https://github.com/psf/black/pull/5455",
+  "title": "Fix unnecessary line breaks for expressions with comments under preview (#4026, #3713)",
+  "merged": "2026-10-05T04:23:45Z",
+  "merge_sha": "d9d091de04dd5872a308c8a60ca03b093c500e14",
+  "issues": [
+   "https://github.com/psf/black/issues/3713",
+   "https://github.com/psf/black/issues/4026"
+  ],
+  "issue_titles": [
+   "A comment before a multiplication line inside a func call makes the line unnecessarily explode",
+   "Single line with binary operator in commented list causes additional line breaks"
+  ],
+  "labels": [
+   "T: bug",
+   "T: bug",
+   "F: linebreak"
+  ],
+  "n_src": 3,
+  "src_lines": 24,
+  "n_test": 1,
+  "files_total": 7,
+  "src": [
+   "src/black/linegen.py",
+   "src/black/lines.py",
+   "src/black/mode.py"
+  ],
+  "tests": [
+   "tests/data/cases/preview_keep_commented_expressions_together.py"
+  ]
+ },
+ {
+  "repo": "pytest-dev/pytest",
+  "stars": 14918,
+  "pr": 15053,
+  "url": "https://github.com/pytest-dev/pytest/pull/15053",
+  "title": "fixtures: fix lineno off-by-one in --fixtures/--fixtures-per-test and a couple of error messages",
+  "merged": "2026-09-17T12:33:37Z",
+  "merge_sha": "56a92c19d4a71152c594726efc9deb5f0e126e99",
+  "issues": [
+   "https://github.com/pytest-dev/pytest/issues/15052"
+  ],
+  "issue_titles": [
+   "fixtures: `--fixtures-per-test` has an off-by-one on item's lineno"
+  ],
+  "labels": [
+   "bot:chronographer:provided",
+   "type: bug",
+   "topic: reporting",
+   "topic: fixtures"
+  ],
+  "n_src": 2,
+  "src_lines": 36,
+  "n_test": 1,
+  "files_total": 4,
+  "src": [
+   "src/_pytest/compat.py",
+   "testing/python/fixtures.py"
+  ],
+  "tests": [
+   "testing/python/show_fixtures_per_test.py"
+  ]
+ },
+ {
+  "repo": "jd/tenacity",
+  "stars": 8841,
+  "pr": 653,
+  "url": "https://github.com/jd/tenacity/pull/653",
+  "title": "Keep statistics visible when @retry is further wrapped (fixes #519)",
+  "merged": "2026-07-11T20:26:02Z",
+  "merge_sha": "4213bad9560479e71ce294b52501765068e38f80",
+  "issues": [
+   "https://github.com/jd/tenacity/issues/519"
+  ],
+  "issue_titles": [
+   "Statistics not set properly if retry fn is already wrapped"
+  ],
+  "labels": [],
+  "n_src": 2,
+  "src_lines": 25,
+  "n_test": 2,
+  "files_total": 5,
+  "src": [
+   "tenacity/__init__.py",
+   "tenacity/asyncio/__init__.py"
+  ],
+  "tests": [
+   "tests/test_asyncio.py",
+   "tests/test_tenacity.py"
+  ]
+ },
+ {
+  "repo": "Python-Markdown/markdown",
+  "stars": 4262,
+  "pr": 1696,
+  "url": "https://github.com/Python-Markdown/markdown/pull/1696",
+  "title": "Fix dropped text in emphasis handling",
+  "merged": "2026-11-09T14:16:16Z",
+  "merge_sha": "6f69248cc23651727b168b62bf0f12fd0bf2b8a0",
+  "issues": [
+   "https://github.com/Python-Markdown/markdown/issues/1694"
+  ],
+  "issue_titles": [
+   "Text lost after an unclosed *** (regression in 3.11.1)"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 157,
+  "n_test": 1,
+  "files_total": 3,
+  "src": [
+   "markdown/inlinepatterns.py"
+  ],
+  "tests": [
+   "tests/test_syntax/inline/test_emphasis.py"
+  ]
+ },
+ {
+  "repo": "Python-Markdown/markdown",
+  "stars": 4262,
+  "pr": 1648,
+  "url": "https://github.com/Python-Markdown/markdown/pull/1648",
+  "title": "Keep a comment inside raw inline HTML in the same paragraph",
+  "merged": "2026-10-08T17:03:34Z",
+  "merge_sha": "0bf535bc406c95dad66050f07c8402af03fe07d5",
+  "issues": [
+   "https://github.com/Python-Markdown/markdown/issues/1643"
+  ],
+  "issue_titles": [
+   "HTML comment inside inline raw HTML creates malformed output"
+  ],
+  "labels": [
+   "bug",
+   "core",
+   "confirmed"
+  ],
+  "n_src": 2,
+  "src_lines": 40,
+  "n_test": 1,
+  "files_total": 4,
+  "src": [
+   "markdown/extensions/md_in_html.py",
+   "markdown/htmlparser.py"
+  ],
+  "tests": [
+   "tests/test_syntax/blocks/test_html_blocks.py"
+  ]
+ },
+ {
+  "repo": "msiemens/tinydb",
+  "stars": 7586,
+  "pr": 658,
+  "url": "https://github.com/msiemens/tinydb/pull/658",
+  "title": "fix: roll back the document ID counter when a table update fails",
+  "merged": "2026-12-06T16:10:41Z",
+  "merge_sha": "74ab5f770e819570f5071f6642a7610054868536",
+  "issues": [
+   "https://github.com/msiemens/tinydb/issues/657"
+  ],
+  "issue_titles": [
+   "Failed insert_multiple rolls back documents but leaves the document ID counter advanced (skipped IDs)"
+  ],
+  "labels": [],
+  "n_src": 1,
+  "src_lines": 76,
+  "n_test": 1,
+  "files_total": 2,
+  "src": [
+   "tinydb/table.py"
+  ],
+  "tests": [
+   "tests/test_tinydb.py"
+  ]
+ },
+ {
+  "repo": "jpadilla/pyjwt",
+  "stars": 5734,
+  "pr": 1208,
+  "url": "https://github.com/jpadilla/pyjwt/pull/1208",
+  "title": "fix: return a parsed PyJWKSet from the JWK Set cache",
+  "merged": "2026-09-14T17:28:51Z",
+  "merge_sha": "384c945065ad1f1d7e5a0331c7377c7f278532f5",
+  "issues": [
+   "https://github.com/jpadilla/pyjwt/issues/914"
+  ],
+  "issue_titles": [
+   "The JWKS endpoint did not return a JSON object when keys are found in the cache"
+  ],
+  "labels": [
+   "bug",
+   "keep"
+  ],
+  "n_src": 3,
+  "src_lines": 63,
+  "n_test": 2,
+  "files_total": 6,
+  "src": [
+   "jwt/api_jwk.py",
+   "jwt/jwk_set_cache.py",
+   "jwt/jwks_client.py"
+  ],
+  "tests": [
+   "tests/test_api_jwk.py",
+   "tests/test_jwks_client.py"
+  ]
+ },
+ {
+  "repo": "pydantic/pydantic-settings",
+  "stars": 1507,
+  "pr": 1006,
+  "url": "https://github.com/pydantic/pydantic-settings/pull/1006",
+  "title": "Fix named union alias parsing in environment sources",
+  "merged": "2026-10-09T09:28:43Z",
+  "merge_sha": "732b782dc18217ccec4e052205b561dc672c25f4",
+  "issues": [
+   "https://github.com/pydantic/pydantic-settings/issues/1005"
+  ],
+  "issue_titles": [
+   "Named union aliases do not preserve inline union environment parsing"
+  ],
+  "labels": [],
+  "n_src": 4,
+  "src_lines": 55,
+  "n_test": 2,
+  "files_total": 6,
+  "src": [
+   "pydantic_settings/sources/base.py",
+   "pydantic_settings/sources/providers/dotenv.py",
+   "pydantic_settings/sources/providers/env.py",
+   "pydantic_settings/sources/utils.py"
+  ],
+  "tests": [
+   "tests/test_settings.py",
+   "tests/test_utils.py"
+  ]
+ }
+]

@@ -1,0 +1,7 @@
+# Per-run Hermes config (copied into a fresh tmpfs HERMES_HOME). Never the user's ~/.hermes.
+model:
+  default: "DeepSeek-V4.1-Flash-1017"
+  provider: "custom"
+  base_url: "http://labv2-egress:8000/v1"
+agent:
+  max_turns: 100

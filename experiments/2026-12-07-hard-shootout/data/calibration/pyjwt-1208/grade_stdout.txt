@@ -1,0 +1,65 @@
+urn value.encode("utf-8")
+        elif isinstance(value, bytes):
+            return value
+        else:
+>           raise TypeError("Expected a string value")
+E           TypeError: Expected a string value
+
+jwt/utils.py:22: TypeError
+__ TestPyJWKSet.test_jwk_with_invalid_component_type_raises_invalid_key_error __
+
+self = <tests.test_api_jwk.TestPyJWKSet object at 0xf9f669ae6ae0>
+
+    @crypto_required
+    def test_jwk_with_invalid_component_type_raises_invalid_key_error(self) -> None:
+        with pytest.raises(InvalidKeyError):
+>           PyJWK({"kty": "RSA", "alg": "RS256", "n": 1, "e": "AQAB"})
+
+tests/test_api_jwk.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+jwt/api_jwk.py:83: in __init__
+    self.key = self.Algorithm.from_jwk(self._jwk_data)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jwt/algorithms.py:677: in from_jwk
+    from_base64url_uint(obj["n"]),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jwt/utils.py:53: in from_base64url_uint
+    data = base64url_decode(force_bytes(val))
+                            ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 1
+
+    def force_bytes(value: Union[bytes, str]) -> bytes:
+        if isinstance(value, str):
+            return value.encode("utf-8")
+        elif isinstance(value, bytes):
+            return value
+        else:
+>           raise TypeError("Expected a string value")
+E           TypeError: Expected a string value
+
+jwt/utils.py:22: TypeError
+_____ TestPyJWKClient.test_cache_put_rejects_a_value_that_is_not_a_jwk_set _____
+
+self = <tests.test_jwks_client.TestPyJWKClient object at 0xf9f66976ea50>
+
+    def test_cache_put_rejects_a_value_that_is_not_a_jwk_set(self) -> None:
+        cache = JWKSetCache(300)
+    
+>       with pytest.raises(PyJWKSetError, match="Invalid JWK Set value"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'jwt.exceptions.PyJWKSetError'>
+
+tests/test_jwks_client.py:419: Failed
+--------------------- generated xml file: /work/_junit.xml ---------------------
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_api_jwk.py:214: Requires cryptography library not installed
+SKIPPED [1] tests/test_api_jwk.py:220: Requires cryptography library not installed
+SKIPPED [1] tests/test_api_jwk.py:388: Requires cryptography library not installed
+FAILED tests/test_api_jwk.py::TestPyJWKSet::test_keyset_skips_members_that_are_not_objects
+FAILED tests/test_api_jwk.py::TestPyJWKSet::test_keyset_of_only_non_object_members_raises_set_error
+FAILED tests/test_api_jwk.py::TestPyJWKSet::test_keyset_skips_members_with_invalid_component_types
+FAILED tests/test_api_jwk.py::TestPyJWKSet::test_jwk_with_invalid_component_type_raises_invalid_key_error
+FAILED tests/test_jwks_client.py::TestPyJWKClient::test_cache_put_rejects_a_value_that_is_not_a_jwk_set
+5 failed, 65 passed, 3 skipped in 4.86s

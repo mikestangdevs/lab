@@ -1,0 +1,91 @@
+diff --git a/tests/test_api.py b/tests/test_api.py
+index 5ee42d6..48506d9 100644
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -748,6 +748,26 @@ def test_parse_accepts_nesting_at_the_depth_limit() -> None:
+     assert parse(dotted).as_string() == dotted
+ 
+ 
++@pytest.mark.parametrize(
++    "depth",
++    [
++        Parser.MAX_NESTING_DEPTH - 8,
++        Parser.MAX_NESTING_DEPTH - 1,
++        Parser.MAX_NESTING_DEPTH,
++    ],
++)
++@pytest.mark.parametrize("in_table", [False, True])
++def test_parse_accepts_dotted_key_at_depth_limit_with_sibling(
++    depth: int, in_table: bool
++) -> None:
++    key = ".".join(["a"] * depth)
++    content = f"{key} = 1\na.b = 2\n"
++    if in_table:
++        content = f"[t]\n{content}"
++
++    assert parse(content).as_string() == content
++
++
+ @pytest.mark.parametrize(
+     "raw",
+     [
+diff --git a/tomlkit/container.py b/tomlkit/container.py
+index e95933b..d159f24 100644
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -2,6 +2,7 @@ from __future__ import annotations
+ 
+ import copy
+ import math
++import sys
+ 
+ from collections.abc import Iterator
+ from typing import TYPE_CHECKING
+@@ -17,6 +18,7 @@ from tomlkit._utils import merge_dicts
+ from tomlkit.exceptions import InvalidStringError
+ from tomlkit.exceptions import KeyAlreadyPresent
+ from tomlkit.exceptions import NonExistentKey
++from tomlkit.exceptions import ParseError
+ from tomlkit.exceptions import TOMLKitError
+ from tomlkit.items import AoT
+ from tomlkit.items import Comment
+@@ -1103,6 +1105,13 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+ 
+ 
+ class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]
++    # Deep-copying a table nested close to MAX_NESTING_DEPTH uses several Python
++    # frames per TOML level, so the default recursion limit is reached well
++    # before the parser's own nesting limit. Give validation enough headroom
++    # (and restore the caller's limit afterwards) so valid documents at the
++    # limit can still be parsed.
++    _VALIDATION_RECURSION_LIMIT = 5_000
++
+     @staticmethod
+     def validate(
+         container: Container,
+@@ -1110,6 +1119,25 @@ class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]
+         temp_container: Container | None = None,
+     ) -> Container:
+         """Validate out of order tables in the given container"""
++        old_limit = sys.getrecursionlimit()
++        new_limit = max(old_limit, OutOfOrderTableProxy._VALIDATION_RECURSION_LIMIT)
++        if new_limit != old_limit:
++            sys.setrecursionlimit(new_limit)
++
++        try:
++            return OutOfOrderTableProxy._validate(container, indices, temp_container)
++        except RecursionError as e:
++            raise ParseError(0, 0, "maximum recursion depth exceeded") from e
++        finally:
++            if new_limit != old_limit:
++                sys.setrecursionlimit(old_limit)
++
++    @staticmethod
++    def _validate(
++        container: Container,
++        indices: tuple[int, ...],
++        temp_container: Container | None = None,
++    ) -> Container:
+         # Append all items to a temp container to see if there is any error.
+         # We deep-copy each value before appending: appending a super table
+         # merges it in place into a matching one already in temp_container, and

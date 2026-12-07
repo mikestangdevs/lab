@@ -1,0 +1,25 @@
+{
+ "task": "pydsettings-1006",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T18:54:14-06:00",
+ "wall_s": 196.1,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 5 files changed, 90 insertions(+), 23 deletions(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 42,
+ "f2p_failed": [
+  "tests.test_settings::test_inline_json_strict[False-Annotated-5-5]",
+  "tests.test_settings::test_inline_json_strict[False-Annotated-[1, 2]-expected0]",
+  "tests.test_settings::test_inline_json_strict[True-Annotated-5-5]",
+  "tests.test_settings::test_inline_json_strict[True-Annotated-[1, 2]-expected0]",
+  "tests.test_settings::test_named_union_type_alias_json_validation[True-None]",
+  "tests.test_settings::test_named_union_type_alias_json_validation[True-custom_value]"
+ ],
+ "p2p_total": 355,
+ "p2p_failed": [],
+ "passed": false
+}

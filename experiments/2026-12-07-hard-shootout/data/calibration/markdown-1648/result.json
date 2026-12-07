@@ -1,0 +1,31 @@
+{
+ "task": "markdown-1648",
+ "arm": "ds-opencode",
+ "kind": "calibration (not counted)",
+ "start_ct": "2026-12-06T18:47:49-06:00",
+ "wall_s": 191.7,
+ "exit_code": 0,
+ "timed_out": false,
+ "diffstat": [
+  " 3 files changed, 68 insertions(+), 2 deletions(-)"
+ ],
+ "rc": 1,
+ "f2p_total": 6,
+ "f2p_failed": [],
+ "p2p_total": 625,
+ "p2p_failed": [
+  "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks::test_comment_after_unclosed_inline_html",
+  "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks::test_comment_after_unclosed_inline_tag_in_code_span",
+  "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks::test_comment_in_inline_html_after_blank_line",
+  "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks::test_comment_with_blank_line_in_inline_html",
+  "tests.test_syntax.extensions.test_md_in_html.TestDefaultwMdInHTML::test_comment_after_unclosed_inline_html",
+  "tests.test_syntax.extensions.test_md_in_html.TestDefaultwMdInHTML::test_comment_after_unclosed_inline_tag_in_code_span",
+  "tests.test_syntax.extensions.test_md_in_html.TestDefaultwMdInHTML::test_comment_in_inline_html_after_blank_line",
+  "tests.test_syntax.extensions.test_md_in_html.TestDefaultwMdInHTML::test_comment_with_blank_line_in_inline_html",
+  "tests.test_syntax.extensions.test_md_in_html.TestHTMLBlocks::test_comment_after_unclosed_inline_html",
+  "tests.test_syntax.extensions.test_md_in_html.TestHTMLBlocks::test_comment_after_unclosed_inline_tag_in_code_span",
+  "tests.test_syntax.extensions.test_md_in_html.TestHTMLBlocks::test_comment_in_inline_html_after_blank_line",
+  "tests.test_syntax.extensions.test_md_in_html.TestHTMLBlocks::test_comment_with_blank_line_in_inline_html"
+ ],
+ "passed": false
+}

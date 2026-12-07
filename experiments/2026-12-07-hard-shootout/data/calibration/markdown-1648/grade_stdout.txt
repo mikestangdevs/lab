@@ -1,0 +1,63 @@
+               <!--
+                multi
+    
+                line
+                -->
+                </span>
+                """
+            ),
+            self.dedent(
+                """
+                <p><span></p>
+                <!--
+                multi
+    
+                line
+                -->
+                <p></span></p>
+                """
+            )
+        )
+
+tests/test_syntax/blocks/test_html_blocks.py:875: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:77: in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+E   AssertionError: '<p><span>\n&lt;!--\nmulti</p>\n<p>line\n--&gt;\n</span></p>' != '<p><span></p>\n<!--\nmulti\n\nline\n-->\n<p></span></p>'
+E   - <p><span>
+E   + <p><span></p>
+E   ?          ++++
+E   - &lt;!--
+E   + <!--
+E   - multi</p>
+E   ?      ----
+E   + multi
+E   + 
+E   - <p>line
+E   ? ---
+E   + line
+E   - --&gt;
+E   + -->
+E   - </span></p>
+E   + <p></span></p>
+E   ? +++
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/unittest/suite.py:92
+  /usr/local/lib/python3.12/unittest/suite.py:92: PytestCollectionWarning: cannot collect test class 'TestSuite' because it has a __init__ constructor (from: tests/test_syntax/extensions/test_md_in_html.py)
+    class TestSuite(BaseTestSuite):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_comment_after_unclosed_inline_html
+FAILED tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_comment_after_unclosed_inline_tag_in_code_span
+FAILED tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_comment_in_inline_html_after_blank_line
+FAILED tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_comment_with_blank_line_in_inline_html
+FAILED tests/test_syntax/extensions/test_md_in_html.py::TestHTMLBlocks::test_comment_after_unclosed_inline_html
+FAILED tests/test_syntax/extensions/test_md_in_html.py::TestHTMLBlocks::test_comment_after_unclosed_inline_tag_in_code_span
+FAILED tests/test_syntax/extensions/test_md_in_html.py::TestHTMLBlocks::test_comment_in_inline_html_after_blank_line
+FAILED tests/test_syntax/extensions/test_md_in_html.py::TestHTMLBlocks::test_comment_with_blank_line_in_inline_html
+FAILED tests/test_syntax/extensions/test_md_in_html.py::TestDefaultwMdInHTML::test_comment_after_unclosed_inline_html
+FAILED tests/test_syntax/extensions/test_md_in_html.py::TestDefaultwMdInHTML::test_comment_after_unclosed_inline_tag_in_code_span
+FAILED tests/test_syntax/extensions/test_md_in_html.py::TestDefaultwMdInHTML::test_comment_in_inline_html_after_blank_line
+FAILED tests/test_syntax/extensions/test_md_in_html.py::TestDefaultwMdInHTML::test_comment_with_blank_line_in_inline_html
+12 failed, 619 passed, 4 skipped, 1 warning in 0.34s

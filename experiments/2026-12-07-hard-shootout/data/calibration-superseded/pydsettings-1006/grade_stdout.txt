@@ -1,0 +1,55 @@
+ce, ...], dict[str, Any]] | None = None,
+        **values: Any,
+    ) -> None:
+        sources, init_kwargs = (
+            _build_sources
+            if _build_sources is not None
+            else __pydantic_self__.__class__._settings_init_sources(
+                _case_sensitive=_case_sensitive,
+                _nested_model_default_partial_update=_nested_model_default_partial_update,
+                _env_prefix=_env_prefix,
+                _env_prefix_target=_env_prefix_target,
+                _env_file=_env_file,
+                _env_file_encoding=_env_file_encoding,
+                _env_file_depth=_env_file_depth,
+                _env_ignore_empty=_env_ignore_empty,
+                _env_nested_delimiter=_env_nested_delimiter,
+                _env_nested_max_split=_env_nested_max_split,
+                _env_parse_none_str=_env_parse_none_str,
+                _env_parse_enums=_env_parse_enums,
+                _cli_prog_name=_cli_prog_name,
+                _cli_parse_args=_cli_parse_args,
+                _cli_settings_source=_cli_settings_source,
+                _cli_parse_none_str=_cli_parse_none_str,
+                _cli_hide_none_type=_cli_hide_none_type,
+                _cli_avoid_json=_cli_avoid_json,
+                _cli_enforce_required=_cli_enforce_required,
+                _cli_use_class_docs_for_groups=_cli_use_class_docs_for_groups,
+                _cli_show_env_vars=_cli_show_env_vars,
+                _cli_exit_on_error=_cli_exit_on_error,
+                _cli_prefix=_cli_prefix,
+                _cli_flag_prefix_char=_cli_flag_prefix_char,
+                _cli_implicit_flags=_cli_implicit_flags,
+                _cli_ignore_unknown_args=_cli_ignore_unknown_args,
+                _cli_kebab_case=_cli_kebab_case,
+                _cli_shortcuts=_cli_shortcuts,
+                _secrets_dir=_secrets_dir,
+                _init_kwargs=values,
+            )
+        )
+    
+>       super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for NestedSettings
+E       nested.value
+E         JSON input should be string, bytes or bytearray [type=json_type, input_value=5, input_type=int]
+E           For further information visit https://errors.pydantic.dev/2.14/v/json_type
+
+pydantic_settings/main.py:286: ValidationError
+=========================== short test summary info ============================
+FAILED tests/test_settings.py::test_named_union_type_alias_json_validation[True-None]
+FAILED tests/test_settings.py::test_named_union_type_alias_json_validation[True-custom_value]
+FAILED tests/test_settings.py::test_inline_json_strict[False-Annotated-[1, 2]-expected0]
+FAILED tests/test_settings.py::test_inline_json_strict[False-Annotated-5-5]
+FAILED tests/test_settings.py::test_inline_json_strict[True-Annotated-[1, 2]-expected0]
+FAILED tests/test_settings.py::test_inline_json_strict[True-Annotated-5-5] - ...
+6 failed, 391 passed, 1 skipped in 1.56s
