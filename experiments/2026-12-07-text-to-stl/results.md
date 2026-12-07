@@ -51,8 +51,8 @@ Sonnet's three watch cases leave the watch free to move 3.46–5.95 mm side to s
   but doesn't fit" as the likely story; the size of it (22/23) is the result.
 - **The head-to-head is a near-tie.** 1/15 vs 0/15 is not a meaningful gap (CIs overlap almost fully), and Sonnet's one
   FIT came from a rerun (caveat 3).
-- **DeepSeek through OpenCode: 7/15 runs ended with no file**, each after one step that used up exactly the output
-  budget on reasoning (32,000–32,638 reasoning tokens, finish reason `length`). Every DeepSeek run that didn't hit
+- **DeepSeek through OpenCode: 7/15 runs ended with no file**, each after a step that ran into the 32,000-token output
+  budget while reasoning (run totals 32,000–32,638 reasoning tokens, finish reason `length`). Every DeepSeek run that didn't hit
   this wrote a printable STL (8/8).
 - **Cost/time ran opposite to the "cheap model" label:** DeepSeek's median run took 4.3x longer and cost 3.4x more at
   list price ($0.3634 vs $0.1064). Total $6.80 vs $2.19.
