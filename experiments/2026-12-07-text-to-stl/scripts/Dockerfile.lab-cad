@@ -1,0 +1,4 @@
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends       openscad xvfb python3 git ripgrep ca-certificates curl procps less file  && rm -rf /var/lib/apt/lists/*
+RUN openscad --version

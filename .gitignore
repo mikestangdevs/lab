@@ -44,3 +44,9 @@ RUNNING
 svwork/
 runs-sv/
 experiments/2026-12-07-subq-vs-sonnet/configs/models-snapshot-2026-12-07.json
+
+# text-to-stl: scratch + Apple drawings (Apple terms: do not reproduce; linked in README instead)
+cadwork/
+experiments/2026-12-07-text-to-stl/refs/
+runs-cad/
+experiments/2026-12-07-text-to-stl/configs/models-snapshot-2026-12-07.json
