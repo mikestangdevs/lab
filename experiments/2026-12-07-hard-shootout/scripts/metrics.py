@@ -35,12 +35,16 @@ def claude(logs):
             for c in (ev.get("message") or {}).get("content") or []:
                 if c.get("type") == "tool_use": m["tool_calls"] += 1
         elif t == "result":
+            # Claude Code can emit several result events in one run (e.g. a background task finishing triggers
+            # another turn). usage/num_turns are per segment -> sum; total_cost_usd is cumulative -> keep the last.
             u = ev.get("usage") or {}
-            m["calls"] = ev.get("num_turns") or 0
-            m["input"] = (u.get("input_tokens", 0) or 0) + (u.get("cache_creation_input_tokens", 0) or 0)
-            m["cache_read"] = u.get("cache_read_input_tokens", 0) or 0
-            m["output"] = u.get("output_tokens", 0) or 0
+            m["results"] = m.get("results", 0) + 1
+            m["calls"] += ev.get("num_turns") or 0
+            m["input"] += (u.get("input_tokens", 0) or 0) + (u.get("cache_creation_input_tokens", 0) or 0)
+            m["cache_read"] += u.get("cache_read_input_tokens", 0) or 0
+            m["output"] += u.get("output_tokens", 0) or 0
             m["claude_cost_usd"] = ev.get("total_cost_usd")
+            m.setdefault("first_result_ms", ev.get("duration_ms"))
             if ev.get("is_error"): m["errors"].append(f"{ev.get('subtype')} {str(ev.get('result'))[:300]}")
     m["billable_output"] = m["output"]
     return m
