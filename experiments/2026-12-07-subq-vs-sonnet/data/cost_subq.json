@@ -1,0 +1,40 @@
+{
+ "prices": {
+  "input_per_M": 0.1,
+  "output_per_M": 0.5,
+  "cache_read": "unpublished"
+ },
+ "tokens": {
+  "input": 7974674,
+  "cache_read": 51646336,
+  "output": 193699,
+  "reasoning": 524828,
+  "billed_output": 718527
+ },
+ "runs_without_token_record": [
+  "subq/django-37438/3",
+  "subq/sympy-31181/3"
+ ],
+ "subq": {
+  "upper_cache_at_input_price": {
+   "total": 6.3213645000000005,
+   "median_run": 0.1370372,
+   "per_fix": 0.4862588076923077,
+   "ratio_sonnet_over_subq_per_fix": 0.6484423075640288
+  },
+  "lower_cache_free": {
+   "total": 1.1567309000000001,
+   "median_run": 0.0300023,
+   "per_fix": 0.08897930000000001,
+   "ratio_sonnet_over_subq_per_fix": 3.5436419856453503
+  }
+ },
+ "sonnet": {
+  "total": 3.7837294000000004,
+  "per_fix": 0.31531078333333334,
+  "median_run": 0.07358485000000001,
+  "runs_without_cost": [
+   "sonnet/sympy-31248/2"
+  ]
+ }
+}
