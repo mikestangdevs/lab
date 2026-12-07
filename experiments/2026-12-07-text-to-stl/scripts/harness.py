@@ -32,9 +32,10 @@ def docker_cmd(arm, name, work, logs, prompt_file):
     t = ["timeout", "-k", "15", str(WALL)]
     if arm in ("subq", "deepseek"):
         cfg = "opencode-subq.json" if arm == "subq" else "opencode-deepseek.json"
-        (pathlib.Path(logs) / "opencode-data").mkdir(exist_ok=True)   # OpenCode's own log + session db, kept with the run
+        # OpenCode's own log + session db go to /logs/opencode-data/opencode (kept with the run). Via XDG_DATA_HOME, not a
+        # bind mount under HOME: a mount there makes ~/.local root-owned and OpenCode dies with EACCES (first launch, 15:32 CT).
         c += ["-v", f"{OPENCODE_BIN}:/usr/local/bin/opencode:ro", "-v", f"{CFG}:/cfg:ro",
-              "-v", f"{pathlib.Path(logs) / 'opencode-data'}:/home/agent/.local/share/opencode",
+              "-e", "XDG_DATA_HOME=/logs/opencode-data",
               "-e", f"OPENCODE_CONFIG=/cfg/{cfg}",
               "-e", "OPENCODE_MODELS_PATH=/cfg/models-snapshot-2026-12-07.json",
               "-e", "OPENCODE_DISABLE_MODELS_FETCH=1", "-e", "OPENCODE_DISABLE_AUTOUPDATE=1",

@@ -203,3 +203,10 @@ worker, where a job that hits the free-tier limit before any model output is arc
 every 10 min (at most 72 times, then recorded as broken). Total concurrency stays <= 3 and DeepSeek <= 2. SubQ's runs
 therefore happen in a later time window than the other two arms; that is stated next to every SubQ number.
 Smoke runs (uncounted, `~/lab/cadwork/smoke/`): Sonnet watch-phone 53 s / 3 turns; DeepSeek watch-phone 457 s / 51 calls.
+
+**Launch 1 aborted (harness bug, 15:32 CT).** The first launch (prereg commit 927f125) failed every OpenCode job within
+1 s (`EACCES: mkdir /home/agent/.local/state`: the new bind mount for OpenCode's log dir under HOME made `~/.local`
+root-owned). No OpenCode job reached a model. Both runners were stopped ~10 s in; everything they wrote (including two
+Sonnet runs killed mid-run) is archived, uncounted, at `~/lab/cadwork/aborted/runs-cad-launch1-153213/`. Fix: OpenCode's
+data dir is set with `XDG_DATA_HOME=/logs/opencode-data` instead of a mount (checked with a 40 s SubQ probe: OpenCode
+starts and logs the quota message). Nothing else changed; counted runs restart from zero after the fix commit.
