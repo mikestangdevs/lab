@@ -1,0 +1,41 @@
+{
+ "target": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+ "sha": "a1ae209",
+ "buzz": 938,
+ "checks": 11,
+ "ratio": "85.3",
+ "verdict": "the factory mostly produces buzzwords.",
+ "hits": {
+  "software factory": 4,
+  "harness": 38,
+  "autonomous": 80,
+  "swarm": 150,
+  "orchestrat*": 142,
+  "10x": 2,
+  "multi-agent": 39,
+  "autopilot": 437,
+  "end-to-end": 37,
+  "paradigm": 4,
+  "autonomy": 3,
+  "vibe coding": 2
+ },
+ "tests": 1154,
+ "lint": [
+  "eslint"
+ ],
+ "types": [
+  "tsc --strict"
+ ],
+ "ci_gates": [
+  "ci.yml:Lint & Type Check:lint/types",
+  "ci.yml:Test:test/types",
+  "ci.yml:Test (Windows path suite):test",
+  "ci.yml:Statechart suite (Node 24):test",
+  "ci.yml:PreCompact restore:test",
+  "ci.yml:npm pack + install test:test",
+  "ci.yml:Create GitHub Release:test",
+  "upgrade-test.yml:omc update + session-start hook:test"
+ ],
+ "precommit": [],
+ "husky": false
+}

@@ -1,0 +1,24 @@
+{
+ "target": "https://github.com/strongdm/attractor",
+ "sha": "fb57a55",
+ "buzz": 34,
+ "checks": 0,
+ "ratio": "∞",
+ "verdict": "software factory detected (no machines inside)",
+ "hits": {
+  "software factory": 1,
+  "agentic": 15,
+  "harness": 2,
+  "autonomous": 2,
+  "orchestrat*": 11,
+  "AI-powered": 1,
+  "end-to-end": 1,
+  "paradigm": 1
+ },
+ "tests": 0,
+ "lint": [],
+ "types": [],
+ "ci_gates": [],
+ "precommit": [],
+ "husky": false
+}

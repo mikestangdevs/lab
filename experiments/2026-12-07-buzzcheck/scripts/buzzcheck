@@ -1,0 +1,5 @@
+#!/bin/sh
+# runs buzzcheck.py with a .venv next to this script if there is one, else python3
+DIR="$(dirname "$(readlink -f "$0")")"
+PY="$DIR/.venv/bin/python"; [ -x "$PY" ] || PY=python3
+exec "$PY" "$DIR/buzzcheck.py" "$@"

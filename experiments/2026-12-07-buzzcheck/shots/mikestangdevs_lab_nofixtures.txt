@@ -1,0 +1,23 @@
+╭─ buzzcheck mikestangdevs/lab @ 5be154a ──────────────────────────────────────────────────╮
+│                                                                                          │
+│  excluding experiments/*/tasks/*, experiments/*/smoke-task/*                             │
+│  BUZZWORDS  (44 markdown files scanned)                                                  │
+│    67  harness            "…ing agents: models, harnesses and dev tools tested on real…  │
+│     2  end-to-end         "…he 5x claim holding end-to-end on real agent work (it is a…  │
+│                                                                                          │
+│  CHECKS THAT ACTUALLY EXIST                                                              │
+│  ✗   lint         no linter config                                                       │
+│  ✗   types        no strict type checking                                                │
+│  ✗   tests        0 test files                                                           │
+│  ✗   ci gates     no CI workflows                                                        │
+│  ✗   pre-commit   none                                                                   │
+│                                                                                          │
+│  ╭────────────────────────────────────────────────────────────────────────────────────╮  │
+│  │             69                          0                           ∞              │  │
+│  │         buzzwords                  real checks                buzz : checks        │  │
+│  ╰────────────────────────────────────────────────────────────────────────────────────╯  │
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃              verdict: software factory detected (no machines inside)               ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+│                                                                                          │
+╰───────────────────────────────────────────────── is it a software factory, or software? ─╯

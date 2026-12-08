@@ -1,0 +1,26 @@
+╭─ buzzcheck orbi-build/orbi @ 9429b3f ────────────────────────────────────────────────────╮
+│                                                                                          │
+│  BUZZWORDS  (67 markdown files scanned)                                                  │
+│    12  end-to-end         "- **Observable end to end**: every journal log and GitHub p…  │
+│     6  autonomous         "… dark factory**: an autonomous software delivery system"     │
+│     3  harness            "…ne install line per harness:"                                │
+│     1  orchestrat*        "… no multi-container orchestration, no automatic"             │
+│     1  self-healing                                                                      │
+│     1  multi-agent                                                                       │
+│                                                                                          │
+│  CHECKS THAT ACTUALLY EXIST                                                              │
+│  ✗   lint         no linter config                                                       │
+│  ✗   types        no strict type checking                                                │
+│  ✓   tests        186 test files                                                         │
+│  ✓   ci gates     3 jobs (lint/test): macos-compatibility, tests, Self-hosted flow       │
+│  ✗   pre-commit   none                                                                   │
+│                                                                                          │
+│  ╭────────────────────────────────────────────────────────────────────────────────────╮  │
+│  │             24                          4                          6.0             │  │
+│  │         buzzwords                  real checks                buzz : checks        │  │
+│  ╰────────────────────────────────────────────────────────────────────────────────────╯  │
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃                     verdict: more press release than pipeline.                     ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+│                                                                                          │
+╰───────────────────────────────────────────────── is it a software factory, or software? ─╯

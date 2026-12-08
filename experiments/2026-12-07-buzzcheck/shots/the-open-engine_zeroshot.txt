@@ -1,0 +1,26 @@
+╭─ buzzcheck the-open-engine/zeroshot @ 866eb87 ───────────────────────────────────────────╮
+│                                                                                          │
+│  BUZZWORDS  (122 markdown files scanned)                                                 │
+│   245  harness            "For harness integration and contributor requirements, see […  │
+│    10  orchestrat*        "orchestrates coding agents through implementation, independ…  │
+│     8  end-to-end         "…l bounded envelopes end to end."                             │
+│     5  software factory   "**Build your own software factory, staffed by coding agents…  │
+│     4  multi-agent                                                                       │
+│     3  autonomous                                                                        │
+│                                                                                          │
+│  CHECKS THAT ACTUALLY EXIST                                                              │
+│  ✓   lint         eslint, clippy                                                         │
+│  ✓   types        tsc --strict                                                           │
+│  ✓   tests        715 test files                                                         │
+│  ✓   ci gates     8 jobs (lint/test/types): PR checks, README, Repository tooling, npm…  │
+│  ✓   pre-commit   4 pre-commit hooks + husky                                             │
+│                                                                                          │
+│  ╭────────────────────────────────────────────────────────────────────────────────────╮  │
+│  │            275                          13                         21.2            │  │
+│  │         buzzwords                  real checks                buzz : checks        │  │
+│  ╰────────────────────────────────────────────────────────────────────────────────────╯  │
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃                  verdict: the factory mostly produces buzzwords.                   ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+│                                                                                          │
+╰───────────────────────────────────────────────── is it a software factory, or software? ─╯

@@ -1,0 +1,32 @@
+{
+ "target": "https://github.com/python-attrs/attrs",
+ "sha": "024bf01",
+ "buzz": 3,
+ "checks": 10,
+ "ratio": "0.3",
+ "verdict": "mostly machinery, a little marketing.",
+ "hits": {
+  "agentic": 1,
+  "next-gen": 1,
+  "vibe coding": 1
+ },
+ "tests": 26,
+ "lint": [
+  "ruff"
+ ],
+ "types": [
+  "mypy",
+  "pyright"
+ ],
+ "ci_gates": [
+  "ci.yml:Tests & Mypy on:test/types",
+  "ci.yml:Tests on:test",
+  "ci.yml:Run linters:lint/test",
+  "ci.yml:Check types using supported type checker:test/types",
+  "codspeed.yml:Run CodSpeed benchmarks:test"
+ ],
+ "precommit": [
+  ".pre-commit-config.yaml"
+ ],
+ "husky": false
+}

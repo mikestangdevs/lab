@@ -1,0 +1,22 @@
+╭─ buzzcheck mikestangdevs/lab @ 5be154a ──────────────────────────────────────────────────╮
+│                                                                                          │
+│  BUZZWORDS  (67 markdown files scanned)                                                  │
+│    67  harness            "…ing agents: models, harnesses and dev tools tested on real…  │
+│     2  end-to-end         "…he 5x claim holding end-to-end on real agent work (it is a…  │
+│                                                                                          │
+│  CHECKS THAT ACTUALLY EXIST                                                              │
+│  ✗   lint         no linter config                                                       │
+│  ✗   types        no strict type checking                                                │
+│  ✓   tests        20 test files                                                          │
+│  ✗   ci gates     no CI workflows                                                        │
+│  ✗   pre-commit   none                                                                   │
+│                                                                                          │
+│  ╭────────────────────────────────────────────────────────────────────────────────────╮  │
+│  │             69                          1                          69.0            │  │
+│  │         buzzwords                  real checks                buzz : checks        │  │
+│  ╰────────────────────────────────────────────────────────────────────────────────────╯  │
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃                  verdict: the factory mostly produces buzzwords.                   ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+│                                                                                          │
+╰───────────────────────────────────────────────── is it a software factory, or software? ─╯

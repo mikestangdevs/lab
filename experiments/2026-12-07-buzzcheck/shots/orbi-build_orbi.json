@@ -1,0 +1,26 @@
+{
+ "target": "https://github.com/orbi-build/orbi",
+ "sha": "9429b3f",
+ "buzz": 24,
+ "checks": 4,
+ "ratio": "6.0",
+ "verdict": "more press release than pipeline.",
+ "hits": {
+  "harness": 3,
+  "autonomous": 6,
+  "orchestrat*": 1,
+  "self-healing": 1,
+  "multi-agent": 1,
+  "end-to-end": 12
+ },
+ "tests": 186,
+ "lint": [],
+ "types": [],
+ "ci_gates": [
+  "ci-macos.yml:macos-compatibility:test",
+  "ci.yml:tests:lint/test",
+  "e2e-self-hosted.yml:Self-hosted flow:test"
+ ],
+ "precommit": [],
+ "husky": false
+}

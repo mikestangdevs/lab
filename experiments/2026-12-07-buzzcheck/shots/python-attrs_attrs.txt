@@ -1,0 +1,23 @@
+╭─ buzzcheck python-attrs/attrs @ 024bf01 ─────────────────────────────────────────────────╮
+│                                                                                          │
+│  BUZZWORDS  (32 markdown files scanned)                                                  │
+│     1  agentic            "…**no** unsupervised agentic tools like OpenClaw."            │
+│     1  next-gen           "…'re referred to as *next-generation* or *NG* APIs."          │
+│     1  vibe coding        "…become part of your vibe coding loop where you drop LLM sl…  │
+│                                                                                          │
+│  CHECKS THAT ACTUALLY EXIST                                                              │
+│  ✓   lint         ruff                                                                   │
+│  ✓   types        mypy, pyright                                                          │
+│  ✓   tests        26 test files                                                          │
+│  ✓   ci gates     5 jobs (lint/test/types): Tests & Mypy on, Tests on, Run linters, Ch…  │
+│  ✓   pre-commit   6 hooks                                                                │
+│                                                                                          │
+│  ╭────────────────────────────────────────────────────────────────────────────────────╮  │
+│  │             3                           10                         0.3             │  │
+│  │         buzzwords                  real checks                buzz : checks        │  │
+│  ╰────────────────────────────────────────────────────────────────────────────────────╯  │
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃                   verdict: mostly machinery, a little marketing.                   ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+│                                                                                          │
+╰───────────────────────────────────────────────── is it a software factory, or software? ─╯

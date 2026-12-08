@@ -1,0 +1,18 @@
+{
+ "target": "https://github.com/mikestangdevs/lab",
+ "sha": "5be154a",
+ "buzz": 69,
+ "checks": 1,
+ "ratio": "69.0",
+ "verdict": "the factory mostly produces buzzwords.",
+ "hits": {
+  "harness": 67,
+  "end-to-end": 2
+ },
+ "tests": 20,
+ "lint": [],
+ "types": [],
+ "ci_gates": [],
+ "precommit": [],
+ "husky": false
+}

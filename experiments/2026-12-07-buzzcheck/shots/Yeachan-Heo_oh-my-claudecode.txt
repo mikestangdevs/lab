@@ -1,0 +1,28 @@
+╭─ buzzcheck Yeachan-Heo/oh-my-claudecode @ a1ae209 ───────────────────────────────────────╮
+│                                                                                          │
+│  BUZZWORDS  (357 markdown files scanned)                                                 │
+│   437  autopilot          "| **Autopilot** | Thực thi tự động (một tác tử dẫn dắt) | L…  │
+│   150  swarm              "…c điểm vào cũ như **swarm** và **ultrapilot** vẫn được hỗ …  │
+│   142  orchestrat*        "…y-codex) — the same orchestration experience for OpenAI Co…  │
+│    80  autonomous         "…t** | Autonomous execution (single lead agent) | End-to-en…  │
+│    39  multi-agent                                                                       │
+│    38  harness                                                                           │
+│    37  end-to-end                                                                        │
+│    15  +5 more terms      software factory, paradigm, autonomy, 10x, vibe coding         │
+│                                                                                          │
+│  CHECKS THAT ACTUALLY EXIST                                                              │
+│  ✓   lint         eslint                                                                 │
+│  ✓   types        tsc --strict                                                           │
+│  ✓   tests        1154 test files                                                        │
+│  ✓   ci gates     8 jobs (lint/test/types): Lint & Type Check, Test, Test (Windows pat…  │
+│  ✗   pre-commit   none                                                                   │
+│                                                                                          │
+│  ╭────────────────────────────────────────────────────────────────────────────────────╮  │
+│  │            938                          11                         85.3            │  │
+│  │         buzzwords                  real checks                buzz : checks        │  │
+│  ╰────────────────────────────────────────────────────────────────────────────────────╯  │
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃                  verdict: the factory mostly produces buzzwords.                   ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+│                                                                                          │
+╰───────────────────────────────────────────────── is it a software factory, or software? ─╯

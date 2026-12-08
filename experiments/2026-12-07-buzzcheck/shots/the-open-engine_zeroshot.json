@@ -1,0 +1,38 @@
+{
+ "target": "https://github.com/the-open-engine/zeroshot",
+ "sha": "866eb87",
+ "buzz": 275,
+ "checks": 13,
+ "ratio": "21.2",
+ "verdict": "the factory mostly produces buzzwords.",
+ "hits": {
+  "software factory": 5,
+  "harness": 245,
+  "autonomous": 3,
+  "orchestrat*": 10,
+  "multi-agent": 4,
+  "end-to-end": 8
+ },
+ "tests": 715,
+ "lint": [
+  "eslint",
+  "clippy"
+ ],
+ "types": [
+  "tsc --strict"
+ ],
+ "ci_gates": [
+  "ci.yml:PR checks:lint/test",
+  "ci.yml:README:lint/test",
+  "ci.yml:Repository tooling:lint/test",
+  "ci.yml:npm package:lint/test",
+  "ci.yml:Native product:lint/test",
+  "ci.yml:Python SDK:lint/test/types",
+  "ci.yml:Strict documentation:test",
+  "docs.yml:github-pages:lint"
+ ],
+ "precommit": [
+  "sdks/python/.pre-commit-config.yaml"
+ ],
+ "husky": true
+}

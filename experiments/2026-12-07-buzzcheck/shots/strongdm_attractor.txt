@@ -1,0 +1,28 @@
+╭─ buzzcheck strongdm/attractor @ fb57a55 ─────────────────────────────────────────────────╮
+│                                                                                          │
+│  BUZZWORDS  (4 markdown files scanned)                                                   │
+│    15  agentic            "…h bringing your own agentic loop and unified LLM SDK is no…  │
+│    11  orchestrat*        "…hviz DOT syntax) to orchestrate multi-stage AI workflows. …  │
+│     2  harness            "…pelines, evaluation harnesses, and agent-to-agent coordina…  │
+│     2  autonomous         "… coding agent -- an autonomous system that pairs a large l…  │
+│     1  software factory                                                                  │
+│     1  AI-powered                                                                        │
+│     1  end-to-end                                                                        │
+│     1  +1 more terms      paradigm                                                       │
+│                                                                                          │
+│  CHECKS THAT ACTUALLY EXIST                                                              │
+│  ✗   lint         no linter config                                                       │
+│  ✗   types        no strict type checking                                                │
+│  ✗   tests        0 test files                                                           │
+│  ✗   ci gates     no CI workflows                                                        │
+│  ✗   pre-commit   none                                                                   │
+│                                                                                          │
+│  ╭────────────────────────────────────────────────────────────────────────────────────╮  │
+│  │             34                          0                           ∞              │  │
+│  │         buzzwords                  real checks                buzz : checks        │  │
+│  ╰────────────────────────────────────────────────────────────────────────────────────╯  │
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃              verdict: software factory detected (no machines inside)               ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+│                                                                                          │
+╰───────────────────────────────────────────────── is it a software factory, or software? ─╯

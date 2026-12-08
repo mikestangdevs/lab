@@ -1,0 +1,43 @@
+{
+ "target": "https://github.com/Runfusion/Fusion",
+ "sha": "eaa4917",
+ "buzz": 1843,
+ "checks": 12,
+ "ratio": "153.6",
+ "verdict": "the factory mostly produces buzzwords.",
+ "hits": {
+  "software factory": 3,
+  "agentic": 1,
+  "harness": 362,
+  "autonomous": 141,
+  "orchestrat*": 410,
+  "self-healing": 619,
+  "AI-powered": 4,
+  "10x": 7,
+  "multi-agent": 47,
+  "autopilot": 82,
+  "end-to-end": 132,
+  "seamless": 1,
+  "autonomy": 34
+ },
+ "tests": 3845,
+ "lint": [
+  "eslint"
+ ],
+ "types": [
+  "tsc --strict"
+ ],
+ "ci_gates": [
+  "full-suite.yml:Test shard/4:test",
+  "full-suite.yml:Dashboard curated-gate guard:test",
+  "full-suite.yml:Engine slow tier:test",
+  "full-suite.yml:Pipeline smoke tier:test",
+  "full-suite.yml:Warm gate build cache:types",
+  "pr-checks.yml:Lint:lint",
+  "pr-checks.yml:Typecheck:types",
+  "pr-checks.yml:Gate:test",
+  "test-release.yml:Build & Test:test"
+ ],
+ "precommit": [],
+ "husky": false
+}

@@ -1,0 +1,21 @@
+╭─ buzzcheck pallets/click @ 08b803c ──────────────────────────────────────────────────────╮
+│                                                                                          │
+│  BUZZWORDS  (41 markdown files scanned)                                                  │
+│     1  paradigm           "…handful of accepted paradigms for building command line"     │
+│                                                                                          │
+│  CHECKS THAT ACTUALLY EXIST                                                              │
+│  ✓   lint         ruff                                                                   │
+│  ✓   types        mypy, pyright                                                          │
+│  ✓   tests        43 test files                                                          │
+│  ✓   ci gates     5 jobs (lint/test/types): race-tests, Flask, main, tests, typing       │
+│  ✓   pre-commit   9 hooks                                                                │
+│                                                                                          │
+│  ╭────────────────────────────────────────────────────────────────────────────────────╮  │
+│  │             1                           10                         0.1             │  │
+│  │         buzzwords                  real checks                buzz : checks        │  │
+│  ╰────────────────────────────────────────────────────────────────────────────────────╯  │
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃                   verdict: mostly machinery, a little marketing.                   ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+│                                                                                          │
+╰───────────────────────────────────────────────── is it a software factory, or software? ─╯

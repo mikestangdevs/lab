@@ -1,0 +1,30 @@
+{
+ "target": "https://github.com/pallets/click",
+ "sha": "08b803c",
+ "buzz": 1,
+ "checks": 10,
+ "ratio": "0.1",
+ "verdict": "mostly machinery, a little marketing.",
+ "hits": {
+  "paradigm": 1
+ },
+ "tests": 43,
+ "lint": [
+  "ruff"
+ ],
+ "types": [
+  "mypy",
+  "pyright"
+ ],
+ "ci_gates": [
+  "nightly.yaml:race-tests:test",
+  "nightly.yaml:Flask:test",
+  "pre-commit.yaml:main:lint",
+  "tests.yaml:tests:test",
+  "tests.yaml:typing:test/types"
+ ],
+ "precommit": [
+  ".pre-commit-config.yaml"
+ ],
+ "husky": false
+}

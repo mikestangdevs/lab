@@ -1,0 +1,28 @@
+╭─ buzzcheck Runfusion/Fusion @ eaa4917 ───────────────────────────────────────────────────╮
+│                                                                                          │
+│  BUZZWORDS  (595 markdown files scanned)                                                 │
+│   619  self-healing       "…uard) and liveness (self-healing treats a held path as pro…  │
+│   410  orchestrat*        "…nd surface-agnostic orchestration layer — neutral by desig…  │
+│   362  harness            "…emory fakes, shared harnesses, and targeted assertions."     │
+│   141  autonomous         "…serve` / `steer` / `autonomous`) governs how closely a pla…  │
+│   132  end-to-end                                                                        │
+│    82  autopilot                                                                         │
+│    47  multi-agent                                                                       │
+│    50  +6 more terms      autonomy, 10x, AI-powered, software factory, agentic, seamle…  │
+│                                                                                          │
+│  CHECKS THAT ACTUALLY EXIST                                                              │
+│  ✓   lint         eslint                                                                 │
+│  ✓   types        tsc --strict                                                           │
+│  ✓   tests        3845 test files                                                        │
+│  ✓   ci gates     9 jobs (lint/test/types): Test shard/4, Dashboard curated-gate guard…  │
+│  ✗   pre-commit   none                                                                   │
+│                                                                                          │
+│  ╭────────────────────────────────────────────────────────────────────────────────────╮  │
+│  │            1843                         12                        153.6            │  │
+│  │         buzzwords                  real checks                buzz : checks        │  │
+│  ╰────────────────────────────────────────────────────────────────────────────────────╯  │
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃                  verdict: the factory mostly produces buzzwords.                   ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+│                                                                                          │
+╰───────────────────────────────────────────────── is it a software factory, or software? ─╯
