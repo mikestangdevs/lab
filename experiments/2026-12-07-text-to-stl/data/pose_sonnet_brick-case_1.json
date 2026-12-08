@@ -1,0 +1,26 @@
+{
+ "label": "face2/perm5",
+ "recorded_label": "face2/perm5",
+ "gaps": {
+  "x+": 6.01,
+  "x-": 6.01,
+  "y+": 6.01,
+  "y-": 6.01
+ },
+ "recorded_gaps": {
+  "x+": 6.01,
+  "x-": 6.01,
+  "y+": 6.01,
+  "y-": 6.01
+ },
+ "inside": false,
+ "loose": [
+  "x+",
+  "x-",
+  "y+",
+  "y-"
+ ],
+ "g4": false,
+ "g5": false,
+ "g6": true
+}

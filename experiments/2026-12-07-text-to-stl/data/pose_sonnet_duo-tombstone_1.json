@@ -1,0 +1,23 @@
+{
+ "label": "wall24353mm2/tilt12",
+ "recorded_label": "wall24353mm2/tilt12",
+ "gaps": {
+  "x+": 6.01,
+  "x-": 6.01,
+  "y+": 6.01,
+  "y-": 0.25
+ },
+ "recorded_gaps": {
+  "x+": 6.01,
+  "x-": 6.01,
+  "y+": 6.01,
+  "y-": 0.25
+ },
+ "inside": false,
+ "loose": [
+  "y+"
+ ],
+ "g4": false,
+ "g5": false,
+ "g6": true
+}
