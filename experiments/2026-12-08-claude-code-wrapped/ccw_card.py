@@ -30,8 +30,9 @@ def pretty_model(m):
     return m.replace("claude-", "").replace("-", " ").replace(" 5 5", " 5.5").replace(" 4 5", " 4.5")
 
 
-def redact_bar(name):
-    return f'<span class="redact" style="width:{min(300, 40 + 13 * len(name))}px"></span>'
+def redact_bar(hours, hmax):
+    # width proportional to hours (like the tool bars), min 6% so tiny projects still show
+    return f'<span class="redact" style="width:{max(6, hours / hmax * 92):.0f}%"></span>'
 
 
 def build_html(s, demo=False, redact=False):
@@ -41,8 +42,9 @@ def build_html(s, demo=False, redact=False):
     tool_rows = "".join(
         f'<div class="row"><span class="nm">{e(n)}</span><span class="bar"><i style="width:{max(4, c / tmax * 100):.0f}%"></i></span><span class="ct">{fmt_big(c)}</span></div>'
         for n, c in tools)
+    hmax = max([h for _, h in s["top_projects"][:5]] or [1]) or 1
     proj_rows = "".join(
-        f'<div class="prow"><span class="rk">{i}</span><span class="pn">{redact_bar(p) if redact else e(p)}</span><span class="ph">{"&lt;1" if h < 1 else f"{h:,.0f}"}h</span></div>'
+        f'<div class="prow"><span class="rk">{i}</span><span class="pn">{redact_bar(h, hmax) if redact else e(p)}</span><span class="ph">{"&lt;1" if h < 1 else f"{h:,.0f}"}h</span></div>'
         for i, (p, h) in enumerate(s["top_projects"][:5], 1))
     hist = s["hour_histogram"]; hmax = max(hist) or 1
     bh = s["busiest_hour"]
