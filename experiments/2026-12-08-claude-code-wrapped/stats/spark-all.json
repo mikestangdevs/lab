@@ -1,0 +1,162 @@
+{
+ "range": {
+  "since": null,
+  "first_event": "2026-08-22T12:07:14.054000-05:00",
+  "last_event": "2026-12-08T13:33:21.908000-06:00",
+  "tz": "America/Chicago"
+ },
+ "files_scanned": 4635,
+ "sessions": 435,
+ "active_hours": 620.8,
+ "tokens": {
+  "input": 537944,
+  "output": 134383001,
+  "cache_write": 3030151306,
+  "cache_read": 59960134078,
+  "total": 63125206329
+ },
+ "assistant_messages": 261068,
+ "tool_calls": 276344,
+ "top_tools": [
+  [
+   "Bash",
+   228804
+  ],
+  [
+   "Read",
+   14951
+  ],
+  [
+   "WebFetch",
+   5236
+  ],
+  [
+   "WebSearch",
+   4899
+  ],
+  [
+   "Write",
+   3909
+  ]
+ ],
+ "top_projects": [
+  [
+   "project-1",
+   550.9
+  ],
+  [
+   "project-2",
+   129.3
+  ],
+  [
+   "project-3",
+   33.9
+  ],
+  [
+   "project-4",
+   2.3
+  ],
+  [
+   "project-5",
+   0.4
+  ]
+ ],
+ "longest_session": {
+  "hours": 10.0,
+  "project": "project-1",
+  "date": "2026-11-23"
+ },
+ "busiest_weekday": "Friday",
+ "busiest_hour": 11,
+ "hour_histogram": [
+  17.32,
+  9.52,
+  5.79,
+  3.13,
+  2.14,
+  1.86,
+  2.66,
+  10.04,
+  27.07,
+  33.43,
+  46.01,
+  46.07,
+  42.73,
+  38.36,
+  37.61,
+  38.62,
+  40.54,
+  23.1,
+  23.25,
+  31.58,
+  33.98,
+  34.46,
+  38.86,
+  32.71
+ ],
+ "busiest_day": {
+  "date": "2026-10-24",
+  "hours": 20.2
+ },
+ "active_days": 66,
+ "longest_streak_days": 50,
+ "human_prompts": 4179,
+ "meme": {
+  "words": [
+   "no",
+   "nope",
+   "stop",
+   "wtf",
+   "wrong",
+   "ugh",
+   "bruh"
+  ],
+  "max_prompt_chars": 280,
+  "total": 195,
+  "by_word": [
+   [
+    "no",
+    160
+   ],
+   [
+    "wrong",
+    19
+   ],
+   [
+    "stop",
+    11
+   ],
+   [
+    "nope",
+    3
+   ],
+   [
+    "wtf",
+    2
+   ]
+  ]
+ },
+ "models": [
+  [
+   "claude-opus-5-5",
+   244276
+  ],
+  [
+   "claude-opus-5",
+   13176
+  ],
+  [
+   "claude-haiku-5-5",
+   2261
+  ],
+  [
+   "claude-fable-5-2",
+   1058
+  ],
+  [
+   "claude-sonnet-5-5",
+   1
+  ]
+ ],
+ "label": "all time"
+}

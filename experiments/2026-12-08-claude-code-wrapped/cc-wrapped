@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""cc-wrapped [--dir ~/.claude/projects] [--since 7d|365d|YYYY-MM-DD|all] [--tz Zone] [--png card.png] [--redact-projects] [--json stats.json]"""
+import argparse, datetime as dt, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from zoneinfo import ZoneInfo
+import ccw_stats, ccw_card
+
+ap = argparse.ArgumentParser(description="spotify wrapped, but for your claude code logs")
+ap.add_argument("--dir", default="~/.claude/projects")
+ap.add_argument("--since", default="all")
+ap.add_argument("--tz", default=None)
+ap.add_argument("--png", default="cc-wrapped.png")
+ap.add_argument("--json", default=None, help="also write the stats JSON here")
+ap.add_argument("--from-json", default=None, help="render a card from a saved stats JSON instead of scanning logs")
+ap.add_argument("--redact-projects", action="store_true", help="hide project names on the card (hours still shown)")
+ap.add_argument("--demo", action="store_true", help="stamp DEMO on the card (for synthetic data)")
+a = ap.parse_args()
+if a.from_json:
+    s = json.load(open(a.from_json))
+else:
+    tz = ZoneInfo(a.tz) if a.tz else dt.datetime.now().astimezone().tzinfo
+    s = ccw_stats.compute(a.dir, ccw_stats.parse_since(a.since, tz), tz)
+    s["label"] = "all time" if a.since == "all" else ("last " + a.since[:-1] + " days" if a.since.endswith("d") else "since " + a.since)
+if a.json:
+    json.dump(s, open(a.json, "w"), indent=1)
+ccw_card.render(s, a.png, demo=a.demo, redact=a.redact_projects)
+print(f"{s['active_hours']}h · {s['sessions']} sessions · {s['tokens']['total']:,} tokens -> {a.png}")
