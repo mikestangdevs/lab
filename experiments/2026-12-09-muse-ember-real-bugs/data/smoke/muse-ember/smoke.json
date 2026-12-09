@@ -1,0 +1,11 @@
+{
+  "arm": "muse-ember",
+  "rc": 0,
+  "wall_s": 22.8,
+  "diff": "mathy.py | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)",
+  "pytest": "/usr/local/bin/python: No module named pytest",
+  "calls": 9,
+  "output": 784,
+  "errors": [],
+  "stderr_tail": ""
+}
