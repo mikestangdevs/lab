@@ -1,5 +1,9 @@
 # Clone race: Muse Ember 1.1 vs Opus 5.5 rebuild GitHub from one screenshot
 
+![Clone race round 2 side by side](shots/side-by-side-r2.png)
+
+Round 2 side by side (Muse Ember 1.1 vs Opus 5.5 vs the original). Results: [results.md](results.md).
+
 Pre-registered 2026-12-09 ~10:50 CT (America/Chicago), before any counted run. Smoke runs never count.
 Design approved by Michael on Dec 9 (option 3 "clone race"). DeepSeek is not part of this.
 

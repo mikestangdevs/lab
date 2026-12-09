@@ -1,5 +1,9 @@
 # v2: Same model, different harness — hard real-repo bugs
 
+![The harness myth, tested](images/myth-16x9.png)
+
+Results: [results.md](results.md).
+
 Pre-registered 2026-12-06 (America/Chicago) before any counted run. Prep work (mining, validation,
 calibration, smoke tests) is on branch `v2-draft` under `experiments/2026-12-07-hard-shootout-draft/`;
 the parts needed to run are copied here. Calibration and smoke runs never count.

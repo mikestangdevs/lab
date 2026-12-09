@@ -1,5 +1,9 @@
 # SubQ Savant 1.4 (OpenCode) vs Sonnet (Claude Code) on 10 fresh bugs in big Python codebases
 
+![SubQ vs Sonnet poster](images/subq-vs-sonnet-poster-16x9.png)
+
+Results: [results.md](results.md).
+
 Written 2026-12-07 ~10:55 CT, **before any counted run** (only uncounted smoke runs on a rejected task had happened).
 
 ## Why

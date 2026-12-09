@@ -1,5 +1,9 @@
 # Text to STL: do coding agents make accessories that actually fit?
 
+![23 printable STLs, 1 fits](images/text-to-stl-ghost.png)
+
+Results: [results.md](results.md).
+
 Written 2026-12-07 ~14:50 CT, **before any counted run**. Folder date = plan date; if the runs start on a later day
 the folder keeps this name and the run date goes in results.md.
 

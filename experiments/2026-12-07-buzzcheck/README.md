@@ -1,5 +1,9 @@
 # buzzcheck: is it a software factory, or software?
 
+![buzzcheck run on mikestangdevs/lab](shots/mikestangdevs_lab.png)
+
+buzzcheck on this repo (`mikestangdevs/lab`). Every run: [results.md](results.md).
+
 date: 2026-12-07
 
 the question: when a repo's docs say "software factory", "agentic", "harness" and so on, does the repo actually have the machinery: lint, type checks, tests and CI gates? or is it mostly adjectives?

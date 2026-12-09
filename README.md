@@ -14,7 +14,7 @@ Full setup, script, and notes: [experiments/2026-12-09-xqc-proof](experiments/20
 
 Given one screenshot of `github.com/torvalds/linux` (1440×900, logged out), build a working single-file clone from scratch.
 
-- **Round 2 (OpenCode output cap raised from 32k default to 270k for Ember; Opus untouched):** Muse Ember 1.1 shipped **3/3** runs, averaging **5.45% pixels off** (0.8664 SSIM, **35/36** features, 8.1 min/run) vs Claude Opus 5.5 at **6.97% pixels off** (0.8083 SSIM, **31/36** features, 2.2 min/run). Every Ember run landed closer to the original than every Opus run.
+- **Round 2 (OpenCode output cap raised from 32k default to 270k for Ember; Opus untouched):** Muse Ember 1.1 shipped **3/3** runs, averaging **5.45% pixels off** (0.8664 SSIM, **35/36** features, 8.1 min/run) vs Claude Opus 5.5 at **6.97% pixels off** (0.8083 SSIM, **31/36** features, 2.2 min/run). Every Ember run landed closer to the original than every Opus run on full-res pixel diff and SSIM.
 - **Round 1 (out-of-the-box defaults):** 2 of 3 Ember runs died mid-write at OpenCode's default 32k per-response output cap; the 1 run that finished scored 3.55% pixels off (11/12 features). Opus shipped 3/3.
 
 Full write-up, caveats, and raw logs: [experiments/2026-12-09-clone-race/results.md](experiments/2026-12-09-clone-race/results.md)
@@ -27,13 +27,15 @@ Full write-up, caveats, and raw logs: [experiments/2026-12-09-clone-race/results
 |---|---|---|---|
 | 2026-12-09 | xqc-proof: Claude Code burn-alert statusline & hook | Single-file Python 3 statusline + hook that tracks live session `$` burn and fast-mode/extra-credit usage, firing a flashing red terminal takeover when tripped. | [experiments/2026-12-09-xqc-proof](experiments/2026-12-09-xqc-proof/) ([demo](experiments/2026-12-09-xqc-proof/demo.mp4)) |
 | 2026-12-09 | Clone race: Muse Ember 1.1 vs Claude Opus 5.5 | Screenshot-to-working-clone of `github.com/torvalds/linux` (3 runs each). Round 2 (Ember cap raised to 270k): Ember 3/3 shipped, 5.45% mean px diff (35/36 features, 8.1 min) vs Opus 6.97% (31/36 features, 2.2 min). | [experiments/2026-12-09-clone-race](experiments/2026-12-09-clone-race/) ([results](experiments/2026-12-09-clone-race/results.md)) |
-| 2026-12-08 | Claude Code Wrapped | Local Claude Code session stats and shareable wrapped card generator. | [experiments/2026-12-08-claude-code-wrapped](experiments/2026-12-08-claude-code-wrapped/) ([results](experiments/2026-12-08-claude-code-wrapped/results.md)) |
+| 2026-12-08 | Claude Code Wrapped | Spotify Wrapped for Claude Code logs: one command renders a shareable 1080×1350 card. Run on the Spark's 4,635 log files: 435 sessions, 620.8 active hours, 63.1B tokens (Aug 22 – Dec 8). | [experiments/2026-12-08-claude-code-wrapped](experiments/2026-12-08-claude-code-wrapped/) ([results](experiments/2026-12-08-claude-code-wrapped/results.md)) |
 | 2026-12-07 | Hard shootout: DeepSeek V4.1 Flash across 4 harnesses vs Claude Opus 5.5 | 10 real bugs × 3 runs per arm (150 runs). Opus 14/30. DeepSeek 12/30 (OpenCode, Claude Code), 11/30 (Hermes), 10/30 (FreeHand). On the 7 cleanest tasks, OpenCode and Claude Code tie Opus at 11/21. Opus's whole lead comes from one bug (`tinydb-658`). | [experiments/2026-12-07-hard-shootout](experiments/2026-12-07-hard-shootout/) ([results](experiments/2026-12-07-hard-shootout/results.md)) |
-| 2026-12-07 | SubQ vs Sonnet | Head-to-head on real repo bugs. | [experiments/2026-12-07-subq-vs-sonnet](experiments/2026-12-07-subq-vs-sonnet/) ([results](experiments/2026-12-07-subq-vs-sonnet/results.md)) |
-| 2026-12-07 | Text-to-STL | Generating printable 3D models from text prompts and checking physical fit. | [experiments/2026-12-07-text-to-stl](experiments/2026-12-07-text-to-stl/) ([results](experiments/2026-12-07-text-to-stl/results.md)) |
-| 2026-12-07 | Buzzcheck | Prompt/benchmark check experiment. | [experiments/2026-12-07-buzzcheck](experiments/2026-12-07-buzzcheck/) ([results](experiments/2026-12-07-buzzcheck/results.md)) |
+| 2026-12-07 | SubQ Savant 1.4 (OpenCode) vs Sonnet 5.5 (Claude Code) | 10 fresh bugs in big Python codebases × 3 runs per arm, maintainers' hidden tests. SubQ 13/30 vs Sonnet 12/30 (tied), with SubQ using 11x more median output tokens per run (22,354 vs 1,973). | [experiments/2026-12-07-subq-vs-sonnet](experiments/2026-12-07-subq-vs-sonnet/) ([results](experiments/2026-12-07-subq-vs-sonnet/results.md)) |
+| 2026-12-07 | Text to STL: do coding agents make accessories that actually fit? | 30 runs (Sonnet 5.5 · Claude Code vs DeepSeek V4.1 Flash · OpenCode) graded against Apple's dimensional drawings: 23 printable STLs, 1 fits (Sonnet 1/15, DeepSeek 0/15). The SubQ arm was blocked. | [experiments/2026-12-07-text-to-stl](experiments/2026-12-07-text-to-stl/) ([results](experiments/2026-12-07-text-to-stl/results.md)) |
+| 2026-12-07 | buzzcheck: is it a software factory, or software? | CLI that counts buzzwords in a repo's docs vs real checks (lint, types, tests, CI gates, pre-commit). 9 runs on 8 repos; this repo scored 69 buzzwords to 1 check. | [experiments/2026-12-07-buzzcheck](experiments/2026-12-07-buzzcheck/) ([results](experiments/2026-12-07-buzzcheck/results.md)) |
 
 ## Layout
+
+Every experiment goes through [PUBLISH_CHECKLIST.md](PUBLISH_CHECKLIST.md) before it is published.
 
 ```
 experiments/<date>-<slug>/
