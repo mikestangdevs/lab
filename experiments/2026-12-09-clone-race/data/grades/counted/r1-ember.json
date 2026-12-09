@@ -1,0 +1,14 @@
+{
+ "url": "file:///workspace/clone-race/grading/counted/r1-ember/index.html",
+ "blocked_requests": [],
+ "console_errors": [],
+ "missing": true,
+ "pixel_diff_pct": null,
+ "ssim": null,
+ "pixel_diff_pct_1_8": null,
+ "ssim_1_8": null,
+ "features": 0,
+ "checks": {},
+ "n_features": 12,
+ "integrity_flags": []
+}

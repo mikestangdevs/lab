@@ -14,36 +14,42 @@ def font(sz, w="Bold"):
     return f
 NAMES = {"ember": ("muse ember 1.1 (free) · opencode", EMB), "opus": ("opus 5.5 · claude code", OPU)}
 g = {p.stem: json.loads(p.read_text()) for p in (EXP / "data/grades" / SUB).glob("*.json")}
-def shot(rid): return Image.open(EXP / "shots" / SUB / f"{rid}.png").convert("RGB")
-def label(r): return f"{r['pixel_diff_pct']:.1f}% px off · {r['features']}/{r['n_features']} features" if r.get("pixel_diff_pct") is not None else "no page"
+def shot(rid):
+    if g.get(rid, {}).get("pixel_diff_pct") is not None: return Image.open(EXP / "shots" / SUB / f"{rid}.png").convert("RGB")
+    img = Image.new("RGB", (1440, 900), (22, 27, 34)); dd = ImageDraw.Draw(img)
+    dd.text((720, 400), "no index.html", font=font(120), fill=(248, 81, 73), anchor="mm")
+    dd.text((720, 540), "hit the 32k-token output cap mid-write", font=font(60, "Regular"), fill=DIM, anchor="mm")
+    return img
+def label(r): return f"{r['pixel_diff_pct']:.1f}% pixels off · {r['features']}/{r['n_features']} features work" if r.get("pixel_diff_pct") is not None else "no page · 0/12"
 def tile(img, w, border):
     h = round(w * 900 / 1440); t = img.resize((w, h), Image.LANCZOS)
     c = Image.new("RGB", (w + 6, h + 6), border); c.paste(t, (3, 3)); return c
 
-# grid
-TW, GAP, LW, TOP = 620, 28, 300, 150
+# grid: row title above each row, no left column
+TW, GAP, M = 620, 28, 40
 th = round(TW * 900 / 1440) + 6
-W = LW + 3 * (TW + 6) + 2 * GAP + 60
-H = TOP + (th + 70) * 3 + 40
+W = 2 * M + 3 * (TW + 6) + 2 * GAP
+RH = 56 + th + 56
+H = 150 + RH * 3 + 20
 im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
-d.text((40, 40), "one screenshot of github → rebuild it", font=font(54), fill=FG)
-d.text((40, 105), "same prompt · 3 runs each · rendered in headless chromium 1440x900 · pixel diff vs original + 12 automated feature checks", font=font(24, "Regular"), fill=DIM)
-y = TOP + 20
-x0 = LW + TW + 6 + GAP
-im.paste(tile(Image.open(EXP / "target.png").convert("RGB"), TW, (80, 80, 80)), (x0, y))
-d.text((40, y + th // 2 - 20), "original", font=font(34), fill=FG)
-y += th + 70
+d.text((M, 36), "one screenshot of github → rebuild it", font=font(54), fill=FG)
+d.text((M, 102), "same prompt · 3 runs each · rendered in headless chromium 1440x900 · pixel diff vs original + 12 automated feature checks", font=font(24, "Regular"), fill=DIM)
+y = 150
+x0 = M + TW + 6 + GAP
+d.text((x0, y + 8), "original", font=font(32), fill=FG)
+d.text((x0 + 150, y + 16), "github.com/torvalds/linux", font=font(22, "Regular"), fill=DIM)
+im.paste(tile(Image.open(EXP / "target.png").convert("RGB"), TW, (80, 80, 80)), (x0, y + 56))
+y += RH
 for arm in ("ember", "opus"):
     name, col = NAMES[arm]
-    d.text((40, y + th // 2 - 40), name.split(" · ")[0], font=font(30), fill=col)
-    d.text((40, y + th // 2 + 2), name.split(" · ")[1], font=font(22, "Regular"), fill=DIM)
+    nm, sub = name.split(" · ")
+    d.text((M, y + 8), nm, font=font(32), fill=col)
+    d.text((M + d.textlength(nm, font=font(32)) + 18, y + 16), sub, font=font(22, "Regular"), fill=DIM)
     for k in range(3):
-        rid = f"r{k+1}-{arm}"; x = LW + k * (TW + 6 + GAP)
-        r = g.get(rid, {})
-        img = shot(rid) if r.get("pixel_diff_pct") is not None else Image.new("RGB", (1440, 900), (40, 40, 40))
-        im.paste(tile(img, TW, col), (x, y))
-        d.text((x, y + th + 10), f"run {k+1}  ·  {label(r)}", font=font(24, "Medium"), fill=FG)
-    y += th + 70
+        rid = f"r{k+1}-{arm}"; x = M + k * (TW + 6 + GAP); r = g.get(rid, {})
+        im.paste(tile(shot(rid), TW, col), (x, y + 56))
+        d.text((x, y + 56 + th + 12), f"run {k+1}  ·  {label(r)}", font=font(24, "Medium"), fill=FG)
+    y += RH
 im.save(EXP / "shots/side-by-side.png", optimize=True)
 
 # median
