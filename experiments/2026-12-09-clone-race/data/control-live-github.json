@@ -1,0 +1,107 @@
+{
+ "url": "https://github.com/torvalds/linux",
+ "blocked_requests": [],
+ "console_errors": [
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()",
+  "Failed to load resource: the server responded with a status of 405 ()"
+ ],
+ "pixel_diff_pct": 0.0,
+ "ssim": 1.0,
+ "checks": {
+  "f01_header_nav": {
+   "pass": true,
+   "why": "all 5"
+  },
+  "f02_header_search": {
+   "pass": true,
+   "why": "active element value='kernel'"
+  },
+  "f03_repo_tabs": {
+   "pass": true,
+   "why": "all 5"
+  },
+  "f04_tab_switch": {
+   "pass": true,
+   "why": "page text changed"
+  },
+  "f05_star": {
+   "pass": true,
+   "why": "page text changed"
+  },
+  "f06_notifications": {
+   "pass": true,
+   "why": "page text changed"
+  },
+  "f07_branch_menu": {
+   "pass": true,
+   "why": "page text changed"
+  },
+  "f08_code_menu": {
+   "pass": true,
+   "why": "required text count 6->10"
+  },
+  "f09_go_to_file_filter": {
+   "pass": false,
+   "why": "drivers visible=True, Documentation visible=True, 'dri' matches 3->3"
+  },
+  "f10_file_list": {
+   "pass": true,
+   "why": "13/13 file names visible"
+  },
+  "f11_about_sidebar": {
+   "pass": true,
+   "why": "all 4"
+  },
+  "f12_folder_click": {
+   "pass": true,
+   "why": "page text changed"
+  }
+ },
+ "features": 11,
+ "n_features": 12
+}

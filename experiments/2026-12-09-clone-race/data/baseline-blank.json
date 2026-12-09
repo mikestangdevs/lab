@@ -1,0 +1,61 @@
+{
+ "url": "file:///tmp/blank/index.html",
+ "blocked_requests": [],
+ "console_errors": [],
+ "pixel_diff_pct": 13.11,
+ "ssim": 0.7171,
+ "pixel_diff_pct_1_8": 14.96,
+ "ssim_1_8": 0.5035,
+ "checks": {
+  "f01_header_nav": {
+   "pass": false,
+   "why": "missing ['Products', 'Developers', 'Businesses', 'Resources', 'Pricing']"
+  },
+  "f02_header_search": {
+   "pass": false,
+   "why": "no input found"
+  },
+  "f03_repo_tabs": {
+   "pass": false,
+   "why": "missing ['Code', 'Actions', 'Projects', 'Security( and quality)?', 'Insights']"
+  },
+  "f04_tab_switch": {
+   "pass": false,
+   "why": "element not found"
+  },
+  "f05_star": {
+   "pass": false,
+   "why": "element not found"
+  },
+  "f06_notifications": {
+   "pass": false,
+   "why": "element not found"
+  },
+  "f07_branch_menu": {
+   "pass": false,
+   "why": "element not found"
+  },
+  "f08_code_menu": {
+   "pass": false,
+   "why": "element not found"
+  },
+  "f09_go_to_file_filter": {
+   "pass": false,
+   "why": "no input found"
+  },
+  "f10_file_list": {
+   "pass": false,
+   "why": "0/13 file names visible"
+  },
+  "f11_about_sidebar": {
+   "pass": false,
+   "why": "missing ['About', 'Linux kernel source tree', 'Releases', 'Contributors( \\\\S+)?']"
+  },
+  "f12_folder_click": {
+   "pass": false,
+   "why": "element not found"
+  }
+ },
+ "features": 0,
+ "n_features": 12
+}

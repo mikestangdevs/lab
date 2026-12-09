@@ -1,0 +1,11 @@
+<html><body style="font-family:sans-serif">
+<header><span>Products ▾</span> <span>Developers</span> <span>Businesses</span> <span>Resources</span> <span>Pricing</span>
+<input placeholder="Search"></header>
+<nav><button onclick="m.textContent='Actions page'">Actions</button><span>Code</span><span>Projects</span><span>Security and quality</span><span>Insights</span></nav>
+<button onclick="this.firstChild.textContent='Starred'">Star</button><button onclick="this.classList.toggle('on')">Notifications</button>
+<button onclick="bm.hidden=!bm.hidden">master</button><div id=bm hidden>Switch branches</div>
+<input id=g placeholder="Go to file" oninput="for(const r of document.querySelectorAll('.f'))r.hidden=!r.textContent.includes(this.value)">
+<button onclick="cm.hidden=false">Code</button><div id=cm hidden>Clone HTTPS https://github.com/torvalds/linux.git</div>
+<div id=m>
+<script>for(const f of ["Documentation","LICENSES","arch","block","certs","crypto","drivers","fs","include","init","io_uring","ipc","kernel"])document.write('<div class=f onclick="m.textContent=\'in '+f+'\'">'+f+'</div>')</script></div>
+<aside><h2>About</h2><p>Linux kernel source tree</p><h2>Releases</h2><h2>Contributors 20,450</h2></aside></body></html>
