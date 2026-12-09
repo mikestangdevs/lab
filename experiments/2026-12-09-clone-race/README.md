@@ -153,3 +153,7 @@ binary, and we didn't set the override. Observed output was far below any plausi
 Same retry rule as round 1. Run results are all reported, whatever they are. Pre-registered rule for round 2 headline: mean per
 model over all runs, round 1 and round 2 shown separately; round-2 Ember vs round-1 Opus is the comparison, with the cap difference
 stated.
+
+*Correction (added after the round-2 runs):* the heading above says "~11:50 CT", which was a guess. The commit that contains this
+section (`28e8320`) is stamped 2026-12-09 11:45:23 CT, and the first counted round-2 run started at 11:45:31 CT, so the design was
+committed before any round-2 counted run. Runs: r2-1 11:45–11:53, r2-2 11:53–12:01, r2-3 12:01–12:09 CT.

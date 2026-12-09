@@ -1,0 +1,77 @@
+{
+ "r2-1-ember": {
+  "run_id": "r2-1-ember",
+  "arm": "ember",
+  "model": "opencode/muse-ember-1.1-free",
+  "exit_code": 0,
+  "hard_killed": false,
+  "wall_s": 453.0,
+  "start_epoch": 1796838331.1957724,
+  "end_epoch": 1796838784.2309318,
+  "wall_cap_s": 1800,
+  "step_cap": 100,
+  "calls": 46,
+  "tool_calls": 50,
+  "input": 136986,
+  "cache_read": 3138136,
+  "output": 43034,
+  "reasoning": 53502,
+  "errors": [],
+  "billable_output": 96536,
+  "work_files": [
+   "index.html",
+   "target.png"
+  ],
+  "index_bytes": 73178
+ },
+ "r2-2-ember": {
+  "run_id": "r2-2-ember",
+  "arm": "ember",
+  "model": "opencode/muse-ember-1.1-free",
+  "exit_code": 0,
+  "hard_killed": false,
+  "wall_s": 532.1,
+  "start_epoch": 1796838784.2821403,
+  "end_epoch": 1796839316.3849783,
+  "wall_cap_s": 1800,
+  "step_cap": 100,
+  "calls": 56,
+  "tool_calls": 62,
+  "input": 161934,
+  "cache_read": 4362976,
+  "output": 47645,
+  "reasoning": 68579,
+  "errors": [],
+  "billable_output": 116224,
+  "work_files": [
+   "index.html",
+   "target.png"
+  ],
+  "index_bytes": 91361
+ },
+ "r2-3-ember": {
+  "run_id": "r2-3-ember",
+  "arm": "ember",
+  "model": "opencode/muse-ember-1.1-free",
+  "exit_code": 0,
+  "hard_killed": false,
+  "wall_s": 474.6,
+  "start_epoch": 1796839316.4255025,
+  "end_epoch": 1796839791.0149655,
+  "wall_cap_s": 1800,
+  "step_cap": 100,
+  "calls": 57,
+  "tool_calls": 67,
+  "input": 163228,
+  "cache_read": 3997908,
+  "output": 53130,
+  "reasoning": 62142,
+  "errors": [],
+  "billable_output": 115272,
+  "work_files": [
+   "index.html",
+   "target.png"
+  ],
+  "index_bytes": 96914
+ }
+}

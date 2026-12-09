@@ -88,3 +88,72 @@ network `labfg-int` → `labcr-egress` allowlist. OpenCode 1.19.6 (`opencode/mus
 131.0.6778.33 headless shell, Playwright 1.49.1, Python 3.13.5, numpy 2.5.5, pillow 13.0.0, scikit-image 0.26.0.
 Images: `shots/side-by-side.png` (all runs), `shots/median.png` (median run by pixel diff: Ember r1 = no page, Opus r2),
 per-run renders in `shots/counted/`.
+
+---
+
+# Round 2: Ember with the output cap raised (added 2026-12-09, runs 11:45–12:09 CT)
+
+Round 1 above is unchanged. The round 2 design commit `28e8320` is stamped 11:45:23 CT and the first round-2 run started 11:45:31 CT. Round 2 reruns **Muse Ember 1.1 only**, 3 runs, with OpenCode's per-response output cap raised from
+its 32,000 default to 270,000 (`OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX=270000`, equal to the model's `limit.output` in the pinned
+snapshot). Everything else is identical (target, prompt, sandbox with pip still blocked, 30-min wall cap, 100-step cap, grader).
+Opus is **not rerun**; its round-1 runs are the comparison. The design note, written before the runs, is the "Round 2" section
+of `README.md` (commit `28e8320`).
+
+![round 2 side by side](shots/side-by-side-r2.png)
+
+**Cap-check smoke (not counted):** same long-write prompt twice. Default cap: stopped with reason `length` at exactly 32,000 tokens,
+write failed. Cap raised: one response of 76,276 tokens, file written correctly. So the setting works, and responses can go past 32k.
+
+## Round 2 headline
+
+**3 of 3 Ember runs shipped a page.** All three are closer to the original than any Opus run on full-res pixel diff and SSIM, and
+Ember has more working features. It is about 4x slower. (The cap was raised for Ember only, and the harnesses differ.)
+
+## Every run (round 2 Ember, with the round 1 Opus runs)
+
+| model | run | pixel diff % (full) ↓ | SSIM (full) ↑ | pixel diff % (1/8) ↓ | SSIM (1/8) ↑ | features ↑ | wall | model calls | output tok (+ reasoning) | largest single response | how it ended |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ember r2 | 1 | 5.09 | 0.8777 | 1.37 | 0.9579 | 11/12 | 7.5 min | 46 | 43,034 (+53,502) | 23,991 | finished (stop) |
+| ember r2 | 2 | 5.49 | 0.8718 | 2.44 | 0.9177 | 12/12 | 8.9 min | 56 | 47,645 (+68,579) | 38,310 | finished (stop) |
+| ember r2 | 3 | 5.78 | 0.8497 | 0.96 | 0.9704 | 12/12 | 7.9 min | 57 | 53,130 (+62,142) | 38,592 | finished (stop) |
+| **ember r2 mean** | 1-3 | **5.45** | **0.8664** | **1.59** | **0.9487** | **11.67/12** (35/36) | 8.1 min | 53.0 | 47,936 (+61,408) | | |
+| opus (round 1) | 1 | 7.35 | 0.8017 | 2.37 | 0.8999 | 10/12 | 2.3 min | 6 | 16,804 | | |
+| opus (round 1) | 2 | 7.32 | 0.7912 | 1.79 | 0.9198 | 11/12 | 2.3 min | 4 | 17,291 | | |
+| opus (round 1) | 3 | 6.24 | 0.8320 | 2.10 | 0.9156 | 10/12 | 2.1 min | 4 | 15,698 | | |
+| **opus mean** | 1-3 | **6.97** | **0.8083** | **2.09** | **0.9118** | **10.33/12** (31/36) | 2.2 min | 4.7 | 16,598 | | |
+
+("Largest single response" = max of output + reasoning tokens in one model response; round 1's cut-off responses were exactly 32,000.)
+Cost: Ember $0. Opus $1.55 total at Claude Code's list-price estimate (flat-rate plan).
+
+Ember r2 feature failures: run 1 failed #9 (go-to-file filter: typing "dri" didn't filter or show more results). Runs 2 and 3 passed all 12.
+Integrity scan: no raster files, `data:image` URIs or base64 blobs; no blocked render-time requests; no console errors. Every
+r2 run again tried `pip install` (blocked) and decoded the PNG by hand with zlib.
+
+## Did the cap matter?
+
+Yes, in 2 of 3 runs. Runs 2 and 3 each had one response of ~38.3k tokens (38,310 and 38,592), which would have been cut off at
+32,000 in round 1. Run 1 never went over 24k. So with the old cap, runs 2 and 3 would have hit the same wall as round-1 runs 1
+and 2 (that's an inference; it wasn't rerun with the old cap).
+
+## What surprised me
+
+1. **The failure was the setting, not the model.** With the cap raised, the same free model went from 1 of 3 shipped to 3 of 3.
+2. **Its round-2 pages are not as close as round 1's one lucky page.** Round 1 run 3 scored 3.55%; the round 2 pages are 5.09–5.78%.
+   All four finished Ember pages: mean 4.98%. So "~2x closer than Opus" from round 1 was a one-run result; the round-2 gap is 5.45% vs 6.97%.
+3. Ember's pixel and SSIM lead is small at coarse scale: at 1/8 scale its run 2 (2.44%) is worse than every Opus run (1.79–2.37%).
+   Ember's mean is still better (1.59% vs 2.09%).
+4. The price is time and tokens: ~8.1 min vs 2.2 min per run (3.7x), ~48k output + ~61k reasoning tokens vs ~16.6k.
+
+## Round 2 caveats
+
+- **The cap was raised for Ember only.** Opus was not rerun, because it never came near a cap (15.7–17.3k output tokens for a whole
+  run). Claude Code 2.1.330 resolves its max output tokens from the model's capabilities and accepts `CLAUDE_CODE_MAX_OUTPUT_TOKENS`;
+  I couldn't read the default for Opus 5.5 from the binary and didn't set it.
+- Round 2 Ember ran alone, one run at a time; round 1 ran in pairs with Opus. Different time of day on a hosted free endpoint (it can
+  change server-side).
+- Still: different harnesses (OpenCode vs Claude Code), one target, n=3 per model. Ember's three runs differ by 0.7 points, Opus's by 1.1; the
+  gap between means (1.5 points) is bigger than each model's spread, but this is 3 vs 3 on one page.
+- Ember raised its cap only after round 1 looked bad. That's the order things happened in, and round 1 is still reported in full above.
+- Round 1 is not replaced: Ember's round-1 means (all 3 / finished-only) remain in the tables above.
+
+Raw logs for round 2 and the cap-check smoke: `data/counted-r2-runs.tar.gz`. Per-run renders: `shots/counted-r2/`.
