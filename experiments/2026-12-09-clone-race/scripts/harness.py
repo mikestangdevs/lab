@@ -15,6 +15,7 @@ NET = "labfg-int"
 PROXY = "http://labcr-egress:3128"
 MAX_STEPS = 100
 UID, GID = os.getuid(), os.getgid()
+OUTPUT_CAP = os.environ.get("CR_OUTPUT_TOKEN_MAX")   # round 2: raises OpenCode's per-response output cap (ember arm only); unset = round-1 default (32000)
 ARMS = {"ember": "opencode/muse-ember-1.1-free", "opus": "opus"}
 
 def docker_cmd(arm, name, work, logs, prompt_file, wall):
@@ -29,8 +30,9 @@ def docker_cmd(arm, name, work, logs, prompt_file, wall):
         c += ["-v", f"{OPENCODE_BIN}:/usr/local/bin/opencode:ro",
               "-e", "OPENCODE_CONFIG=/cfg/opencode.json",
               "-e", "OPENCODE_MODELS_PATH=/cfg/models-snapshot-2026-12-09.json",
-              "-e", "OPENCODE_DISABLE_MODELS_FETCH=1", "-e", "OPENCODE_DISABLE_AUTOUPDATE=1",
-              IMAGE] + t + ["sh", "-c", f'exec opencode run --format json --title {name} -m {ARMS[arm]} --auto "$(cat /task/PROMPT.md)"']
+              "-e", "OPENCODE_DISABLE_MODELS_FETCH=1", "-e", "OPENCODE_DISABLE_AUTOUPDATE=1"]
+        if OUTPUT_CAP: c += ["-e", f"OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX={OUTPUT_CAP}"]
+        c += [IMAGE] + t + ["sh", "-c", f'exec opencode run --format json --title {name} -m {ARMS[arm]} --auto "$(cat /task/PROMPT.md)"']
     else:
         c += ["-v", f"{CLAUDE_BIN}:/usr/local/bin/claude:ro",
               "-e", "DISABLE_AUTOUPDATER=1", "-e", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",

@@ -117,3 +117,39 @@ the token was refreshed by running the same Claude Code binary once on the host,
 
 `PROMPT.md`, `target.png`, `configs/`, `scripts/`, `data/` (controls, smoke, per-run grades, raw logs gzipped),
 `shots/` (renders and side-by-sides), `results.md`. Raw runs live in `~/lab/runs-cr/` on the Spark (not in git).
+
+
+## Round 2 (added 2026-12-09, ~11:50 CT, before any round-2 counted run)
+
+**Reason.** In round 1, Ember runs 1 and 2 never wrote `index.html`: the response that was supposed to write it was cut off at
+exactly 32,000 tokens (output + reasoning), OpenCode's default per-response output cap. That left Ember with 1 finished run out
+of 3 and made the comparison about the cap rather than the cloning. Michael asked for a rerun with the cap raised.
+Round 1 is kept in full in `results.md` and is not edited or replaced.
+
+**Where the cap comes from.** In OpenCode 1.19.6 the max output tokens sent per response is
+`min(model.limit.output, OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX || 32000)`. The pinned snapshot lists `limit.output = 270000` for
+`muse-ember-1.1-free` (context 1,048,576), so round 1 was capped by the 32000 fallback, not by the model.
+
+**Exact change (Ember arm only).** One added env var in the docker command:
+`-e OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX=270000`, set through `CR_OUTPUT_TOKEN_MAX=270000` in `scripts/harness.py`
+(= the model's real max output from the snapshot). Nothing else changes: same `opencode.json` (steps 100), same snapshot sha256,
+same binary, prompt, `target.png`, sandbox (pip/npm stay blocked, as for Opus), 30-min wall cap, 100-step cap, egress
+allowlist, grader, features and scoring. The Opus arm is not rerun and uses its round-1 runs; the cap was raised for
+Ember only.
+
+**Cap-check smoke (not counted, `data/smoke/smoke2-cap-check.tar.gz`, prompt `data/smoke/smoke-longout-PROMPT.md`).**
+Both runs got the same prompt: write a 5000-line file in ONE write call, literal text, no scripts.
+- default (round-1 setting): the response stopped with reason `length` at exactly 32,000 tokens (31,686 output + 314 reasoning),
+  the write errored, no file.
+- `OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX=270000`: one response of 76,276 tokens (75,086 output + 1,190 reasoning), finish
+  reason `tool-calls`, file written correctly (5000 lines, 245,000 bytes). The cap changed, and a response can go past 32,000.
+
+**Opus / Claude Code cap (caveat).** Opus is not rerun because it never came near a cap: round-1 Opus used 15.7k-17.3k output
+tokens for a whole run (all turns together). Claude Code 2.1.330 resolves its max output tokens at runtime from the model's
+capabilities and accepts `CLAUDE_CODE_MAX_OUTPUT_TOKENS` as an override. I could not read the exact default for Opus 5.5 from the
+binary, and we didn't set the override. Observed output was far below any plausible cap.
+
+**Schedule.** 3 counted Ember runs, one after another (ids `r2-1-ember`, `r2-2-ember`, `r2-3-ember`), with no Opus run beside them.
+Same retry rule as round 1. Run results are all reported, whatever they are. Pre-registered rule for round 2 headline: mean per
+model over all runs, round 1 and round 2 shown separately; round-2 Ember vs round-1 Opus is the comparison, with the cap difference
+stated.
