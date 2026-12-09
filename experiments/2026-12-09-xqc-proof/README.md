@@ -4,7 +4,9 @@ a claude code statusline + hook that yells at you when your session $ goes verti
 
 one file. python3 stdlib only. no deps.
 
-![takeover](preview-takeover.png)
+![xqc-proof live demo](demo.gif)
+
+Full recording: [demo.mp4](demo.mp4) (1280×784, 30 fps, silent — real screen capture, no audio track)
 
 `demo.mp4` is a real screen recording (1280x784, 17.5s, silent): a real terminal window (xfce4-terminal in Xvfb, captured with ffmpeg x11grab) running a real Claude Code 2.1.341 session on Opus 5.5 inside tmux. the prompt is `write a python fizzbuzz one-liner`, the threshold is `XQC_THRESHOLD_USD=0.01`, and the real cost of that one turn was **$0.16**, which trips the yell live. nothing is rendered or mocked. the only edit: x11grab sometimes catches the tmux popup mid-repaint, so `export_clip.py` records at 60fps and, for the 30fps cut, swaps a torn frame for the neighbouring clean real frame (10 swaps, 1 repeat, out of 525 frames). `record_demo.sh` is the capture script.
 
