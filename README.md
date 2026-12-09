@@ -2,7 +2,15 @@
 
 Reproducible experiments on AI coding agents, models, harnesses and dev tools. Each experiment lives in `experiments/<YYYY-MM-DD>-<slug>/`. Its `README.md` is the pre-registered plan (committed before counted runs) naming the question, contenders, tasks, scoring rule and budgets. Alongside it are `results.md`, `scripts/`, `data/` (per-run outputs and compressed logs), and `shots/` or `images/`. Tool and model versions, commit SHAs and hardware are pinned so every run can be repeated. No secrets are ever committed here.
 
-## Latest: Clone Race — Muse Ember 1.1 vs Claude Opus 5.5 (Round 2)
+## Latest: xqc-proof — Claude Code Burn-Alert Statusline & Hook
+
+Single-file Python 3 statusline + hook that watches live Claude Code session `$` burn and fast-mode / extra-credit usage, firing a flashing red terminal takeover when tripped.
+
+Full setup, script, and notes: [experiments/2026-12-09-xqc-proof](experiments/2026-12-09-xqc-proof/) · Full MP4: [demo.mp4](experiments/2026-12-09-xqc-proof/demo.mp4)
+
+![xqc-proof live demo](experiments/2026-12-09-xqc-proof/demo.gif)
+
+## Recent: Clone Race — Muse Ember 1.1 vs Claude Opus 5.5 (Round 2)
 
 Given one screenshot of `github.com/torvalds/linux` (1440×900, logged out), build a working single-file clone from scratch.
 
