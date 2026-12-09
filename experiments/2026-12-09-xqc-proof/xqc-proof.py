@@ -24,7 +24,7 @@ class Config:
         self.fast_min = float(e("XQC_FAST_MIN_USD", 5))           # fast/extra-credit session $ that trips it
         self.trip_on_fast = e("XQC_TRIP_ON_FAST", "1") != "0"
         self.block = e("XQC_BLOCK", "0") == "1"                   # hook stops Claude when tripped
-        self.takeover = e("XQC_TTY", "0") == "1"                  # strobe the whole terminal from the statusline (see README caveat)
+        self.takeover = e("XQC_TTY", "0") == "1"                  # strobe the whole terminal from the statusline: tmux popup if in tmux, else raw tty (see README caveat)
         self.cooldown = float(e("XQC_COOLDOWN_SECS", 600))        # min secs between takeovers per session
         self.secs = float(e("XQC_TTY_SECS", 5))              # takeover length
         self.hz = float(e("XQC_STROBE_HZ", 4))                    # strobe cycles/sec; 0 = steady, no flashing
@@ -130,7 +130,7 @@ def takeover_canvas(cols, rows, cost, weekly, t, hz=4.0):
     cv = Canvas(cols, rows, fg, bg)
     shift = int(t * 8)
     pct = "%g%% WEEKLY LIMIT" % weekly if weekly is not None else "NOT EVEN PLAN USAGE"
-    if cols < 62 or rows < 26:                                  # small terminal: compact yell
+    if cols < 62 or rows < 23:                                  # small terminal: compact yell
         mid = rows // 2 - 3
         cv.put(max(mid - 1, 0), 0, stripe("/", cols, shift), fg=edge)
         cv.center(mid + 1, "!!! XQC ALERT !!!")
@@ -145,6 +145,7 @@ def takeover_canvas(cols, rows, cost, weekly, t, hz=4.0):
         cv.put(r, 0, "█", edge, bg); cv.put(r, cols - 1, "█", edge, bg)
     cv.put(1, 2, stripe("/", cols - 4, shift), fg=edge)
     cv.put(rows - 2, 2, stripe("\\", cols - 4, -shift), fg=edge)
+    gap = 2 if rows >= 26 else 1
     o = max(0, (rows - 26) // 2)                               # roomy terminal: center the block vertically
     big(cv, 3 + o, "XQC ALERT", fg)
     amt = usd(cost)
@@ -159,7 +160,7 @@ def takeover_canvas(cols, rows, cost, weekly, t, hz=4.0):
         cv.center(11 + o, amt)
     cv.center(15 + o, "BURNED  |  %s" % pct, fg=YEL if hot else WHITE)
     for i, line in enumerate(ROAST):
-        cv.center(17 + o + i * 2, line[:cols - 4], fg=fg)
+        cv.center(17 + o + i * gap, line[:cols - 4], fg=fg)
     return cv
 
 def card_canvas(cols, rows, cost):
@@ -211,6 +212,19 @@ def run_takeover(tty, cfg, cost, weekly, secs=None):
         time.sleep(1.2)
     finally:
         w("\x1b[?25h\x1b[?1049l")
+
+def tmux_popup(cost, weekly):
+    """Inside tmux: pop a borderless full-window popup running --takeover. Overlays Claude Code without touching its screen."""
+    if not os.environ.get("TMUX") or not shutil.which("tmux"):
+        return False
+    import subprocess
+    cmd = "%s %s --takeover --cost %.2f%s" % (sys.executable, os.path.abspath(__file__), cost, " --weekly %s" % ("none" if weekly is None else "%g" % weekly))
+    try:
+        subprocess.Popen(["tmux", "display-popup", "-B", "-E", "-w", "100%", "-h", "100%", cmd], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        return True
+    except OSError:
+        return False
 
 def takeover_detached(cfg, cost, weekly):
     """Fork the yell into the background so the statusline still returns instantly."""
@@ -287,20 +301,38 @@ def statusline_text(a, now=None, width=None):
     line = "%s | %s | %s | %s" % (c(col, "xqc-proof"), c(col, usd(a["cost"]) + " burned"), c(DIM, wk, False), c(col, badge))
     if not a["tripped"]:
         return line
-    cols = min(int(os.environ.get("COLUMNS", 80) or 80), 62)
-    return "\n".join([line] + banner_canvas(cols, a["cost"], a["weekly"], int(now) % 2 == 0).lines())
+    cols, rows = term_size()
+    return "\n".join([line] + banner_canvas(cols, rows, a["cost"], a["weekly"], int(now) % 2 == 0).lines())
 
-def banner_canvas(cols, cost, weekly, hot):
-    """In-band yell: a tall flashing banner Claude Code itself draws as the status line (flips each refresh)."""
+def term_size():
+    """Claude Code gives the statusline no tty, so measure the ancestor's. Falls back to $COLUMNS/80x24."""
+    tty = open_tty()
+    try:
+        sz = os.get_terminal_size(tty.fileno()) if tty else None
+    except OSError:
+        sz = None
+    if sz:
+        return min(sz.columns - 4, 100), sz.lines
+    return min(int(os.environ.get("COLUMNS", 80) or 80) - 4, 100), 24
+
+def banner_canvas(cols, rows, cost, weekly, hot):
+    """In-band yell Claude Code draws itself (flips each refresh). Tall block-letter version if the terminal has room, else 6 rows."""
     bg, fg = (RED, WHITE) if hot else (BLACK, RED)
-    cv = Canvas(cols, 12, fg, bg)
     pct = "%g%% WEEKLY LIMIT" % weekly if weekly is not None else "NOT EVEN PLAN USAGE"
+    tall = rows >= 40 and cols >= 56
+    cv = Canvas(cols, 12 if tall else 6, fg, bg)
+    h = cv.rows
     cv.put(0, 1, stripe("/", cols - 2, int(time.time() * 8)), fg=fg)
-    big(cv, 1, "XQC ALERT", fg) if cols >= 56 else cv.center(3, "XQC ALERT")
-    cv.center(7, "%s BURNED  |  %s" % (usd(cost), pct), fg=YEL if hot else WHITE)
+    cv.put(h - 1, 1, stripe("\\", cols - 2, -int(time.time() * 8)), fg=fg)
+    if tall:
+        big(cv, 1, "XQC ALERT", fg)
+        cv.center(7, "%s BURNED  |  %s" % (usd(cost), pct), fg=YEL if hot else WHITE)
+        first = 8
+    else:
+        cv.center(1, "!!! XQC ALERT !!!  %s BURNED  |  %s" % (usd(cost), pct), fg=YEL if hot else WHITE)
+        first = 2
     for i, line in enumerate(ROAST):
-        cv.center(8 + i, line[:cols - 2], fg=fg)
-    cv.put(11, 1, stripe("\\", cols - 2, -int(time.time() * 8)), fg=fg)
+        cv.center(first + i, line[:cols - 2], fg=fg)
     return cv
 
 def load_state(cfg, sid):
@@ -324,7 +356,7 @@ def statusline(p, cfg, now=None):
     st = load_state(cfg, sid)
     st.update(cost=a["cost"], weekly=a["weekly"], fast=a["fast"], credits=a["credits"], tripped=a["tripped"], seen=now)
     if a["tripped"] and cfg.takeover and due(cfg, st, now):
-        if takeover_detached(cfg, a["cost"], a["weekly"]):
+        if tmux_popup(a["cost"], a["weekly"]) or takeover_detached(cfg, a["cost"], a["weekly"]):
             st["last_takeover"] = now
     save_state(cfg, sid, st)
     return statusline_text(a, now)
@@ -349,9 +381,12 @@ def hook(p, cfg, block=None, now=None):
     if due(cfg, st, now, "last_hook"):
         st["last_hook"] = now
         save_state(cfg, sid, st)
-        tty = open_tty() if cfg.takeover and due(cfg, st, now) else None   # fails inside Claude Code hooks; works from a shell
-        if tty:
-            run_takeover(tty, cfg, a["cost"], a["weekly"])
+        if cfg.takeover and due(cfg, st, now):
+            if tmux_popup(a["cost"], a["weekly"]):
+                st["last_takeover"] = now
+            elif (tty := open_tty()):                        # no tty inside Claude Code hooks; works from a shell
+                run_takeover(tty, cfg, a["cost"], a["weekly"])
+            save_state(cfg, sid, st)
         out["systemMessage"] = "\n".join(["!!! XQC ALERT !!! %s BURNED | %s" % (usd(a["cost"]), wk), *ROAST])
         out["terminalSequence"] = "\x07\x1b]2;XQC ALERT %s BURNED\x07\x07" % usd(a["cost"])
     if block:
@@ -520,7 +555,8 @@ def main(argv):
         return watch(cfg)
     if "--takeover" in argv:
         tty = open_tty() or sys.stdout
-        return run_takeover(tty, cfg, float(arg("--cost", 564.40)), float(arg("--weekly", 0)))
+        wk = arg("--weekly", "0")
+        return run_takeover(tty, cfg, float(arg("--cost", 564.40)), None if wk == "none" else float(wk))
     if "--version" in argv:
         return print(VERSION)
     try:

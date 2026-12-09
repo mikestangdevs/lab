@@ -17,7 +17,7 @@ class T(unittest.TestCase):
     def test_over_threshold_banner(self):
         p = dict(PLAN, cost={"total_cost_usd": 120})
         o = run([], p).stdout
-        self.assertIn("OVER LIMIT", o); self.assertGreater(len(o.splitlines()), 10)
+        self.assertIn("OVER LIMIT", o); self.assertGreaterEqual(len(o.splitlines()), 7); self.assertIn("XQC ALERT", o)
     def test_fast_mode_extra_credits(self):
         o = run([], FAST).stdout
         self.assertIn("FAST+EXTRA CREDITS", o); self.assertIn("0% weekly", o)
