@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sculta — live pipe-language 3D modeler</title>
+<style>
+:root { --bg:#0c0e11; --panel:#14171c; --line:#252a32; --ink:#e9e6df; --dim:#8a8f98; --amber:#ffb547; --ok:#6fdc9a; --bad:#ff6b5e;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--sans); }
+body { display: grid; grid-template-rows: auto 1fr; min-height: 100vh; }
+header { display: flex; align-items: baseline; gap: 18px; padding: 22px 28px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+h1 { margin: 0; font-size: 34px; letter-spacing: -0.02em; font-weight: 800; }
+h1 span { color: var(--amber); }
+.tag { color: var(--dim); font-size: 15px; }
+.presets { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: 600 14px var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; cursor: pointer; }
+button:hover { border-color: var(--amber); }
+button.on { background: var(--amber); color: #1a1205; border-color: var(--amber); }
+main { display: grid; grid-template-columns: minmax(340px, 0.9fr) 1.3fr; gap: 0; min-height: 0; }
+.left { display: flex; flex-direction: column; border-right: 1px solid var(--line); min-height: 0; }
+.label { font: 700 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); padding: 14px 22px 6px; display: flex; justify-content: space-between; }
+textarea { flex: 1; min-height: 260px; margin: 0 14px; padding: 14px; resize: none; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px;
+  font: 15px/1.6 var(--mono); tab-size: 2; outline: none; white-space: pre; scrollbar-color: #3a404a transparent; }
+textarea:focus { border-color: #4a4130; }
+#sliders { padding: 4px 22px 8px; display: grid; gap: 4px; }
+.sl { display: grid; grid-template-columns: 82px 1fr 64px; align-items: center; gap: 12px; font: 14px var(--mono); }
+.sl b { color: var(--amber); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.sl output { text-align: right; color: var(--ink); }
+input[type=range] { accent-color: var(--amber); width: 100%; }
+#err { margin: 0 14px 14px; padding: 10px 14px; border-radius: 10px; background: #2a1312; border: 1px solid #5c2420; color: #ffb3aa; font: 14px/1.5 var(--mono); white-space: pre-wrap; display: none; }
+details { margin: 0 14px 16px; color: var(--dim); font-size: 14px; }
+details pre { font: 12px/1.5 var(--mono); white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; max-height: 260px; overflow: auto; color: #c9c5bc; }
+.right { display: flex; flex-direction: column; min-height: 0; }
+.bar { display: flex; gap: 6px; padding: 12px 18px; align-items: center; flex-wrap: wrap; }
+.bar .sp { flex: 1; }
+.stage { flex: 1; margin: 0 18px; border-radius: 14px; background: linear-gradient(#f5f7fb, #ebedf4); border: 1px solid var(--line);
+  display: grid; place-items: center; min-height: 360px; position: relative; overflow: hidden; }
+.stage img { max-width: 100%; max-height: 100%; object-fit: contain; transition: opacity .15s; }
+.stage.stale img { opacity: 0.45; }
+.stage .ph { position: absolute; color: #6b7280; font: 14px var(--mono); }
+#stats { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 14px 230px 24px 22px; min-height: 84px; font: 15px var(--mono); color: var(--dim); }
+#stats b { color: var(--ink); font-weight: 600; }
+#stats .ok { color: var(--ok); } #stats .bad { color: var(--bad); }
+#stats .hot { color: var(--amber); }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } .left { border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sculta<span>.</span></h1>
+  <div class="tag">Pipe-language 3D modeling: real Rust kernel, compiled to WASM, running in this tab</div>
+  <div class="presets" id="presets"></div>
+</header>
+<main>
+  <section class="left">
+    <div class="label"><span>Sculta-Pipe source</span><span id="dirty"></span></div>
+    <textarea id="src" spellcheck="false" autocomplete="off"></textarea>
+    <div class="label"><span>Parameters: any <i>name = number</i> line</span></div>
+    <div id="sliders"></div>
+    <div id="err"></div>
+    <details><summary>Language reference (from the engine)</summary><pre id="spec">loading…</pre></details>
+  </section>
+  <section class="right">
+    <div class="bar" id="views"><span class="sp"></span><button id="dlglb">↓ GLB</button><button id="dlstl">↓ STL</button></div>
+    <div class="stage" id="stage"><div class="ph" id="ph">booting engine…</div><img id="img" alt=""></div>
+    <div id="stats"></div>
+  </section>
+</main>
+<script>
+const PRESETS = {
+flange: `# bolted flange plate
+w = 4.0
+d = 2.0
+t = 0.4
+bore = 0.5
+bolt = 0.25
+flange = box(w, d, t)
+  | bevel("vertical", 0.2, segs=4)
+  | mat("steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(bore, 1))
+  | cut(cyl(bolt, 1), at=[(-w/2+0.6,-d/4,0), (-w/2+0.6,d/4,0), (w/2-0.6,-d/4,0), (w/2-0.6,d/4,0)])`,
+gear: `# spur gear
+teeth = 18
+module = 0.1
+thick = 0.3
+hole = 0.25
+g = gear(teeth, m=module, h=thick, bore=hole)
+  | mat("brass", color=(0.9, 0.68, 0.3), metallic=1, roughness=0.3)`,
+vase: `# revolved vase
+belly = 0.6
+neck = 0.25
+height = 2.0
+wall = 0.04
+vase = revolve([(0.35, 0), (belly, height*0.35), (neck, height*0.8), (neck*1.4, height)], segs=64)
+  | shell(wall)
+  | smooth(40)
+  | mat("glaze", color=(0.15, 0.55, 0.6), roughness=0.2)`,
+mug: `# mug with handle
+r = 0.5
+h = 1.1
+wall = 0.06
+grip = 0.3
+mug = cyl(r, h, segs=64)
+  | add(torus(grip, 0.06) | rot(90, 0, 0) | move(r, 0, 0))
+  | cut(cyl(r - wall, h, segs=64, at=(0, 0, wall)))
+  | smooth(40)
+  | mat("ceramic", color=(0.92, 0.42, 0.3), roughness=0.4)`,
+plate: `# perforated plate
+n = 5
+pitch = 0.5
+hole = 0.15
+plate = box(n*pitch + 0.4, 1.4, 0.2)
+  | bevel("vertical", 0.2, segs=4)
+  | cut([cyl(hole, 1, at=(-(n-1)*pitch/2 + i*pitch, 0, 0)) for i in range(n)])
+  | mat("anodized", color=(0.35, 0.3, 0.85), metallic=0.6, roughness=0.35)`,
+text: `# extruded type
+size = 0.6
+depth = 0.15
+logo = text3d("SCULTA", height=size, depth=depth)
+  | mat("gold", color=(1.0, 0.78, 0.3), metallic=1, roughness=0.2)`,
+};
+const VIEWS = ["iso", "quad", "front", "top", "right"];
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder(), dec = new TextDecoder();
+let mod, X, session = 0, view = "iso", pending = false, busy = false, imgURL = null, sliderSig = "";
+
+async function boot() {
+  mod = await WebAssembly.compileStreaming(fetch("sculta.wasm"));
+  await fresh();
+  X.sculta_spec(0, 0); $("spec").textContent = dec.decode(result());
+}
+async function fresh() { X = (await WebAssembly.instantiate(mod, {})).exports; session = 0; }
+function result() {
+  const b = new Uint8Array(X.memory.buffer, X.sculta_result_ptr(), X.sculta_result_len()).slice();
+  if (X.sculta_result_is_err()) throw new Error(dec.decode(b));
+  return b;
+}
+function withStr(s, f) {
+  const b = enc.encode(s), p = X.sculta_alloc(b.length);
+  new Uint8Array(X.memory.buffer, p, b.length).set(b);
+  try { return f(p, b.length); } finally { X.sculta_dealloc(p, b.length); }
+}
+const fmt = (n, d = 3) => Number(n).toFixed(d).replace(/\.?0+$/, "");
+
+// ---- live loop: one evaluation at a time, always on the latest source ----
+function schedule() { pending = true; $("stage").classList.add("stale"); if (!busy) setTimeout(run, 0); }
+async function run() {
+  if (!pending) return;
+  pending = false; busy = true;
+  try { await evaluate($("src").value); }
+  catch (e) { if (e instanceof WebAssembly.RuntimeError) { await fresh(); showErr("engine trapped: " + e.message + " (restarted)"); } else showErr(e.message); }
+  busy = false;
+  if (pending) setTimeout(run, 0); else $("stage").classList.remove("stale");
+}
+async function evaluate(code) {
+  const id = X.sculta_session_new();
+  let obs, png, t0 = performance.now(), tEval, tRender;
+  try {
+    withStr(code, (p, l) => X.sculta_session_eval(id, p, l, 0, 1));
+    obs = JSON.parse(dec.decode(result()));
+    tEval = performance.now() - t0; t0 = performance.now();
+    if (view === "quad") X.sculta_session_export_scene_png(id, 720);
+    else withStr(view, (p, l) => X.sculta_session_export_scene_png_view(id, p, l, 720));
+    png = result(); tRender = performance.now() - t0;
+  } catch (e) { X.sculta_session_free(id); throw e; }
+  if (session) X.sculta_session_free(session);
+  session = id;
+  if (imgURL) URL.revokeObjectURL(imgURL);
+  imgURL = URL.createObjectURL(new Blob([png], { type: "image/png" }));
+  $("img").src = imgURL; $("ph").style.display = "none";
+  showErr(obs.warnings && obs.warnings.length ? "warnings:\n" + obs.warnings.join("\n") : "");
+  stats(obs, tEval, tRender, png.length);
+}
+function stats(obs, tEval, tRender, bytes) {
+  const parts = Object.entries(obs.parts || {});
+  let V = 0, F = 0, vol = 0, wt = true, g = 0;
+  for (const [, p] of parts) { V += p.verts; F += p.faces; vol += p.volume; wt = wt && p.watertight; g += p.genus; }
+  const sz = parts.length ? parts[parts.length - 1][1].size.map(v => fmt(v, 2)).join(" × ") : "—";
+  $("stats").innerHTML =
+    `<span>eval <b class="hot">${tEval.toFixed(1)} ms</b></span><span>render <b class="hot">${tRender.toFixed(1)} ms</b></span>` +
+    `<span>parts <b>${parts.length}</b></span><span>verts <b>${V}</b></span><span>faces <b>${F}</b></span>` +
+    `<span>watertight <b class="${wt ? "ok" : "bad"}">${wt ? "yes" : "NO"}</b></span><span>genus <b>${g}</b></span>` +
+    `<span>volume <b>${fmt(vol)}</b></span><span>size <b>${sz}</b></span><span>png <b>${(bytes / 1024).toFixed(0)} KB</b></span>`;
+}
+function showErr(msg) { $("err").textContent = msg; $("err").style.display = msg ? "block" : "none"; }
+
+// ---- sliders: every top-level `name = number` line becomes a live control ----
+const SCALAR = /^([A-Za-z_]\w*)\s*=\s*(-?\d+(?:\.\d+)?)\s*$/;
+function scalars(code) { return code.split("\n").map((l, i) => { const m = l.match(SCALAR); return m && { name: m[1], val: m[2], line: i }; }).filter(Boolean); }
+function buildSliders(force) {
+  const list = scalars($("src").value), sig = list.map(s => s.name).join(",");
+  if (!force && sig === sliderSig) { list.forEach(s => { const r = $("s_" + s.name); if (r && document.activeElement !== r) { r.value = s.val; r.nextElementSibling.value = s.val; } }); return; }
+  sliderSig = sig; $("sliders").innerHTML = "";
+  if (!list.length) { $("sliders").innerHTML = `<div class="sl" style="color:var(--dim)">add a line like <b>r = 0.5</b></div>`; return; }
+  for (const s of list) {
+    const v = parseFloat(s.val), isInt = !s.val.includes(".") && Math.abs(v) >= 2;
+    const lo = isInt ? Math.max(1, Math.floor(v / 3)) : v < 0 ? v * 3 : 0;
+    const hi = isInt ? Math.max(v * 3, 10) : v > 0 ? +(v * 3).toPrecision(3) : 1;
+    const step = isInt ? 1 : +((hi - lo) / 300).toPrecision(2);
+    const row = document.createElement("label"); row.className = "sl";
+    row.innerHTML = `<b>${s.name}</b><input type="range" id="s_${s.name}" min="${lo}" max="${hi}" step="${step}" value="${v}"><output>${s.val}</output>`;
+    row.querySelector("input").addEventListener("input", e => setScalar(s.name, e.target.value, isInt));
+    $("sliders").appendChild(row);
+  }
+}
+function setScalar(name, raw, isInt) {
+  const txt = isInt ? String(Math.round(raw)) : fmt(raw, 4);
+  const lines = $("src").value.split("\n");
+  const i = lines.findIndex(l => { const m = l.match(SCALAR); return m && m[1] === name; });
+  if (i < 0) return;
+  lines[i] = `${name} = ${txt}`; $("src").value = lines.join("\n");
+  $("s_" + name).nextElementSibling.value = txt;
+  schedule();
+}
+
+// ---- wiring ----
+function load(name) {
+  $("src").value = PRESETS[name];
+  document.querySelectorAll("#presets button").forEach(b => b.classList.toggle("on", b.dataset.p === name));
+  buildSliders(true); schedule();
+}
+for (const name of Object.keys(PRESETS)) {
+  const b = document.createElement("button"); b.textContent = name; b.dataset.p = name; b.onclick = () => load(name);
+  $("presets").appendChild(b);
+}
+for (const v of VIEWS) {
+  const b = document.createElement("button"); b.textContent = v; b.dataset.v = v; b.classList.toggle("on", v === view);
+  b.onclick = () => { view = v; document.querySelectorAll("#views button[data-v]").forEach(x => x.classList.toggle("on", x.dataset.v === v)); schedule(); };
+  $("views").insertBefore(b, $("views").querySelector(".sp"));
+}
+$("src").addEventListener("input", () => { document.querySelectorAll("#presets button").forEach(b => b.classList.remove("on")); buildSliders(false); schedule(); });
+$("src").addEventListener("keydown", e => {
+  if (e.key !== "Tab") return; e.preventDefault();
+  const t = e.target, s = t.selectionStart; t.setRangeText("  ", s, t.selectionEnd, "end"); t.dispatchEvent(new Event("input"));
+});
+function download(ext) {
+  if (!session) return;
+  try {
+    withStr(ext, (p, l) => X.sculta_session_export_scene_format(session, p, l));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([result()])); a.download = "sculta-model." + ext; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  } catch (e) { showErr(e.message); }
+}
+$("dlglb").onclick = () => download("glb");
+$("dlstl").onclick = () => download("stl");
+boot().then(() => load("flange")).catch(e => { $("ph").textContent = "could not load sculta.wasm: " + e.message; });
+</script>
+<!-- rta:begin -->
+<rta-widget></rta-widget>
+<script>
+/* "Make your own" widget (repo-to-artifact). Do not edit. */
+customElements.define('rta-widget', class extends HTMLElement {
+  connectedCallback() {
+    const s = this.attachShadow({mode: 'open'});
+    s.innerHTML = `
+<style>
+  :host { all: initial; position: fixed; right: 22px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-end; z-index: 2147483647; font: 15px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; }
+  * { box-sizing: border-box; }
+  .fab { display: flex; align-items: center; gap: 8px; border: 0; cursor: pointer; padding: 13px 20px; border-radius: 999px;
+    background: #d97757; color: #fff; font: 600 16px system-ui, sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+  .fab:hover { background: #c4623f; }
+  .panel { display: none; width: 360px; margin-bottom: 12px; padding: 18px; border-radius: 18px; background: #faf9f5; color: #1f1e1d;
+    box-shadow: 0 12px 48px rgba(0,0,0,.45); border: 1px solid #e8e6dc; }
+  :host(.open) .panel { display: block; }
+  h3 { margin: 0 0 4px; font: 700 18px system-ui, sans-serif; }
+  p { margin: 0 0 10px; color: #6b6a68; font-size: 13px; }
+  textarea { width: 100%; height: 84px; resize: none; padding: 10px 12px; border-radius: 12px; border: 1px solid #d6d3c8; background: #fff;
+    font: 15px system-ui, sans-serif; color: #1f1e1d; outline: none; }
+  textarea:focus { border-color: #d97757; box-shadow: 0 0 0 3px rgba(217,119,87,.25); }
+  .go { width: 100%; margin-top: 10px; border: 0; cursor: pointer; padding: 12px; border-radius: 12px; background: #d97757; color: #fff; font: 700 16px system-ui, sans-serif; }
+  .go:hover { background: #c4623f; }
+  .go[disabled] { opacity: .6; cursor: wait; }
+  .row { display: flex; gap: 8px; margin-top: 10px; }
+  .ghost { flex: 1; cursor: pointer; padding: 9px 8px; border-radius: 10px; border: 1px solid #d6d3c8; background: #fff; color: #1f1e1d; font: 600 12.5px system-ui, sans-serif; }
+  .ghost:hover { background: #f0eee6; }
+  .ctl { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e8e6dc; font-size: 13px; color: #6b6a68; }
+  .ctl label { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .ctl input[type=range] { flex: 1; accent-color: #d97757; }
+  .msg { margin-top: 10px; font-size: 13px; color: #6b6a68; min-height: 18px; }
+  .msg.err { color: #b3261e; }
+  .busy { display: none; position: fixed; inset: 0; background: rgba(20,20,19,.78); align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+    color: #faf9f5; font: 600 22px system-ui, sans-serif; }
+  :host(.working) .busy { display: flex; }
+  .spin { width: 44px; height: 44px; border-radius: 50%; border: 5px solid rgba(255,255,255,.25); border-top-color: #d97757; animation: r 0.9s linear infinite; }
+  @keyframes r { to { transform: rotate(360deg); } }
+  .busy small { font: 400 15px system-ui, sans-serif; opacity: .75; }
+</style>
+<div class="panel">
+  <h3>Make your own</h3>
+  <p>Tell Claude how to remix this page. It rewrites the file and reloads.</p>
+  <textarea id="q" placeholder="e.g. make it a retro arcade with neon colors"></textarea>
+  <button class="go" id="go">Remix</button>
+  <div class="msg" id="msg"></div>
+  <div class="ctl">
+    Instant tweaks (no Claude needed)
+    <label>hue <input id="hue" type="range" min="0" max="360" value="0"></label>
+    <label><input id="inv" type="checkbox"> invert colors</label>
+    <div class="row">
+      <button class="ghost" id="exp">Export my copy</button>
+      <button class="ghost" id="cmd">Copy Claude Code remix command</button>
+    </div>
+  </div>
+</div>
+<button class="fab" id="fab">✦ Make your own</button>
+<div class="busy"><div class="spin"></div><div>Claude is remixing your artifact…</div><small id="t">0s</small></div>`;
+    const $ = id => s.getElementById(id), host = this;
+    const apply = () => { document.documentElement.style.filter = ($('inv').checked ? 'invert(1) ' : '') + ($('hue').value > 0 ? `hue-rotate(${$('hue').value}deg)` : '') || ''; };
+    $('fab').onclick = () => { host.classList.toggle('open'); if (host.classList.contains('open')) $('q').focus(); };
+    $('hue').oninput = $('inv').onchange = apply;
+    $('exp').onclick = () => {
+      host.remove();
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      document.body.appendChild(host);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'}));
+      a.download = 'my-artifact.html'; a.click();
+      $('msg').textContent = 'Saved my-artifact.html (your tweaks included).';
+    };
+    const cmdText = () => `claude -p "Edit ./artifact.html in place and keep it one self-contained file. Remix: ${$('q').value.trim() || 'make it your own'}"`;
+    $('cmd').onclick = async () => {
+      try { await navigator.clipboard.writeText(cmdText()); $('msg').textContent = 'Copied. Paste it in the folder with artifact.html.'; }
+      catch (e) { $('msg').textContent = cmdText(); }
+    };
+    $('go').onclick = async () => {
+      const prompt = $('q').value.trim();
+      if (!prompt) { $('q').focus(); return; }
+      host.classList.add('working'); $('go').disabled = true;
+      const t0 = Date.now(), tick = setInterval(() => $('t').textContent = Math.round((Date.now() - t0) / 1000) + 's', 500);
+      try {
+        const r = await fetch('/api/remix', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({prompt})});
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error || 'remix failed');
+        location.reload();
+      } catch (e) {
+        clearInterval(tick); host.classList.remove('working'); $('go').disabled = false;
+        const offline = location.protocol === 'file:' || e instanceof TypeError;
+        $('msg').className = 'msg err';
+        $('msg').textContent = offline ? 'No remix server here. Use "Copy Claude Code remix command" below, or run remix_server.py.' : String(e.message || e);
+      }
+    };
+  }
+});
+</script>
+<!-- rta:end -->
+</body>
+</html>

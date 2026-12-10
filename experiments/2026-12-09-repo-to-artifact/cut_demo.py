@@ -1,8 +1,9 @@
 import subprocess
 # (start, end, speed, label)
-segs=[(4.4,7.0,1.3,None),(7.0,169.5,45,"sped up 45x"),(171.0,173.5,1,None),
-      (183.0,185.8,1,None),(195.2,198.7,1.3,None),
-      (204.4,215.6,2.5,"sped up 2.5x"),(215.6,519.8,76,"sped up 76x"),(520.2,522.4,1,None),(540.2,545.6,1.2,None)]
+segs=[(3.4,6.4,1,None),(6.4,228.0,63,"sped up 63x"),(228.6,230.8,1,None),
+      (240.4,243.0,1,None),(253.2,256.4,1,None),(265.2,271.0,2,"sped up 2x"),
+      (280.5,290.5,4,"sped up 4x"),(314.3,315.6,1,None),(315.6,729.0,138,"sped up 138x"),(729.0,731.5,1,None),
+      (746.5,756.5,2.5,"sped up 2.5x"),(771.0,776.5,1.5,"sped up 1.5x")]
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 parts=[]
 for i,(a,b,sp,lab) in enumerate(segs):
