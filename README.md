@@ -2,13 +2,19 @@
 
 Reproducible experiments on AI coding agents, models, harnesses and dev tools. Each experiment lives in `experiments/<YYYY-MM-DD>-<slug>/`. Its `README.md` is the pre-registered plan (committed before counted runs) naming the question, contenders, tasks, scoring rule and budgets. Alongside it are `results.md`, `scripts/`, `data/` (per-run outputs and compressed logs), and `shots/` or `images/`. Tool and model versions, commit SHAs and hardware are pinned so every run can be repeated. No secrets are ever committed here.
 
-## Latest: xqc-proof — Claude Code Burn-Alert Statusline & Hook
+## Latest: repo-to-artifact — any repo into a remixable "Make your own" page
+
+A Claude Code skill. `/repo-to-artifact <path-or-github-url>` turns a repo into a single-file interactive page with a **Make your own** button; type a remix prompt and a real `claude -p` rewrites the page live. Demo: `bradymholt/cRonstrue` became a cron decoder, then a neon cyberpunk arcade cabinet. Real screen recording, long waits sped up and labelled on screen.
+
+Install, how it works, caveats: [experiments/2026-12-09-repo-to-artifact](experiments/2026-12-09-repo-to-artifact/) · Full MP4: [demo.mp4](experiments/2026-12-09-repo-to-artifact/demo.mp4)
+
+![repo-to-artifact live demo](experiments/2026-12-09-repo-to-artifact/demo.gif)
+
+## Recent: xqc-proof — Claude Code Burn-Alert Statusline & Hook
 
 Single-file Python 3 statusline + hook that watches live Claude Code session `$` burn and fast-mode / extra-credit usage, firing a flashing red terminal takeover when tripped.
 
-Full setup, script, and notes: [experiments/2026-12-09-xqc-proof](experiments/2026-12-09-xqc-proof/) · Full MP4: [demo.mp4](experiments/2026-12-09-xqc-proof/demo.mp4)
-
-![xqc-proof live demo](experiments/2026-12-09-xqc-proof/demo.gif)
+Setup, script, notes: [experiments/2026-12-09-xqc-proof](experiments/2026-12-09-xqc-proof/) · Demo: [demo.mp4](experiments/2026-12-09-xqc-proof/demo.mp4)
 
 ## Recent: Clone Race — Muse Ember 1.1 vs Claude Opus 5.5 (Round 2)
 
@@ -25,6 +31,7 @@ Full write-up, caveats, and raw logs: [experiments/2026-12-09-clone-race/results
 
 | Date | Experiment | Summary | Link |
 |---|---|---|---|
+| 2026-12-09 | repo-to-artifact: Claude Code skill that turns any repo into a remixable page | `/repo-to-artifact <path-or-url>` writes a single-file interactive page with a "Make your own" button; a real `claude -p` remix rewrites it live. Demo: cRonstrue to cron decoder (2m44s) to neon arcade cabinet (5m03s). | [experiments/2026-12-09-repo-to-artifact](experiments/2026-12-09-repo-to-artifact/) ([demo](experiments/2026-12-09-repo-to-artifact/demo.mp4)) |
 | 2026-12-09 | xqc-proof: Claude Code burn-alert statusline & hook | Single-file Python 3 statusline + hook that tracks live session `$` burn and fast-mode/extra-credit usage, firing a flashing red terminal takeover when tripped. | [experiments/2026-12-09-xqc-proof](experiments/2026-12-09-xqc-proof/) ([demo](experiments/2026-12-09-xqc-proof/demo.mp4)) |
 | 2026-12-09 | Clone race: Muse Ember 1.1 vs Claude Opus 5.5 | Screenshot-to-working-clone of `github.com/torvalds/linux` (3 runs each). Round 2 (Ember cap raised to 270k): Ember 3/3 shipped, 5.45% mean px diff (35/36 features, 8.1 min) vs Opus 6.97% (31/36 features, 2.2 min). | [experiments/2026-12-09-clone-race](experiments/2026-12-09-clone-race/) ([results](experiments/2026-12-09-clone-race/results.md)) |
 | 2026-12-08 | Claude Code Wrapped | Spotify Wrapped for Claude Code logs: one command renders a shareable 1080×1350 card. Run on the Spark's 4,635 log files: 435 sessions, 620.8 active hours, 63.1B tokens (Aug 22 – Dec 8). | [experiments/2026-12-08-claude-code-wrapped](experiments/2026-12-08-claude-code-wrapped/) ([results](experiments/2026-12-08-claude-code-wrapped/results.md)) |
