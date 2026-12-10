@@ -2,7 +2,7 @@
 
 ![repo-to-artifact live demo](demo.gif)
 
-Full recording: [demo.mp4](demo.mp4) (1264×784, 34.4s, 30 fps, H.264, silent, real screen capture)
+Full recording: [demo.mp4](demo.mp4) (1920×1080 16:9, 27.9s, 30 fps, H.264, silent, real screen capture, 4 captioned beats)
 
 a claude code skill. `/repo-to-artifact <path-or-github-url>` turns a repo into a single-file interactive page with a **Make your own** button. type a remix prompt, hit **Remix**, and a real `claude -p` rewrites the page, which reloads into the new version.
 
@@ -32,7 +32,14 @@ copies `skill/` into `~/.claude/skills/repo-to-artifact/` (set `CLAUDE_HOME` to 
 
 **the STL is real.** [`examples/enclosure-103x60x87-plate.stl`](examples/enclosure-103x60x87-plate.stl), 99,684 bytes, binary STL with header `sculta-core 0.4 binary STL`, 1,992 triangles (file size = 84 + 50 × 1,992 exactly), every one of its 2,988 edges shared by exactly 2 triangles (closed, no holes), bbox 218 × 60 × 87 mm (103 mm base + lid side by side on the plate).
 
-**what's edited in `demo.mp4`:** cuts and speed-ups of real frames only, every speed-up labelled on screen (63x while claude builds, 138x for the remix wait, 2-4x for typing and drags, 1.5x for the download). no rendered or mocked frames. cursor and keys are xdotool driving the real windows. cut list: [`cut_demo.py`](cut_demo.py). the 13-minute raw capture isn't committed.
+**what's edited in `demo.mp4`:** cuts and speed-ups of real frames only, every speed-up labelled in the caption bar (148x while claude builds, 1.6x and 2.5x for edits and drags). the 80 px caption bar is stacked above the footage, never over it. cursor and keys are xdotool driving the real windows. cut list: [`cut_demo.py`](cut_demo.py).
+
+**1080p re-shoot (Dec 9, 9:05 PM CT).** the first cut was 1264×784 and cropped the 3D view (the lid on the print plate was off screen). beat 1 is still the real terminal take above, scaled into 16:9. beats 2-4 were re-recorded live in Chrome at 1920×1000 (zoom 125%) on the box, using the two pages from the real run plus the repo's `sculta.wasm`, served by `remix_server.py`. three honest differences from the original run:
+- **beat 3's remix is a replay.** clicking **Remix** ran the real server, but `--claude` pointed at a script that copies in the enclosure page `claude -p` had already produced at 8:52 PM CT (instead of waiting another ~7 minutes for a new remix). the spinner and reload are real; the remix code is the original one.
+- **a fit fix for the render.** both pages got one injected CSS rule so the engine's PNG fits its frame (`.stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }`). that's the cropping bug from the caveats below. the files in `examples/` are still the untouched originals.
+- **a taller remix box.** the widget's prompt box was made taller (84 → 150 px) for the re-shoot so the whole prompt is readable.
+
+everything else is live: the gear rebuild, the slider morphs, and the STL. the STL downloaded on camera, `enclosure-167x60x83-plate.stl` (98,084 bytes, `sculta-core 0.4 binary STL`, 1,960 triangles, every edge shared by exactly 2 triangles, bbox 346 × 60 × 83 mm), came from the engine in the tab.
 
 ## how it works
 
