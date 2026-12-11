@@ -54,7 +54,8 @@ Where the "(Godot MCP)" label overstates: the MCP produced 2 scene files (`main.
 | Bench (final, post pass 2) | `BENCH avg_fps=89.6 min_fps=10.1 frames=1910`, load avg 28.12 | [logs/bench.log](logs/bench.log) |
 | Bench (the agent's own runs, per NOTES) | avg 102.9 / 103.3 / 87.8; min 9.5 / 8.8 / 13.3 | [src/NOTES.md](src/NOTES.md) |
 | Web export | `export rc=0`; `index.wasm` 32,012,415 B, `index.pck` 127,020 B, `index.js` 282,807 B (all well under GitHub's 100 MB limit) | [logs/export.log](logs/export.log) |
-| Web test | headless Chromium (ANGLE, WebGL 2.0, Compatibility renderer, single-threaded, Emscripten 6.0.12): scene renders, HUD reads `FPS 60`; 1 Godot warning ("play a sample from a stream that cannot be sampled"), 1 expected page error (Pointer Lock needs a user gesture) | [logs/webtest.log](logs/webtest.log), [media/web.png](media/web.png) |
+| Web test (live Pages URL, 25 s) | same URL as the link in the README, loaded in headless Chromium from the Spark after deploy: renders, HUD `FPS 59`, drones attacking (hull 58%), same warnings plus 16 AudioContext-needs-a-gesture warnings | [logs/webtest_live.log](logs/webtest_live.log), [media/web_live.png](media/web_live.png) |
+| Web test (local, pre-deploy) | headless Chromium (ANGLE, WebGL 2.0, Compatibility renderer, single-threaded, Emscripten 6.0.12): scene renders, HUD reads `FPS 60`; 1 Godot warning ("play a sample from a stream that cannot be sampled"), 1 expected page error (Pointer Lock needs a user gesture) | [logs/webtest.log](logs/webtest.log), [media/web.png](media/web.png) |
 
 ## Visual findings (honest)
 
