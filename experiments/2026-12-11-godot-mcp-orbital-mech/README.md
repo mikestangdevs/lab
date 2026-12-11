@@ -1,13 +1,22 @@
 # godot-mcp-orbital-mech: one Claude Code prompt + the Godot MCP → a playable 3D mech game, zero assets
 
-![Orbital Mech Extraction demo](media/demo.gif)
+![Orbital Mech Extraction gameplay](media/gameplay.gif)
 
-**Full 1080p60 video (25 s, audio):** [media/demo_gh.mp4](media/demo_gh.mp4) · **Play the Web build live:** https://mikestangdevs.github.io/lab/experiments/2026-12-11-godot-mcp-orbital-mech/src/web/ (single-threaded Godot 4.8 Web export, Compatibility renderer, 32 MB `.wasm`, WASD + mouse, touch controls on phones, untested on a real phone)
+**Gameplay video, 1080p60, 25 s, audio:** [media/gameplay_gh.mp4](media/gameplay_gh.mp4). This is real third-person play: the normal over-the-shoulder game camera and HUD the whole time, no letterbox, no title card, no cuts. Inputs are scripted (`--gameplay-rec`: WASD, Shift, Space, mouse-look, left-click, Q, all sent as real input events through the normal game loop), not a human at the keyboard. See [Gameplay capture](#gameplay-capture). Cinematic trailer cut (secondary): [media/demo_gh.mp4](media/demo_gh.mp4) · **Play the Web build live:** https://mikestangdevs.github.io/lab/experiments/2026-12-11-godot-mcp-orbital-mech/src/web/ (single-threaded Godot 4.8 Web export, Compatibility renderer, 32 MB `.wasm`, WASD + mouse, touch controls on phones, untested on a real phone)
 
 | | |
 |---|---|
 | ![hero](media/hero.png) | ![orbital strike](media/shot_orbital.png) |
 | ![railgun](media/shot_railgun.png) | ![mech close-up](media/shot_mech.png) |
+
+## Gameplay capture
+
+Made after the trailer cut, because the first video read like an ad. This pass is gameplay only.
+
+- **Run:** `scripts/rec_gameplay.sh 1500 gameplay 1920x1080` → Godot 4.8 Movie Maker, `--rendering-driver vulkan --write-movie rec/gameplay.avi --fixed-fps 60 --quit-after 1500 -- --gameplay-rec`. Output: 1500/1500 frames at 1920×1080, 60 fps, 25.000 s, 48 kHz PCM audio. `mpdecimate` keeps all 1500 frames (no duplicates).
+- **What `--gameplay-rec` changes:** [scripts/gameplay-rec.patch](scripts/gameplay-rec.patch), written by lab (a human-side capture harness, not the agent). It adds `_gp_inputs()`, which presses WASD toward a waypoint down the canyon relative to the camera and holds Shift in three bursts. It taps Space twice for jump-jets, and it moves the mouse with smoothed motion events toward the live drone nearest the crosshair. It holds left-click only while the game's own lock-on is active, and it taps Q once while looking at the ground under the wave-2 cluster. Two gameplay tweaks apply in this mode only: wave 1 spawns at 0.2 s instead of 6 s, and waves come every 8 s instead of 24 s, so a 25-second clip has action. The patch also hides the HUD FPS readout whenever Movie Maker is recording, because it shows encode speed, not game speed. Normal play and `--demo` are unchanged. The web build in `src/web/` and the agent's code in `src/` are the untouched agent output. The patch was applied only on the capture machine.
+- **Per-second state log:** [logs/gameplay.log.gz](logs/gameplay.log.gz). It ends at 16 kills and 1 orbital strike (4 drones killed in one hit at 13.8 s). Hull goes 100% → 58%, and waves 1–3 spawn plus wave 4 inbound. Damage is real: the drones shoot back.
+- **Known game-side HUD quirks visible in the clip (agent bugs, left as-is):** the timer reads `02:60.0` on the first frame. The wave counter is one ahead of the "WAVE NN INBOUND" banner.
 
 ## Question
 

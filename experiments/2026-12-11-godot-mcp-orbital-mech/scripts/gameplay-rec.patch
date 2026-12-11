@@ -1,0 +1,119 @@
+--- a/scripts/main.gd	2026-12-11 15:25:58.292288651 -0600
++++ main.gd	2026-12-11 15:30:46.912181179 -0600
+@@ -61,6 +61,9 @@
+ var terr_mat: ShaderMaterial
+ var movie := false
+ var playtest := false
++var gp_rec := false   # --gameplay-rec: scripted human-style inputs through the normal game loop (for the gameplay capture)
++var _gp_tgt: Drone
++var _gp_struck := false
+ var _pt_log := 0.0
+ var extracted := false
+ var kills := 0
+@@ -75,6 +78,7 @@
+ 	demo = args.has("--demo") or args.has("--bench")
+ 	bench = args.has("--bench")
+ 	playtest = args.has("--playtest")
++	gp_rec = args.has("--gameplay-rec")
+ 	movie = OS.get_cmdline_args().has("--write-movie") or Engine.get_write_movie_path() != ""
+ 	compat = RenderingServer.get_current_rendering_method() != "forward_plus" or OS.has_feature("web")
+ 	rng.seed = 4242
+@@ -114,6 +118,7 @@
+ 			var ts := load("res://scripts/touch.gd")
+ 			touch = ts.new(); touch.main = self; ui.add_child(touch)
+ 		message = "REACH THE EXTRACTION BEACON — HOLD THE LZ"; message_t = 4.0
++		if gp_rec: wave_timer = 0.2
+ 	cam_pos = mech.global_position + Vector3(0, 12, 20)
+ 	cam_look = mech.global_position
+ 
+@@ -574,6 +579,7 @@
+ 	frame += 1
+ 	var _t0 := Time.get_ticks_usec()
+ 	if playtest: _playtest_inputs(dt)
++	if gp_rec: _gp_inputs(dt)
+ 	if demo: _demo_director(dt)
+ 	else: _gameplay(dt)
+ 	var _t1 := Time.get_ticks_usec()
+@@ -697,7 +703,7 @@
+ 			message = "DROPSHIP ON STATION — GET TO THE LZ"; message_t = 2.5
+ 	wave_timer -= dt
+ 	if wave_timer <= 0.0:
+-		wave_timer = 24.0
++		wave_timer = 8.0 if gp_rec else 24.0
+ 		spawn_wave(3 + wave * 2, mech.global_position.lerp(Terrain.PAD, 0.3), 20.0)
+ 		message = "WAVE %02d INBOUND" % wave; message_t = 2.5
+ 		wave += 1
+@@ -899,3 +905,62 @@
+ 		print("PLAYTEST t=%.0f pos=(%.0f,%.1f,%.0f) grounded=%s jet=%.2f hull=%.0f heat=%.0f orbital_cd=%.1f drones=%d kills=%d mouse_captured=%s wave=%d" % [t, mech.global_position.x, mech.global_position.y, mech.global_position.z, mech.grounded, mech.jet_power, mech.hull, mech.heat, mech.orbital_cd, drones.size(), kills, mouse_captured, wave])
+ 	if t > 21.0:
+ 		get_tree().quit()
++
++
++# ---------------------------------------------------------------- --gameplay-rec: human-style inputs (keys + mouse events only)
++func _gp_inputs(dt: float) -> void:
++	var t := time
++	var M := mech.global_position
++	# WASD toward a waypoint down the canyon, expressed relative to where the camera looks (like a player would)
++	var wz := maxf(M.z - 25.0, Terrain.PAD.z + 8.0)
++	var wp := Vector3(Terrain.center_x(wz) + (8.0 * sin(t * 1.1) if M.z < Terrain.PAD.z + 22.0 else 0.0), 0, wz)
++	var to_w := Vector2(wp.x - M.x, wp.z - M.z)
++	var near := to_w.length() < 3.0
++	to_w = to_w.normalized()
++	var cf := Vector2(-sin(cam_yaw), -cos(cam_yaw))
++	var cr := Vector2(cos(cam_yaw), -sin(cam_yaw))
++	var fw := to_w.dot(cf)
++	var sd := to_w.dot(cr)
++	var strike_win := t > 11.8 and t < 13.6 and not _gp_struck
++	var walk := t > 0.3 and not strike_win and not near
++	_key("fwd", walk and fw > 0.35)
++	_key("back", walk and fw < -0.35)
++	_key("right", walk and sd > 0.35)
++	_key("left", walk and sd < -0.35)
++	_key("sprint", (t > 1.0 and t < 3.2) or (t > 6.5 and t < 8.5) or (t > 15.5 and t < 17.0))
++	var jump := (t > 4.2 and t < 4.25) or (t > 14.6 and t < 14.65)
++	_key("jump", jump)
++	# pick a target: the live drone closest to the crosshair (stick with it until it dies)
++	var cfw := -cam.global_transform.basis.z
++	if _gp_tgt == null or not is_instance_valid(_gp_tgt) or _gp_tgt.dead or not drones.has(_gp_tgt):
++		_gp_tgt = null
++		var best_s := -2.0
++		for d in drones:
++			var dir: Vector3 = (d.global_position - cam.global_position).normalized()
++			var sc: float = dir.dot(cfw) - (d.global_position as Vector3).distance_to(M) * 0.002
++			if sc > best_s: best_s = sc; _gp_tgt = d
++	var aim_pt := M + Vector3(-sin(cam_yaw), 0.05, -cos(cam_yaw)) * 60.0 + Vector3.UP * 6.0
++	if _gp_tgt: aim_pt = _gp_tgt.global_position
++	# orbital strike: look down at the ground under the biggest cluster and tap Q
++	if strike_win and drones.size() > 0:
++		var cen := Vector3.ZERO
++		for d in drones: cen += (d as Node3D).global_position
++		cen /= drones.size()
++		cen.y = Terrain.height(cen.x, cen.z)
++		aim_pt = cen
++	var to := (aim_pt - cam.global_position).normalized()
++	var ey := wrapf(atan2(-to.x, -to.z) - atan2(-cfw.x, -cfw.z), -PI, PI)
++	var ep := asin(clampf(to.y, -1, 1)) - asin(clampf(cfw.y, -1, 1))
++	var g := 1.0 - exp(-9.0 * dt)
++	var jit := Vector2(sin(t * 2.3) + sin(t * 5.1) * 0.4, cos(t * 1.7) * 0.6) * 0.6
++	var mm := InputEventMouseMotion.new()
++	mm.relative = Vector2(clampf(-ey / 0.0025 * g, -45, 45), clampf(-ep / 0.002 * g, -30, 30)) + jit
++	Input.parse_input_event(mm)
++	var on_tgt := absf(ey) < 0.05 and absf(ep) < 0.05
++	var hold := t > 10.6 and t < 13.8   # let wave 2 bunch up for the orbital
++	_key("fire", t > 1.2 and not hold and _gp_tgt != null and lock_t > 0.0)
++	_key("strike", strike_win and on_tgt and t > 12.2)
++	if strike_win and on_tgt and t > 12.2: _gp_struck = true
++	if t - _pt_log >= 1.0:
++		_pt_log = t
++		print("GPREC t=%.0f pos=(%.0f,%.1f,%.0f) hull=%.0f heat=%.0f orb_cd=%.1f drones=%d kills=%d wave=%d" % [t, M.x, M.y, M.z, mech.hull, mech.heat, mech.orbital_cd, drones.size(), kills, wave])
+--- a/scripts/hud.gd	2026-12-11 15:25:58.296288650 -0600
++++ hud.gd	2026-12-11 15:25:58.308288646 -0600
+@@ -103,7 +103,7 @@
+ 		_txt(Vector2(cx - 200, ty + 64), "WAVE %02d" % main.wave, 24, _c(Color(1, 1, 1, 0.92)), HORIZONTAL_ALIGNMENT_CENTER, 400, true)
+ 		_txt(Vector2(cx - 200, ty + 86), "HOSTILES %d    KILLS %d" % [main.drones.size(), main.kills], 13, _c(RD, 0.95), HORIZONTAL_ALIGNMENT_CENTER, 400)
+ 		# top-right fps (normal play / bench only; hidden in the recorded demo)
+-		if not main.demo or main.bench:
++		if (not main.demo or main.bench) and not main.movie:
+ 			_txt(Vector2(sz.x - 240, 56 + lb), "FPS %d" % Engine.get_frames_per_second(), 15, _c(CY, 0.75), HORIZONTAL_ALIGNMENT_RIGHT, 200)
+ 		# bottom-left hull
+ 		var bl := Vector2(40, sz.y - 118 - lb)

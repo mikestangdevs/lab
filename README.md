@@ -8,9 +8,9 @@ Reproducible experiments on AI coding agents, models, harnesses and dev tools. E
 
 Claude Code (Opus 5.5) drove the Godot MCP server to build *Orbital Mech Extraction* from an empty folder: a twilight-canyon 3D mech shooter with IK-walking mech, railgun, jump jets, orbital strike, drone swarms, procedural audio and touch controls. About 2,700 lines of GDScript, 8 shaders, **no assets, no human code edits**. Two passes: 92 m 39 s, 151 turns, 226,997 output tokens, $16.06 list. Only **17 of 149 tool calls (11.4%) went through `mcp__godot__*`**. The rest were Bash/Read file work and direct Godot binary calls. Recorded in-engine at 1920×1080, 1500/1500 frames at 60 fps. Web export: 32 MB `.wasm`. Final bench on the shared GB10: `avg_fps=89.6 min_fps=10.1`.
 
-Numbers, visual verdict, caveats: [experiments/2026-12-11-godot-mcp-orbital-mech](experiments/2026-12-11-godot-mcp-orbital-mech/) ([results](experiments/2026-12-11-godot-mcp-orbital-mech/results.md)) · MP4: [demo_gh.mp4](experiments/2026-12-11-godot-mcp-orbital-mech/media/demo_gh.mp4)
+Numbers, visual verdict, caveats: [experiments/2026-12-11-godot-mcp-orbital-mech](experiments/2026-12-11-godot-mcp-orbital-mech/) ([results](experiments/2026-12-11-godot-mcp-orbital-mech/results.md)) · Gameplay MP4 (real third-person play, scripted inputs, 1080p60): [gameplay_gh.mp4](experiments/2026-12-11-godot-mcp-orbital-mech/media/gameplay_gh.mp4) · Trailer cut: [demo_gh.mp4](experiments/2026-12-11-godot-mcp-orbital-mech/media/demo_gh.mp4)
 
-![Orbital Mech Extraction demo](experiments/2026-12-11-godot-mcp-orbital-mech/media/demo.gif)
+![Orbital Mech Extraction gameplay](experiments/2026-12-11-godot-mcp-orbital-mech/media/gameplay.gif)
 
 ## Recent: wasm-100k-city-sim: two Claude Code prompts → a 100,000-car 3D night city in ~60 KB of zero-crate Rust→WASM
 
