@@ -34,23 +34,23 @@
    "yaw": 0.15
   },
   "street": {
-   "targetX": 5960,
-   "targetY": 2440,
-   "distance": 1200,
-   "pitch": 0.3,
-   "yaw": 0.55
+   "targetX": 5000,
+   "targetY": 2600,
+   "distance": 2200,
+   "pitch": 0.78,
+   "yaw": 0
   },
   "street2": {
-   "targetX": 5960,
-   "targetY": 2440,
-   "distance": 1350,
-   "pitch": 0.3,
-   "yaw": 0.8500000000000001
+   "targetX": 5000,
+   "targetY": 2600,
+   "distance": 2000,
+   "pitch": 0.82,
+   "yaw": 0.06
   },
   "wideEnd": {
    "targetX": 5720,
    "targetY": 2600,
-   "yaw": 1.1500000000000001,
+   "yaw": 0.36,
    "distance": 10500,
    "pitch": 0.6
   }
@@ -66,129 +66,129 @@
   },
   {
    "n": "beat2",
-   "t": 6.069
+   "t": 6.034
   },
   {
    "n": "beat3",
-   "t": 13.718
+   "t": 12.89
   },
   {
    "n": "allred",
-   "t": 15.964
+   "t": 15.143
   },
   {
    "n": "greenwave",
-   "t": 17.753
+   "t": 16.778
   },
   {
    "n": "beat4",
-   "t": 19.793
+   "t": 19.019
   },
   {
    "n": "200k",
-   "t": 20.671
+   "t": 19.939
   },
   {
    "n": "end",
-   "t": 25.045
+   "t": 24.401
   }
  ],
  "metrics": [
   {
    "tag": "b1",
-   "t": 2.515,
+   "t": 2.517,
    "agents": 100000,
-   "fps": 44.5,
-   "wasmStepMs": 12.568,
-   "renderMs": 4.802,
-   "avgSpeed": 13.8,
-   "avgSpeedMps": 3.834,
-   "gridlockPct": 38.46,
+   "fps": 60,
+   "wasmStepMs": 6.845,
+   "renderMs": 1.975,
+   "avgSpeed": 13.72,
+   "avgSpeedMps": 3.81,
+   "gridlockPct": 38.1,
    "roadblocks": 0,
    "wasmBytes": 61070,
    "signalMode": "normal",
-   "simTime": 28.2,
+   "simTime": 28.4,
    "drawCalls": 18,
    "buildings": 11195
   },
   {
    "tag": "b2a",
-   "t": 10.932,
+   "t": 10.179,
    "agents": 100000,
-   "fps": 43.1,
-   "wasmStepMs": 10.675,
-   "renderMs": 3.733,
-   "avgSpeed": 10.69,
-   "avgSpeedMps": 2.97,
-   "gridlockPct": 46.79,
+   "fps": 60,
+   "wasmStepMs": 5.248,
+   "renderMs": 0.913,
+   "avgSpeed": 10.99,
+   "avgSpeedMps": 3.053,
+   "gridlockPct": 45.24,
    "roadblocks": 6,
    "wasmBytes": 61070,
    "signalMode": "normal",
-   "simTime": 69.2,
+   "simTime": 66.7,
    "drawCalls": 20,
    "buildings": 11195
   },
   {
    "tag": "b2b",
-   "t": 13.657,
+   "t": 12.888,
    "agents": 100000,
-   "fps": 34,
-   "wasmStepMs": 13.56,
-   "renderMs": 3.223,
-   "avgSpeed": 10.57,
-   "avgSpeedMps": 2.935,
-   "gridlockPct": 47.63,
+   "fps": 60,
+   "wasmStepMs": 5.855,
+   "renderMs": 1.148,
+   "avgSpeed": 10.7,
+   "avgSpeedMps": 2.971,
+   "gridlockPct": 46.98,
    "roadblocks": 6,
    "wasmBytes": 61070,
    "signalMode": "normal",
-   "simTime": 82,
+   "simTime": 80.2,
    "drawCalls": 20,
    "buildings": 11195
   },
   {
    "tag": "b3allred",
-   "t": 17.464,
+   "t": 16.648,
    "agents": 100000,
-   "fps": 54,
-   "wasmStepMs": 5.967,
-   "renderMs": 2.54,
-   "avgSpeed": 8.67,
-   "avgSpeedMps": 2.409,
+   "fps": 56.1,
+   "wasmStepMs": 9.915,
+   "renderMs": 2.132,
+   "avgSpeed": 8.81,
+   "avgSpeedMps": 2.446,
    "gridlockPct": 58.62,
    "roadblocks": 6,
    "wasmBytes": 61070,
    "signalMode": "allred",
-   "simTime": 100.7,
+   "simTime": 99.1,
    "drawCalls": 20,
    "buildings": 11195
   },
   {
    "tag": "b3green",
-   "t": 19.755,
+   "t": 18.782,
    "agents": 100000,
-   "fps": 60,
-   "wasmStepMs": 5.14,
-   "renderMs": 1.992,
-   "avgSpeed": 7.96,
-   "avgSpeedMps": 2.21,
-   "gridlockPct": 61.05,
+   "fps": 56.1,
+   "wasmStepMs": 12.187,
+   "renderMs": 2.788,
+   "avgSpeed": 7.79,
+   "avgSpeedMps": 2.165,
+   "gridlockPct": 60.05,
    "roadblocks": 6,
    "wasmBytes": 61070,
    "signalMode": "greenwave",
-   "simTime": 109.9,
+   "simTime": 108.5,
    "drawCalls": 20,
    "buildings": 11195
   },
   {
    "tag": "b4a",
-   "t": 22.817,
+   "t": 22.174,
    "agents": 200000,
-   "fps": 56.1,
-   "wasmStepMs": 8.535,
-   "renderMs": 1.733,
-   "avgSpeed": 9.65,
-   "avgSpeedMps": 2.681,
-   "gridlockPct": 38.19,
+   "fps": 48,
+   "wasmStepMs": 16.973,
+   "renderMs": 2.69,
+   "avgSpeed": 9.8,
+   "avgSpeedMps": 2.722,
+   "gridlockPct": 37.29,
    "roadblocks": 6,
    "wasmBytes": 61070,
    "signalMode": "normal",
@@ -198,26 +198,26 @@
   },
   {
    "tag": "b4b",
-   "t": 25.02,
+   "t": 24.394,
    "agents": 200000,
-   "fps": 25.2,
-   "wasmStepMs": 12.217,
-   "renderMs": 2.053,
-   "avgSpeed": 7.06,
-   "avgSpeedMps": 1.962,
-   "gridlockPct": 48.32,
+   "fps": 60,
+   "wasmStepMs": 10.347,
+   "renderMs": 1.8,
+   "avgSpeed": 7.08,
+   "avgSpeedMps": 1.966,
+   "gridlockPct": 48.26,
    "roadblocks": 6,
    "wasmBytes": 61070,
    "signalMode": "normal",
-   "simTime": 134.9,
+   "simTime": 135.2,
    "drawCalls": 20,
    "buildings": 11195
   }
  ],
  "captureStats": {
-  "frames": 1152,
-  "seconds": 25.07,
-  "avgFps": 45.95,
+  "frames": 1316,
+  "seconds": 24.391,
+  "avgFps": 53.95,
   "recording": true,
   "mimeType": "video/webm;codecs=vp9",
   "width": 1920,

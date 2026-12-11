@@ -2,7 +2,7 @@
 
 ![live demo: 3D night city, 100k cars, roadblocks, 200k](media/demo.gif)
 
-**Play it live in your browser:** https://mikestangdevs.github.io/lab/experiments/2026-12-11-wasm-100k-city-sim/src/web/ · MP4 (real live capture, 1920×1080, 24.9 s): [media/demo.mp4](media/demo.mp4) · Still: [media/hero.png](media/hero.png) · Numbers: [results.md](results.md)
+**Play it live in your browser:** https://mikestangdevs.github.io/lab/experiments/2026-12-11-wasm-100k-city-sim/src/web/ · MP4 (real live capture, 1920×1080, 24.1 s): [media/demo.mp4](media/demo.mp4) · Still: [media/hero.png](media/hero.png) · Numbers: [results.md](results.md)
 
 Pass 2 (3D night-city renderer + bloom, free-flow tuning) is the current `src/`. The pass-1 2D build is kept unchanged in [`src_pass1_2d/`](src_pass1_2d/), with its own media in `media/pass1_*`.
 

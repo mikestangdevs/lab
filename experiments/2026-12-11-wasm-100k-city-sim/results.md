@@ -115,26 +115,26 @@ Claude's in-build `runBenchmark()` in headless Chromium on the GB10 (ANGLE Vulka
 
 I didn't re-run the 3D benchmark myself; these numbers come from Claude's final summary in `logs/claude_pass2_result.json`.
 
-## Recording: real live capture, NOT 60 fps
+## Recording: real live capture, NOT 60 fps (take 2, 12:10 CST)
 
 - **Method:** the app's own `startCapture()` (WebGL canvas plus a Canvas2D HUD → `captureStream(60)` → `MediaRecorder` VP9 at 24 Mb/s) in headless Chromium on the GB10, choreographed live by Playwright ([`scripts/record3d.cjs`](scripts/record3d.cjs)).
-- **The app rendered** 1,152 frames in 25.07 s, an average of **45.95 FPS** (`getCaptureStats`). The HUD showed 25–60 FPS during the take.
-- **The encoder kept** only **553 frames over 24.89 s = 22.2 FPS**: median frame gap 37 ms, max 267 ms, 155 gaps over 50 ms. Software VP9 on a host at load average about 67 dropped the rest.
-- **Encoder test:** I tried every MediaRecorder codec on a trivial 1920×1000 2D canvas on the same host. The best was 129 frames in 4 s (about 32 FPS, `webm;codecs=h264`); VP9 was 29 frames. So true 60 FPS live capture is not reachable on this machine at this load.
+- **Why there's a take 2:** take 1's beat 3 went down to street level (pitch 0.3) and the towers hid the road. Take 2 frames beat 3 above the roofline (pitch 0.78–0.82, distance 2000–2200), looking straight down the N-S avenue at grid x = 10. The road and cars are unobstructed (checked in `verify_3d_03.png` and `verify_3d_04.png`).
+- **The app rendered** 1,316 frames in 24.391 s, an average of **53.95 FPS** (`getCaptureStats`). Host load average was about 25 at the time, down from about 67 for take 1.
+- **The encoder kept** **913 frames over 24.119 s = 37.8 FPS**: median frame gap 19 ms, max 267 ms, 78 gaps over 50 ms. Take 1 was 22.2 FPS at load average about 67.
+- **Encoder test (load average about 67):** every MediaRecorder codec on a trivial 1920×1000 canvas topped out at about 32 FPS (`webm;codecs=h264`); VP9 was 29 frames in 4 s. True 60 FPS live capture was not reached on this host.
 - **Frame-locked alternative:** a frame-stepped 60 FPS capture using Playwright's fake clock ([`scripts/record3d_locked.cjs`](scripts/record3d_locked.cjs)) hung on its first screenshot and was abandoned; no output.
 - **Output files:**
-  - `media/demo.mp4`: the 22.2 FPS capture placed on a 30 fps timeline (frames duplicated, not interpolated), 1920×1080, 24.93 s, 4.26 Mb/s, 13,263,296 bytes
-  - `media/demo.gif`: 640×333, 8 fps, 4,827,985 bytes
-- **Street-level beat:** the camera ends up among the towers, so cars are not visible in that beat; the All Red → Green Wave change shows only in the HUD.
+  - `media/demo.mp4`: the 37.8 FPS capture placed on a 30 fps timeline (frames dropped or duplicated to fit, not interpolated), 1920×1080, 24.13 s, 4.28 Mb/s, 12,904,069 bytes
+  - `media/demo.gif`: 640×333, 8 fps, 5,912,774 bytes
 
 Take metrics ([`logs/recording3d_take.json`](logs/recording3d_take.json)):
 
 | moment | agents | HUD FPS | WASM step ms | gridlock % | roadblocks |
 |---|---|---|---|---|---|
-| beat 1 drone shot | 100,000 | 44.5 | 12.568 | 38.46 | 0 |
-| beat 2 after 6 roadblocks | 100,000 | 43.1 | 10.675 | 46.79 | 6 |
-| beat 2 +2.7 s | 100,000 | 34 | 13.56 | 47.63 | 6 |
-| beat 3 All Red | 100,000 | 54 | 5.967 | 58.62 | 6 |
-| beat 3 Green Wave | 100,000 | 60 | 5.14 | 61.05 | 6 |
-| beat 4 200k | 200,000 | 56.1 | 8.535 | 38.19 | 6 |
-| beat 4 +2.2 s | 200,000 | 25.2 | 12.217 | 48.32 | 6 |
+| beat 1 drone shot | 100,000 | 60 | 6.845 | 38.1 | 0 |
+| beat 2 after 6 roadblocks | 100,000 | 60 | 5.248 | 45.24 | 6 |
+| beat 2 +2.7 s | 100,000 | 60 | 5.855 | 46.98 | 6 |
+| beat 3 All Red (over the avenue) | 100,000 | 56.1 | 9.915 | 58.62 | 6 |
+| beat 3 Green Wave | 100,000 | 56.1 | 12.187 | 60.05 | 6 |
+| beat 4 200k | 200,000 | 48 | 16.973 | 37.29 | 6 |
+| beat 4 +2.2 s | 200,000 | 60 | 10.347 | 48.26 | 6 |

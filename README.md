@@ -6,7 +6,7 @@ Reproducible experiments on AI coding agents, models, harnesses and dev tools. E
 
 **Play it live:** https://mikestangdevs.github.io/lab/experiments/2026-12-11-wasm-100k-city-sim/src/web/
 
-Two autonomous Claude Code sessions (Opus 5.5, no human code edits). Pass 1 built the physics sim: 24×16 grid, IDM car-following, signals, roadblocks with rerouting. Pass 2 swapped in a 3D night-city WebGL2 renderer with HDR bloom: about 11,200 lit buildings and 100k–200k cars as headlights and brake lights. Totals: 67 m 48 s, 141 turns, $13.61 list price. **61,070-byte `.wasm`, 0 imports, 0 crates, 9/9 tests.** Claude's Chrome benchmark on a DGX Spark GB10 at 1920×1000 with bloom: 57.6 FPS at 100k agents and 56.2 FPS at 200k. The demo is a real live in-browser capture, which only managed 22.2 FPS on the overloaded host (details in results).
+Two autonomous Claude Code sessions (Opus 5.5, no human code edits). Pass 1 built the physics sim: 24×16 grid, IDM car-following, signals, roadblocks with rerouting. Pass 2 swapped in a 3D night-city WebGL2 renderer with HDR bloom: about 11,200 lit buildings and 100k–200k cars as headlights and brake lights. Totals: 67 m 48 s, 141 turns, $13.61 list price. **61,070-byte `.wasm`, 0 imports, 0 crates, 9/9 tests.** Claude's Chrome benchmark on a DGX Spark GB10 at 1920×1000 with bloom: 57.6 FPS at 100k agents and 56.2 FPS at 200k. The demo is a real live in-browser capture, which only managed 37.8 FPS (encoder-limited) on the shared host (details in results).
 
 Code, numbers, caveats: [experiments/2026-12-11-wasm-100k-city-sim](experiments/2026-12-11-wasm-100k-city-sim/) · MP4: [demo.mp4](experiments/2026-12-11-wasm-100k-city-sim/media/demo.mp4)
 

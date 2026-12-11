@@ -21,9 +21,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const wide = P.wide || { targetX: cx, targetY: cy, distance: 3600, pitch: 0.42, yaw: -0.5 };
   const wide2 = P.wide2 || { ...wide, yaw: wide.yaw + 0.5, distance: 3200 };
   const mid = P.mid || { targetX: cx, targetY: cy, distance: 2600, pitch: 0.7, yaw: wide2.yaw + 0.15 };
-  const g = await S(() => window.__SIM__.gridToWorld(12, 7));
-  const street = P.street || { targetX: g.x, targetY: g.y, distance: 1200, pitch: 0.3, yaw: mid.yaw + 0.4 };
-  const street2 = P.street2 || { ...street, yaw: street.yaw + 0.3, distance: 1350 };
+  const g = await S(() => { const a = window.__SIM__.gridToWorld(10, 7), b = window.__SIM__.gridToWorld(10, 8); return { x: a.x, y: (a.y + b.y) / 2 }; });
+  const street = P.street || { targetX: g.x, targetY: g.y, distance: 2200, pitch: 0.78, yaw: 0.0 };  // above roofline, looking straight down N-S avenue 10 (yaw 0 = view along -y)
+  const street2 = P.street2 || { ...street, yaw: 0.06, distance: 2000, pitch: 0.82 };
   const wideEnd = P.wideEnd || { targetX: cx, targetY: cy, yaw: street2.yaw + 0.3, distance: 10500, pitch: 0.6 };
   await S(() => { window.__SIM__.setAgentCount(100000); window.__SIM__.setSignalMode('normal'); window.__SIM__.clearRoadblocks(); });
   await S(c => window.__SIM__.setCamera3D(c), wide); await page.evaluate(() => window.__SIM__.setAgentCount(100000));
