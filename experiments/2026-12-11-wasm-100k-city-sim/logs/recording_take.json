@@ -1,0 +1,169 @@
+{
+ "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GB10 (0x00002E12)), NVIDIA)",
+ "world": {
+  "width": 11440,
+  "height": 5200,
+  "gridW": 24,
+  "gridH": 16,
+  "blockW": 480,
+  "blockH": 320,
+  "margin": 200,
+  "lanesPerDirection": 4,
+  "units": "metres"
+ },
+ "cam0": {
+  "x": 5720,
+  "y": 2538.573883161512,
+  "zoom": 0.1627972027972028,
+  "fitZoom": 0.1627972027972028,
+  "minZoom": 0.05697902097902098,
+  "maxZoom": 60
+ },
+ "t0s": 1797007463.097,
+ "marks": [
+  {
+   "n": "beat1",
+   "t": 0
+  },
+  {
+   "n": "beat2",
+   "t": 6.022
+  },
+  {
+   "n": "beat3",
+   "t": 13.828
+  },
+  {
+   "n": "allred",
+   "t": 18.076
+  },
+  {
+   "n": "greenwave",
+   "t": 20.129
+  },
+  {
+   "n": "chaos",
+   "t": 22.457
+  },
+  {
+   "n": "beat4",
+   "t": 23.957
+  },
+  {
+   "n": "200k",
+   "t": 28.627
+  },
+  {
+   "n": "end",
+   "t": 34.221
+  }
+ ],
+ "metrics": [
+  {
+   "tag": "b1",
+   "t": 2.501,
+   "agents": 100000,
+   "fps": 60,
+   "wasmStepMs": 4.605,
+   "renderMs": 0.49,
+   "avgSpeed": 12.09,
+   "avgSpeedMps": 3.357,
+   "gridlockPct": 48.73,
+   "roadblocks": 0,
+   "wasmBytes": 60860,
+   "signalMode": "normal",
+   "simTime": 35
+  },
+  {
+   "tag": "b2a",
+   "t": 9.244,
+   "agents": 100000,
+   "fps": 58,
+   "wasmStepMs": 5.562,
+   "renderMs": 0.35,
+   "avgSpeed": 11.09,
+   "avgSpeedMps": 3.08,
+   "gridlockPct": 50.34,
+   "roadblocks": 6,
+   "wasmBytes": 60860,
+   "signalMode": "normal",
+   "simTime": 67.9
+  },
+  {
+   "tag": "b2b",
+   "t": 13.78,
+   "agents": 100000,
+   "fps": 60,
+   "wasmStepMs": 4.858,
+   "renderMs": 0.33,
+   "avgSpeed": 10.29,
+   "avgSpeedMps": 2.858,
+   "gridlockPct": 54.89,
+   "roadblocks": 6,
+   "wasmBytes": 60860,
+   "signalMode": "normal",
+   "simTime": 90.7
+  },
+  {
+   "tag": "b3allred",
+   "t": 19.884,
+   "agents": 100000,
+   "fps": 58.1,
+   "wasmStepMs": 3.672,
+   "renderMs": 0.802,
+   "avgSpeed": 8.35,
+   "avgSpeedMps": 2.319,
+   "gridlockPct": 63.26,
+   "roadblocks": 6,
+   "wasmBytes": 60860,
+   "signalMode": "allred",
+   "simTime": 120.3
+  },
+  {
+   "tag": "b3green",
+   "t": 22.342,
+   "agents": 100000,
+   "fps": 60,
+   "wasmStepMs": 4.557,
+   "renderMs": 0.473,
+   "avgSpeed": 6.9,
+   "avgSpeedMps": 1.917,
+   "gridlockPct": 65.21,
+   "roadblocks": 6,
+   "wasmBytes": 60860,
+   "signalMode": "greenwave",
+   "simTime": 131.4
+  },
+  {
+   "tag": "b4a",
+   "t": 31.127,
+   "agents": 200000,
+   "fps": 54.2,
+   "wasmStepMs": 7.383,
+   "renderMs": 0.242,
+   "avgSpeed": 9.61,
+   "avgSpeedMps": 2.669,
+   "gridlockPct": 38.13,
+   "roadblocks": 6,
+   "wasmBytes": 60860,
+   "signalMode": "normal",
+   "simTime": 175.2
+  },
+  {
+   "tag": "b4b",
+   "t": 34.187,
+   "agents": 200000,
+   "fps": 44,
+   "wasmStepMs": 12.135,
+   "renderMs": 0.345,
+   "avgSpeed": 6.61,
+   "avgSpeedMps": 1.835,
+   "gridlockPct": 53.57,
+   "roadblocks": 6,
+   "wasmBytes": 60860,
+   "signalMode": "normal",
+   "simTime": 190.1
+  }
+ ],
+ "logs": []
+}

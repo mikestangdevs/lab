@@ -1,0 +1,20 @@
+[package]
+name = "city"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-crate Rust->WASM city traffic simulator (100k+ agents, IDM car-following)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+
+[profile.release]
+lto = true
+opt-level = 3
+panic = "abort"
+codegen-units = 1
+
+[profile.dev]
+opt-level = 2

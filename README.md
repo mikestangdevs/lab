@@ -2,7 +2,15 @@
 
 Reproducible experiments on AI coding agents, models, harnesses and dev tools. Each experiment lives in `experiments/<YYYY-MM-DD>-<slug>/`. Its `README.md` is the pre-registered plan (committed before counted runs) naming the question, contenders, tasks, scoring rule and budgets. Alongside it are `results.md`, `scripts/`, `data/` (per-run outputs and compressed logs), and `shots/` or `images/`. Tool and model versions, commit SHAs and hardware are pinned so every run can be repeated. No secrets are ever committed here.
 
-## Latest: civic-spend-audit — Claude Code skill that audits public spending CSVs for statistical anomalies
+## Latest: wasm-100k-city-sim: one Claude Code prompt → a 100,000-car city traffic sim in 59.4 KB of zero-crate Rust→WASM
+
+One autonomous Claude Code session (Opus 5.5, one prompt, no human fixes) built a real-time city traffic simulator: 24×16 Manhattan grid, IDM car-following, signal modes, click-to-place roadblocks with rerouting, WebGL2 instanced rendering. Shot 1 worked: 30 m 20 s, 52 turns, $5.01 list price, **60,860-byte `.wasm`, 0 crates, 8/8 tests**. In Chrome on a DGX Spark GB10: 55.8 FPS at 100k agents and 60 FPS at 200k (3.4 / 7.4 ms average WASM step). Real live capture on the GPU (Chrome screencast at 23.4 FPS; the app itself ran at 44–60 FPS).
+
+Code, numbers, caveats: [experiments/2026-12-11-wasm-100k-city-sim](experiments/2026-12-11-wasm-100k-city-sim/) · Full MP4: [demo.mp4](experiments/2026-12-11-wasm-100k-city-sim/media/demo.mp4)
+
+![wasm-100k-city-sim live demo](experiments/2026-12-11-wasm-100k-city-sim/media/demo.gif)
+
+## Recent: civic-spend-audit — Claude Code skill that audits public spending CSVs for statistical anomalies
 
 `/civic-spend-audit <csv-path-or-url>` runs a zero-dependency Python script over any city or government spending CSV and flags three classic audit patterns: threshold cliffs and split purchases, captive single-cardholder or single-department vendors, and weekend / holiday / round-dollar / burst patterns. Individuals are redacted by default. **anomaly ≠ fraud**: every flag is a statistical pattern in public data worth a closer look, never an accusation.
 
@@ -41,6 +49,7 @@ Full write-up, caveats, and raw logs: [experiments/2026-12-09-clone-race/results
 
 | Date | Experiment | Summary | Link |
 |---|---|---|---|
+| 2026-12-11 | wasm-100k-city-sim: one Claude Code prompt builds a 100k-car zero-crate Rust→WASM city sim | Claude Code (Opus 5.5) one-shot in 30 m 20 s / 52 turns / $5.01 list: 60,860-byte wasm, 0 crates, 8/8 tests, 2,692 lines. Chrome on GB10: 55.8 FPS at 100k, 60 FPS at 200k (3.4 / 7.4 ms avg step). | [experiments/2026-12-11-wasm-100k-city-sim](experiments/2026-12-11-wasm-100k-city-sim/) ([demo](experiments/2026-12-11-wasm-100k-city-sim/media/demo.mp4)) |
 | 2026-12-10 | civic-spend-audit: Claude Code skill that audits public spending CSVs for anomalies | `/civic-spend-audit <csv>` flags threshold cliffs and split purchases, captive single-cardholder/department vendors, and weekend/holiday/round-dollar/burst patterns (anomaly ≠ fraud, individuals redacted). On City of Austin p-card data (17,199 rows, $8.31M): 33 purchases under $5,000 vs 15 over (2.2x), 221 split-pattern clusters ($832,716), 10 of 75 vendors paid by exactly one cardholder. | [experiments/2026-12-10-civic-spend-audit](experiments/2026-12-10-civic-spend-audit/) ([demo](experiments/2026-12-10-civic-spend-audit/demo.mp4)) |
 | 2026-12-09 | repo-to-artifact: Claude Code skill that turns any repo into a remixable page | `/repo-to-artifact <path-or-url>` writes a single-file interactive page with a "Make your own" button; a real `claude -p` remix rewrites it live. Demo: `wrong-nebula/sculta` to a live studio on the real `sculta.wasm` (3m42s), remixed into a parametric enclosure generator with real STL export (~6m55s). | [experiments/2026-12-09-repo-to-artifact](experiments/2026-12-09-repo-to-artifact/) ([demo](experiments/2026-12-09-repo-to-artifact/demo.mp4)) |
 | 2026-12-09 | xqc-proof: Claude Code burn-alert statusline & hook | Single-file Python 3 statusline + hook that tracks live session `$` burn and fast-mode/extra-credit usage, firing a flashing red terminal takeover when tripped. | [experiments/2026-12-09-xqc-proof](experiments/2026-12-09-xqc-proof/) ([demo](experiments/2026-12-09-xqc-proof/demo.mp4)) |

@@ -1,0 +1,9 @@
+city.wasm 59.4 KB, node v22.23.3, 200 ticks/size, dt=0.1s
+
+agents   mean ms   p95 ms   median   min ms   avg km/h  stopped%
+ 10000      0.79     0.96     0.75     0.71      36.4     14.5
+ 50000      2.90     3.78     2.82     2.60      23.1     31.9
+100000      5.45     7.27     5.29     5.08      14.1     41.9
+200000     10.51    14.08    10.02     9.58       7.9     45.1
+
+[{"agents":10000,"meanMs":0.785,"p95Ms":0.957,"medianMs":0.75,"minMs":0.705,"avgKmh":36.4,"stoppedPct":14.5},{"agents":50000,"meanMs":2.902,"p95Ms":3.775,"medianMs":2.818,"minMs":2.603,"avgKmh":23.1,"stoppedPct":31.9},{"agents":100000,"meanMs":5.454,"p95Ms":7.267,"medianMs":5.292,"minMs":5.076,"avgKmh":14.1,"stoppedPct":41.9},{"agents":200000,"meanMs":10.506,"p95Ms":14.082,"medianMs":10.021,"minMs":9.581,"avgKmh":7.9,"stoppedPct":45.1}]
