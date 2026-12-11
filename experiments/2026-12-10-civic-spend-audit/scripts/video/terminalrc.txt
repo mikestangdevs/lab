@@ -1,0 +1,13 @@
+[Configuration]
+FontName=DejaVu Sans Mono 26
+MiscAlwaysShowTabs=FALSE
+MiscBell=FALSE
+MiscBordersDefault=FALSE
+MiscMenubarDefault=FALSE
+MiscToolbarDefault=FALSE
+MiscShowUnsafePasteDialog=FALSE
+MiscConfirmClose=FALSE
+ScrollingBar=TERMINAL_SCROLLBAR_NONE
+ColorForeground=#e6edf7
+ColorBackground=#0b0f17
+MiscCursorBlinks=FALSE

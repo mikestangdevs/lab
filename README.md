@@ -2,13 +2,23 @@
 
 Reproducible experiments on AI coding agents, models, harnesses and dev tools. Each experiment lives in `experiments/<YYYY-MM-DD>-<slug>/`. Its `README.md` is the pre-registered plan (committed before counted runs) naming the question, contenders, tasks, scoring rule and budgets. Alongside it are `results.md`, `scripts/`, `data/` (per-run outputs and compressed logs), and `shots/` or `images/`. Tool and model versions, commit SHAs and hardware are pinned so every run can be repeated. No secrets are ever committed here.
 
-## Latest: repo-to-artifact — any repo into a remixable "Make your own" page
+## Latest: civic-spend-audit — Claude Code skill that audits public spending CSVs for statistical anomalies
+
+`/civic-spend-audit <csv-path-or-url>` runs a zero-dependency Python script over any city or government spending CSV and flags three classic audit patterns: threshold cliffs and split purchases, captive single-cardholder or single-department vendors, and weekend / holiday / round-dollar / burst patterns. Individuals are redacted by default. **anomaly ≠ fraud**: every flag is a statistical pattern in public data worth a closer look, never an accusation.
+
+Run on the City of Austin purchasing-card dataset ([`qtgj-aaqy`](https://data.austintexas.gov/d/qtgj-aaqy), 17,199 rows, $8.31M): 33 purchases just under $5,000 vs 15 just over (2.2x, the only one of four limits with a cliff), 221 same-buyer same-vendor split-pattern clusters ($832,716), 10 of 75 qualifying vendors paid by exactly one cardholder. Real screen recording: real Claude Code in a real terminal, then the real report in Chrome.
+
+Install, numbers, caveats: [experiments/2026-12-10-civic-spend-audit](experiments/2026-12-10-civic-spend-audit/) · Full MP4: [demo.mp4](experiments/2026-12-10-civic-spend-audit/demo.mp4)
+
+![civic-spend-audit live demo](experiments/2026-12-10-civic-spend-audit/demo.gif)
+
+![Austin audit summary](experiments/2026-12-10-civic-spend-audit/summary-card.png)
+
+## Recent: repo-to-artifact — any repo into a remixable "Make your own" page
 
 A Claude Code skill. `/repo-to-artifact <path-or-github-url>` turns a repo into a single-file interactive page with a **Make your own** button; type a remix prompt and a real `claude -p` rewrites the page live. Engine repos drive the real engine. Demo: [`wrong-nebula/sculta`](https://github.com/wrong-nebula/sculta) (pure-Rust 3D modeling engine) became a live Sculta-Pipe studio running the real `sculta.wasm` in the tab, then one remix prompt turned it into a parametric 3D-printable enclosure generator whose 1-click STL comes straight from the engine. Real screen recording, waits sped up and labelled on screen.
 
 Install, how it works, caveats: [experiments/2026-12-09-repo-to-artifact](experiments/2026-12-09-repo-to-artifact/) · Full MP4: [demo.mp4](experiments/2026-12-09-repo-to-artifact/demo.mp4)
-
-![repo-to-artifact live demo](experiments/2026-12-09-repo-to-artifact/demo.gif)
 
 ## Recent: xqc-proof — Claude Code Burn-Alert Statusline & Hook
 
@@ -31,6 +41,7 @@ Full write-up, caveats, and raw logs: [experiments/2026-12-09-clone-race/results
 
 | Date | Experiment | Summary | Link |
 |---|---|---|---|
+| 2026-12-10 | civic-spend-audit: Claude Code skill that audits public spending CSVs for anomalies | `/civic-spend-audit <csv>` flags threshold cliffs and split purchases, captive single-cardholder/department vendors, and weekend/holiday/round-dollar/burst patterns (anomaly ≠ fraud, individuals redacted). On City of Austin p-card data (17,199 rows, $8.31M): 33 purchases under $5,000 vs 15 over (2.2x), 221 split-pattern clusters ($832,716), 10 of 75 vendors paid by exactly one cardholder. | [experiments/2026-12-10-civic-spend-audit](experiments/2026-12-10-civic-spend-audit/) ([demo](experiments/2026-12-10-civic-spend-audit/demo.mp4)) |
 | 2026-12-09 | repo-to-artifact: Claude Code skill that turns any repo into a remixable page | `/repo-to-artifact <path-or-url>` writes a single-file interactive page with a "Make your own" button; a real `claude -p` remix rewrites it live. Demo: `wrong-nebula/sculta` to a live studio on the real `sculta.wasm` (3m42s), remixed into a parametric enclosure generator with real STL export (~6m55s). | [experiments/2026-12-09-repo-to-artifact](experiments/2026-12-09-repo-to-artifact/) ([demo](experiments/2026-12-09-repo-to-artifact/demo.mp4)) |
 | 2026-12-09 | xqc-proof: Claude Code burn-alert statusline & hook | Single-file Python 3 statusline + hook that tracks live session `$` burn and fast-mode/extra-credit usage, firing a flashing red terminal takeover when tripped. | [experiments/2026-12-09-xqc-proof](experiments/2026-12-09-xqc-proof/) ([demo](experiments/2026-12-09-xqc-proof/demo.mp4)) |
 | 2026-12-09 | Clone race: Muse Ember 1.1 vs Claude Opus 5.5 | Screenshot-to-working-clone of `github.com/torvalds/linux` (3 runs each). Round 2 (Ember cap raised to 270k): Ember 3/3 shipped, 5.45% mean px diff (35/36 features, 8.1 min) vs Opus 6.97% (31/36 features, 2.2 min). | [experiments/2026-12-09-clone-race](experiments/2026-12-09-clone-race/) ([results](experiments/2026-12-09-clone-race/results.md)) |

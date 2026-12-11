@@ -1,0 +1,34 @@
+  - 10 are paid by exactly one cardholder. The largest is BTS at $270K over 65 purchases, all from Austin Water. Next are Helena
+    ($71K, Parks), Paradigm Contracting ($70K), Prestige Elevator ($69K, Convention Center) and Simplot ($52K, Parks).
+  - 20 are paid by exactly one department. Besides BTS, the largest are Southern Tire Mart ($177K, Fleet), Core & Main ($174K,
+    Water) and SI Mechanical ($93K, Parks).
+  - The usual explanation is a specialty supplier where one designated buyer handles the account.
+
+  Weekend, holiday, round-dollar, bursts
+  - Weekend: 1,250 purchases, $437K. That's 9% of purchases but only 5.3% of spend, so weekend purchases are smaller than average.
+    The biggest were two Acushnet charges on Sunday Oct 25 ($50K and $20K, Parks). Acushnet makes golf equipment, which fits the
+    city golf courses' pro-shop stock.
+  - Holiday: Columbus/Indigenous Peoples Day (Oct 12) had 439 purchases, about 1.08x a normal weekday (roughly 405). That's ordinary
+    for a holiday that most city operations work through.
+  - Round-dollar: 182 of 2,973 purchases of $500 or more (6.1%) were exact multiples of $100, $572K in all. Home Depot accounts for
+    most of the dollars ($199K; prepaid gift cards or account loads are a common reason). Toll-tag refills (HCTRA EZ Tag) and Google
+    ad prepayments are typical prepaid-account charges.
+  - Bursts: single vendor-weeks well above that vendor's average week:
+    - Home Depot: $286K in the week of Sep 29, which is 4.6x its average week and close to the start of the fiscal year.
+    - Core & Main: $126K, 5.1x.
+    - AT&T: $110K in 3 days, 6.8x, which looks like a batch of bill payments.
+    - ACT Pipe & Supply: $99K, 4.5x.
+
+  These are statistical patterns in public data, not allegations. anomaly != fraud.
+
+  Files are in /tmp/civic-demo:
+  - civic-audit-report.html (opens in any browser)
+  - civic-audit.json
+
+✻ Brewed for 28s · done 7:17 PM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  ⏵⏵ auto mode on (shift+tab to cycle)

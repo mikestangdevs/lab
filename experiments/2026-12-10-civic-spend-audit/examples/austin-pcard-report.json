@@ -1,0 +1,1054 @@
+{
+ "disclaimer": "Statistical anomalies in public data \u2014 anomaly \u2260 fraud.",
+ "meta": {
+  "source": "austin-pcard.csv",
+  "name": "City of Austin P-Card",
+  "source_url": "https://data.austintexas.gov/d/qtgj-aaqy",
+  "columns": {
+   "amount": "Item Total",
+   "vendor": "Vendor Legal Name",
+   "dept": "Department Name",
+   "actor": "Cardholder Name",
+   "date": "Purchase Date",
+   "txn": "Bank Transaction Identification Number",
+   "desc": "Object Name"
+  },
+  "unparseable_rows": 0,
+  "thresholds": "1000,2500,5000,10000"
+ },
+ "summary": {
+  "purchases": 14311,
+  "line_items": 17199,
+  "positive_purchases": 13871,
+  "credits": 440,
+  "net_spend": 8176726.69,
+  "gross_spend": 8305481.78,
+  "first_date": "2026-08-13",
+  "last_date": "2026-11-10",
+  "departments": 50,
+  "vendors": 2180,
+  "individuals": 1267,
+  "redacted_individuals": true,
+  "dense_first": "2026-09-28",
+  "dense_last": "2026-11-10",
+  "outside_dense": 19
+ },
+ "cliffs": [
+  {
+   "threshold": 1000,
+   "below": 151,
+   "above": 179,
+   "ratio": 0.8435754189944135,
+   "baseline_ratio": 1.0816704520873892,
+   "excess_vs_baseline": 0.7798820956664722,
+   "z_below_vs_above": -1.54,
+   "exactly_at": 27,
+   "just_under_99_100": 47
+  },
+  {
+   "threshold": 2500,
+   "below": 102,
+   "above": 116,
+   "ratio": 0.8793103448275862,
+   "baseline_ratio": 1.1924575424575425,
+   "excess_vs_baseline": 0.7373934194884713,
+   "z_below_vs_above": -0.95,
+   "exactly_at": 9,
+   "just_under_99_100": 24
+  },
+  {
+   "threshold": 5000,
+   "below": 33,
+   "above": 15,
+   "ratio": 2.2,
+   "baseline_ratio": 1.0873015873015874,
+   "excess_vs_baseline": 2.0233576642335764,
+   "z_below_vs_above": 2.6,
+   "exactly_at": 3,
+   "just_under_99_100": 15
+  },
+  {
+   "threshold": 10000,
+   "below": 11,
+   "above": 10,
+   "ratio": 1.1,
+   "baseline_ratio": 1.4722222222222223,
+   "excess_vs_baseline": 0.7471698113207548,
+   "z_below_vs_above": 0.22,
+   "exactly_at": 2,
+   "just_under_99_100": 2
+  }
+ ],
+ "splits": {
+  "summary": {
+   "clusters": 221,
+   "dollars": 832715.6,
+   "actors": 154,
+   "same_day": 105,
+   "same_day_dollars": 348059.41,
+   "by_threshold": {
+    "1000": 114,
+    "2500": 61,
+    "5000": 36,
+    "10000": 10
+   }
+  },
+  "top": [
+   {
+    "vendor": "DOUBLETREE PHILADLPHIA",
+    "threshold": 5000,
+    "n": 15,
+    "total": 29703.1,
+    "largest": 2683.41,
+    "first": "2026-10-02",
+    "last": "2026-10-02",
+    "span_days": 0,
+    "dept": "Austin Parks & Recreation",
+    "actor": "staffer #46",
+    "amounts": [
+     1833.95,
+     1815.35,
+     2683.41,
+     1544.52,
+     1833.95,
+     1833.95,
+     1833.95,
+     2683.41,
+     1833.95,
+     1833.95,
+     1833.95,
+     1833.95,
+     1815.35,
+     1833.95,
+     2655.51
+    ]
+   },
+   {
+    "vendor": "GENERAL PARTS-CARQUEST",
+    "threshold": 10000,
+    "n": 3,
+    "total": 23519.19,
+    "largest": 9307.52,
+    "first": "2026-10-20",
+    "last": "2026-10-21",
+    "span_days": 1,
+    "dept": "Austin Fleet Mobility Services",
+    "actor": "staffer #16",
+    "amounts": [
+     5933.28,
+     8278.39,
+     9307.52
+    ]
+   },
+   {
+    "vendor": "ADVANCE AUTO PARTS",
+    "threshold": 10000,
+    "n": 3,
+    "total": 19401.54,
+    "largest": 8383.46,
+    "first": "2026-10-28",
+    "last": "2026-10-31",
+    "span_days": 3,
+    "dept": "Austin Fleet Mobility Services",
+    "actor": "staffer #16",
+    "amounts": [
+     4619.58,
+     6398.5,
+     8383.46
+    ]
+   },
+   {
+    "vendor": "ALLIED UNIVERSAL SECUR",
+    "threshold": 10000,
+    "n": 2,
+    "total": 18816.89,
+    "largest": 9436.12,
+    "first": "2026-10-14",
+    "last": "2026-10-16",
+    "span_days": 2,
+    "dept": "Austin Convention Center",
+    "actor": "staffer #70",
+    "amounts": [
+     9436.12,
+     9380.77
+    ]
+   },
+   {
+    "vendor": "AQUASOL CONTROLLERS IN",
+    "threshold": 10000,
+    "n": 4,
+    "total": 17867.3,
+    "largest": 5761.99,
+    "first": "2026-10-01",
+    "last": "2026-10-01",
+    "span_days": 0,
+    "dept": "Austin Parks & Recreation",
+    "actor": "staffer #91",
+    "amounts": [
+     3248.35,
+     5761.99,
+     3589.31,
+     5267.65
+    ]
+   },
+   {
+    "vendor": "TEXAS DISPOSAL SYSTEMS",
+    "threshold": 10000,
+    "n": 3,
+    "total": 16004.0,
+    "largest": 9483.48,
+    "first": "2026-10-26",
+    "last": "2026-10-27",
+    "span_days": 1,
+    "dept": "Austin Facilities Management",
+    "actor": "staffer #15",
+    "amounts": [
+     2709.19,
+     3811.33,
+     9483.48
+    ]
+   },
+   {
+    "vendor": "HELENA",
+    "threshold": 10000,
+    "n": 3,
+    "total": 14031.15,
+    "largest": 6480.0,
+    "first": "2026-11-05",
+    "last": "2026-11-05",
+    "span_days": 0,
+    "dept": "Austin Parks & Recreation",
+    "actor": "staffer #17",
+    "amounts": [
+     3510.0,
+     4041.15,
+     6480.0
+    ]
+   },
+   {
+    "vendor": "FACEBK",
+    "threshold": 5000,
+    "n": 8,
+    "total": 13352.0,
+    "largest": 2347.0,
+    "first": "2026-10-03",
+    "last": "2026-10-10",
+    "span_days": 7,
+    "dept": "Austin Transportation & Public Works",
+    "actor": "staffer #14",
+    "amounts": [
+     1443.0,
+     1443.0,
+     1443.0,
+     1443.0,
+     1443.0,
+     1443.0,
+     2347.0,
+     2347.0
+    ]
+   },
+   {
+    "vendor": "BLUEBONNET ELECTRIC CO",
+    "threshold": 10000,
+    "n": 2,
+    "total": 13049.56,
+    "largest": 9091.23,
+    "first": "2026-11-02",
+    "last": "2026-11-05",
+    "span_days": 3,
+    "dept": "Austin Water",
+    "actor": "staffer #22",
+    "amounts": [
+     9091.23,
+     3958.33
+    ]
+   },
+   {
+    "vendor": "BTS",
+    "threshold": 10000,
+    "n": 2,
+    "total": 13035.8,
+    "largest": 9611.28,
+    "first": "2026-10-14",
+    "last": "2026-10-21",
+    "span_days": 7,
+    "dept": "Austin Water",
+    "actor": "staffer #1",
+    "amounts": [
+     9611.28,
+     3424.52
+    ]
+   },
+   {
+    "vendor": "TEXAS DISPOSAL SYSTEMS",
+    "threshold": 10000,
+    "n": 2,
+    "total": 12899.52,
+    "largest": 9144.52,
+    "first": "2026-10-06",
+    "last": "2026-10-06",
+    "span_days": 0,
+    "dept": "Austin Facilities Management",
+    "actor": "staffer #15",
+    "amounts": [
+     9144.52,
+     3755.0
+    ]
+   },
+   {
+    "vendor": "FACEBK",
+    "threshold": 5000,
+    "n": 5,
+    "total": 11735.0,
+    "largest": 2347.0,
+    "first": "2026-10-13",
+    "last": "2026-10-20",
+    "span_days": 7,
+    "dept": "Austin Transportation & Public Works CIPs",
+    "actor": "staffer #14",
+    "amounts": [
+     2347.0,
+     2347.0,
+     2347.0,
+     2347.0,
+     2347.0
+    ]
+   },
+   {
+    "vendor": "FACEBK",
+    "threshold": 5000,
+    "n": 5,
+    "total": 11735.0,
+    "largest": 2347.0,
+    "first": "2026-10-30",
+    "last": "2026-11-06",
+    "span_days": 7,
+    "dept": "Austin Transportation & Public Works CIPs",
+    "actor": "staffer #14",
+    "amounts": [
+     2347.0,
+     2347.0,
+     2347.0,
+     2347.0,
+     2347.0
+    ]
+   },
+   {
+    "vendor": "TECHLINE INC - AUSTIN",
+    "threshold": 5000,
+    "n": 3,
+    "total": 10982.5,
+    "largest": 4950.0,
+    "first": "2026-10-29",
+    "last": "2026-10-30",
+    "span_days": 1,
+    "dept": "Austin Energy",
+    "actor": "staffer #7",
+    "amounts": [
+     1657.5,
+     4375.0,
+     4950.0
+    ]
+   },
+   {
+    "vendor": "AUSTIN TOOL",
+    "threshold": 5000,
+    "n": 4,
+    "total": 10322.45,
+    "largest": 2936.16,
+    "first": "2026-10-21",
+    "last": "2026-10-28",
+    "span_days": 7,
+    "dept": "Austin Energy",
+    "actor": "staffer #97",
+    "amounts": [
+     2936.16,
+     1740.5,
+     2822.52,
+     2823.27
+    ]
+   }
+  ]
+ },
+ "captive": {
+  "eligible_vendors": 75,
+  "eligible_spend": 5183128.11,
+  "has_actor": true,
+  "single_actor": [
+   {
+    "vendor": "BTS",
+    "spend": 269618.29,
+    "n": 65,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #1",
+    "dept": "Austin Water",
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "HELENA",
+    "spend": 71322.12,
+    "n": 10,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #17",
+    "dept": "Austin Parks & Recreation",
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "IN PARADIGM CONTRACTI",
+    "spend": 69572.5,
+    "n": 5,
+    "n_actors": 1,
+    "n_depts": 2,
+    "actor": "staffer #19",
+    "dept": null,
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "IN PRESTIGE ELEVATOR",
+    "spend": 69124.69,
+    "n": 6,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #20",
+    "dept": "Austin Convention Center",
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "SIMPLOT T & H HOU",
+    "spend": 51600.0,
+    "n": 6,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #26",
+    "dept": "Austin Parks & Recreation",
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "JM ENGINEERING, LLC",
+    "spend": 40926.66,
+    "n": 8,
+    "n_actors": 1,
+    "n_depts": 2,
+    "actor": "staffer #32",
+    "dept": null,
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "ELK ELECTRIC, INC.",
+    "spend": 39205.33,
+    "n": 13,
+    "n_actors": 1,
+    "n_depts": 2,
+    "actor": "staffer #35",
+    "dept": null,
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "ATX DESIGN STUDIO LLC",
+    "spend": 13500.0,
+    "n": 5,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #109",
+    "dept": "Austin Municipal Court",
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "AUTOMATED ENERGY S",
+    "spend": 10937.2,
+    "n": 7,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #78",
+    "dept": "Austin Parks & Recreation",
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "GAYLORD INN OPRYLAND F",
+    "spend": 10027.94,
+    "n": 9,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #64",
+    "dept": "Austin Development Services",
+    "top_actor_share": 1.0
+   }
+  ],
+  "single_dept": [
+   {
+    "vendor": "BTS",
+    "spend": 269618.29,
+    "n": 65,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #1",
+    "dept": "Austin Water",
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "SOUTHERN TIRE MART",
+    "spend": 177359.48,
+    "n": 5,
+    "n_actors": 2,
+    "n_depts": 1,
+    "actor": null,
+    "dept": "Austin Fleet Mobility Services",
+    "top_actor_share": 0.8
+   },
+   {
+    "vendor": "CORE & MAIN -",
+    "spend": 174088.19,
+    "n": 19,
+    "n_actors": 2,
+    "n_depts": 1,
+    "actor": null,
+    "dept": "Austin Water",
+    "top_actor_share": 0.947
+   },
+   {
+    "vendor": "SI MECHANICAL LLC",
+    "spend": 92626.41,
+    "n": 24,
+    "n_actors": 2,
+    "n_depts": 1,
+    "actor": null,
+    "dept": "Austin Parks & Recreation",
+    "top_actor_share": 0.958
+   },
+   {
+    "vendor": "HERC RENTALS SS",
+    "spend": 91842.8,
+    "n": 7,
+    "n_actors": 2,
+    "n_depts": 1,
+    "actor": null,
+    "dept": "Austin Fleet Mobility Services",
+    "top_actor_share": 0.857
+   },
+   {
+    "vendor": "HELENA",
+    "spend": 71322.12,
+    "n": 10,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #17",
+    "dept": "Austin Parks & Recreation",
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "IN PRESTIGE ELEVATOR",
+    "spend": 69124.69,
+    "n": 6,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #20",
+    "dept": "Austin Convention Center",
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "SIMPLOT T & H HOU",
+    "spend": 51600.0,
+    "n": 6,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #26",
+    "dept": "Austin Parks & Recreation",
+    "top_actor_share": 1.0
+   },
+   {
+    "vendor": "KBS ELECTRICAL DISTRIB",
+    "spend": 38538.48,
+    "n": 16,
+    "n_actors": 4,
+    "n_depts": 1,
+    "actor": null,
+    "dept": "Austin Energy",
+    "top_actor_share": 0.812
+   },
+   {
+    "vendor": "DOUBLETREE PHILADLPHIA",
+    "spend": 36775.88,
+    "n": 18,
+    "n_actors": 3,
+    "n_depts": 1,
+    "actor": null,
+    "dept": "Austin Parks & Recreation",
+    "top_actor_share": 0.833
+   },
+   {
+    "vendor": "MS SUPPLY",
+    "spend": 27999.1,
+    "n": 56,
+    "n_actors": 3,
+    "n_depts": 1,
+    "actor": null,
+    "dept": "Austin Energy",
+    "top_actor_share": 0.804
+   },
+   {
+    "vendor": "STUART C IRBY",
+    "spend": 25657.56,
+    "n": 14,
+    "n_actors": 2,
+    "n_depts": 1,
+    "actor": null,
+    "dept": "Austin Energy",
+    "top_actor_share": 0.857
+   },
+   {
+    "vendor": "TECHLINE INC - AUSTIN",
+    "spend": 23796.5,
+    "n": 8,
+    "n_actors": 3,
+    "n_depts": 1,
+    "actor": null,
+    "dept": "Austin Energy",
+    "top_actor_share": 0.75
+   },
+   {
+    "vendor": "IN AERODERIVATIVE GAS",
+    "spend": 21442.5,
+    "n": 11,
+    "n_actors": 2,
+    "n_depts": 1,
+    "actor": null,
+    "dept": "Austin Energy",
+    "top_actor_share": 0.727
+   },
+   {
+    "vendor": "ATX DESIGN STUDIO LLC",
+    "spend": 13500.0,
+    "n": 5,
+    "n_actors": 1,
+    "n_depts": 1,
+    "actor": "staffer #109",
+    "dept": "Austin Municipal Court",
+    "top_actor_share": 1.0
+   }
+  ],
+  "n_single_actor": 10,
+  "n_single_dept": 20
+ },
+ "calendar": {
+  "purchases": 13871,
+  "weekend_n": 1250,
+  "weekend_spend": 436771.64,
+  "weekend_share_n": 0.0901160694975128,
+  "weekend_share_spend": 0.052588356891200116,
+  "holiday_n": 439,
+  "holiday_spend": 426104.67,
+  "holiday_names": [
+   "Columbus/Indigenous Peoples Day"
+  ],
+  "top_weekend": [
+   {
+    "date": "2026-10-25",
+    "dow": "Sun",
+    "amount": 50268.37,
+    "vendor": "ACUSHNET BILLTRUST",
+    "dept": "Austin Parks & Recreation",
+    "actor": "staffer #18",
+    "holiday": ""
+   },
+   {
+    "date": "2026-10-25",
+    "dow": "Sun",
+    "amount": 20212.42,
+    "vendor": "ACUSHNET BILLTRUST",
+    "dept": "Austin Parks & Recreation",
+    "actor": "staffer #18",
+    "holiday": ""
+   },
+   {
+    "date": "2026-10-10",
+    "dow": "Sat",
+    "amount": 12230.77,
+    "vendor": "MSC",
+    "dept": "Austin Parks & Recreation",
+    "actor": "staffer #117",
+    "holiday": ""
+   },
+   {
+    "date": "2026-10-31",
+    "dow": "Sat",
+    "amount": 8383.46,
+    "vendor": "ADVANCE AUTO PARTS",
+    "dept": "Austin Fleet Mobility Services",
+    "actor": "staffer #16",
+    "holiday": ""
+   },
+   {
+    "date": "2026-10-25",
+    "dow": "Sun",
+    "amount": 4691.8,
+    "vendor": "SUMMUS INDUSTRIES, INC",
+    "dept": "Austin Fire",
+    "actor": "staffer #147",
+    "holiday": ""
+   },
+   {
+    "date": "2026-10-24",
+    "dow": "Sat",
+    "amount": 3781.0,
+    "vendor": "BECKER PROFESSIONAL DE",
+    "dept": "Austin Energy",
+    "actor": "staffer #237",
+    "holiday": ""
+   },
+   {
+    "date": "2026-10-17",
+    "dow": "Sat",
+    "amount": 3217.98,
+    "vendor": "PRECISION CAMERA - TX",
+    "dept": "Austin Energy",
+    "actor": "staffer #276",
+    "holiday": ""
+   },
+   {
+    "date": "2026-10-18",
+    "dow": "Sun",
+    "amount": 3000.0,
+    "vendor": "MHR LNG BECH DWNTWN FD",
+    "dept": "Management Services",
+    "actor": "staffer #191",
+    "holiday": ""
+   }
+  ],
+  "top_holiday": [
+   {
+    "date": "2026-10-12",
+    "dow": "Mon",
+    "amount": 88712.89,
+    "vendor": "TEXAS DISPOSAL SYSTEMS",
+    "dept": "Austin Aviation",
+    "actor": "staffer #3",
+    "holiday": "Columbus/Indigenous Peoples Day"
+   },
+   {
+    "date": "2026-10-12",
+    "dow": "Mon",
+    "amount": 33723.0,
+    "vendor": "BTS",
+    "dept": "Austin Water",
+    "actor": "staffer #1",
+    "holiday": "Columbus/Indigenous Peoples Day"
+   },
+   {
+    "date": "2026-10-12",
+    "dow": "Mon",
+    "amount": 23622.28,
+    "vendor": "GENERAL PARTS-CARQUEST",
+    "dept": "Austin Fleet Mobility Services",
+    "actor": "staffer #16",
+    "holiday": "Columbus/Indigenous Peoples Day"
+   },
+   {
+    "date": "2026-10-12",
+    "dow": "Mon",
+    "amount": 15387.86,
+    "vendor": "GRAINGER",
+    "dept": "Austin Fire",
+    "actor": "staffer #24",
+    "holiday": "Columbus/Indigenous Peoples Day"
+   },
+   {
+    "date": "2026-10-12",
+    "dow": "Mon",
+    "amount": 15379.28,
+    "vendor": "BTS",
+    "dept": "Austin Water",
+    "actor": "staffer #1",
+    "holiday": "Columbus/Indigenous Peoples Day"
+   },
+   {
+    "date": "2026-10-12",
+    "dow": "Mon",
+    "amount": 11438.85,
+    "vendor": "BTS",
+    "dept": "Austin Water",
+    "actor": "staffer #1",
+    "holiday": "Columbus/Indigenous Peoples Day"
+   },
+   {
+    "date": "2026-10-12",
+    "dow": "Mon",
+    "amount": 10594.8,
+    "vendor": "BTS",
+    "dept": "Austin Water",
+    "actor": "staffer #1",
+    "holiday": "Columbus/Indigenous Peoples Day"
+   },
+   {
+    "date": "2026-10-12",
+    "dow": "Mon",
+    "amount": 10430.75,
+    "vendor": "US39MDM",
+    "dept": "Austin Convention Center",
+    "actor": "staffer #60",
+    "holiday": "Columbus/Indigenous Peoples Day"
+   }
+  ],
+  "avg_weekday_purchases": 406.2,
+  "holidays": [
+   {
+    "date": "2026-10-12",
+    "name": "Columbus/Indigenous Peoples Day",
+    "n": 439,
+    "spend": 426104.67,
+    "vs_avg_weekday": 1.08
+   }
+  ],
+  "weekend_by_dept": [
+   [
+    "Austin Parks & Recreation",
+    253,
+    160132.58
+   ],
+   [
+    "Austin Energy",
+    116,
+    45577.88
+   ],
+   [
+    "Austin Water",
+    116,
+    29735.74
+   ],
+   [
+    "Management Services",
+    94,
+    22273.17
+   ],
+   [
+    "Austin Police",
+    77,
+    17862.7
+   ],
+   [
+    "Austin Transportation & Public Works CIPs",
+    9,
+    16604.04
+   ],
+   [
+    "Austin Arts, Culture, Music & Entertainment",
+    69,
+    16005.33
+   ],
+   [
+    "Austin-Travis County Emergency Medical Services",
+    50,
+    11686.77
+   ]
+  ]
+ },
+ "round": {
+  "min_amount": 500,
+  "step": 100,
+  "eligible": 2973,
+  "round_n": 182,
+  "round_share": 0.06121762529431551,
+  "round_spend": 571600.0,
+  "top_vendors": [
+   [
+    "THE HOME DEPOT",
+    3,
+    88,
+    198500.0
+   ],
+   [
+    "HCTRA EZ TAG ONLINE",
+    5,
+    6,
+    53000.0
+   ],
+   [
+    "HCTRA EZ TAG REBILL",
+    22,
+    24,
+    51900.0
+   ],
+   [
+    "GOOGLE",
+    18,
+    19,
+    19500.0
+   ],
+   [
+    "FLIR-ESW-USA",
+    4,
+    4,
+    10000.0
+   ],
+   [
+    "FACEBK",
+    10,
+    41,
+    8400.0
+   ],
+   [
+    "IN PRESTIGE ELEVATOR",
+    3,
+    6,
+    8400.0
+   ],
+   [
+    "ATX DESIGN STUDIO LLC",
+    3,
+    5,
+    8000.0
+   ]
+  ],
+  "top_depts": [
+   [
+    "Austin Energy",
+    31
+   ],
+   [
+    "Austin Transportation & Public Works CIPs",
+    18
+   ],
+   [
+    "Austin Parks & Recreation",
+    16
+   ],
+   [
+    "Austin Arts, Culture, Music & Entertainment",
+    14
+   ],
+   [
+    "Management Services",
+    11
+   ]
+  ],
+  "top_amounts": [
+   [
+    500,
+    29
+   ],
+   [
+    1000,
+    27
+   ],
+   [
+    3000,
+    23
+   ],
+   [
+    1500,
+    12
+   ],
+   [
+    600,
+    9
+   ],
+   [
+    2500,
+    9
+   ]
+  ]
+ },
+ "bursts": [
+  {
+   "vendor": "THE HOME DEPOT",
+   "week_spend": 285674.9,
+   "week_n": 122,
+   "start": "2026-09-29",
+   "end": "2026-10-05",
+   "total": 432913.62,
+   "ratio": 4.6,
+   "share_of_total": 0.66
+  },
+  {
+   "vendor": "CORE & MAIN -",
+   "week_spend": 125969.06,
+   "week_n": 7,
+   "start": "2026-10-16",
+   "end": "2026-10-19",
+   "total": 174088.19,
+   "ratio": 5.1,
+   "share_of_total": 0.724
+  },
+  {
+   "vendor": "AT&T PAYMENT",
+   "week_spend": 110007.8,
+   "week_n": 12,
+   "start": "2026-10-26",
+   "end": "2026-10-28",
+   "total": 113333.0,
+   "ratio": 6.8,
+   "share_of_total": 0.971
+  },
+  {
+   "vendor": "ACT PIPE&SUPPLY PLUGER",
+   "week_spend": 98651.3,
+   "week_n": 8,
+   "start": "2026-10-20",
+   "end": "2026-10-26",
+   "total": 154382.43,
+   "ratio": 4.5,
+   "share_of_total": 0.639
+  },
+  {
+   "vendor": "AT&T PREMIER EBILL",
+   "week_spend": 76097.21,
+   "week_n": 20,
+   "start": "2026-10-08",
+   "end": "2026-10-14",
+   "total": 107085.33,
+   "ratio": 5.0,
+   "share_of_total": 0.711
+  },
+  {
+   "vendor": "HELENA",
+   "week_spend": 71322.12,
+   "week_n": 10,
+   "start": "2026-11-05",
+   "end": "2026-11-05",
+   "total": 71322.12,
+   "ratio": 7.0,
+   "share_of_total": 1.0
+  },
+  {
+   "vendor": "IN PRESTIGE ELEVATOR",
+   "week_spend": 69124.69,
+   "week_n": 6,
+   "start": "2026-11-02",
+   "end": "2026-11-04",
+   "total": 69124.69,
+   "ratio": 7.0,
+   "share_of_total": 1.0
+  },
+  {
+   "vendor": "SI MECHANICAL LLC",
+   "week_spend": 64596.2,
+   "week_n": 5,
+   "start": "2026-10-27",
+   "end": "2026-11-02",
+   "total": 92626.41,
+   "ratio": 4.9,
+   "share_of_total": 0.697
+  },
+  {
+   "vendor": "HERC RENTALS SS",
+   "week_spend": 57085.08,
+   "week_n": 3,
+   "start": "2026-10-28",
+   "end": "2026-10-28",
+   "total": 91842.8,
+   "ratio": 4.4,
+   "share_of_total": 0.622
+  },
+  {
+   "vendor": "VZWRLSS MY VZ VB P",
+   "week_spend": 55137.2,
+   "week_n": 10,
+   "start": "2026-10-22",
+   "end": "2026-10-28",
+   "total": 68797.52,
+   "ratio": 5.6,
+   "share_of_total": 0.801
+  }
+ ]
+}
