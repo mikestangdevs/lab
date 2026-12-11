@@ -2,7 +2,17 @@
 
 Reproducible experiments on AI coding agents, models, harnesses and dev tools. Each experiment lives in `experiments/<YYYY-MM-DD>-<slug>/`. Its `README.md` is the pre-registered plan (committed before counted runs) naming the question, contenders, tasks, scoring rule and budgets. Alongside it are `results.md`, `scripts/`, `data/` (per-run outputs and compressed logs), and `shots/` or `images/`. Tool and model versions, commit SHAs and hardware are pinned so every run can be repeated. No secrets are ever committed here.
 
-## Latest: wasm-100k-city-sim: two Claude Code prompts → a 100,000-car 3D night city in ~60 KB of zero-crate Rust→WASM
+## Latest: godot-mcp-orbital-mech: one Claude Code prompt + the Godot MCP → a playable 3D mech game with zero imported assets
+
+**Play it live (Web build):** https://mikestangdevs.github.io/lab/experiments/2026-12-11-godot-mcp-orbital-mech/src/web/
+
+Claude Code (Opus 5.5) drove the Godot MCP server to build *Orbital Mech Extraction* from an empty folder: a twilight-canyon 3D mech shooter with IK-walking mech, railgun, jump jets, orbital strike, drone swarms, procedural audio and touch controls. About 2,700 lines of GDScript, 8 shaders, **no assets, no human code edits**. Two passes: 92 m 39 s, 151 turns, 226,997 output tokens, $16.06 list. Only **17 of 149 tool calls (11.4%) went through `mcp__godot__*`**. The rest were Bash/Read file work and direct Godot binary calls. Recorded in-engine at 1920×1080, 1500/1500 frames at 60 fps. Web export: 32 MB `.wasm`. Final bench on the shared GB10: `avg_fps=89.6 min_fps=10.1`.
+
+Numbers, visual verdict, caveats: [experiments/2026-12-11-godot-mcp-orbital-mech](experiments/2026-12-11-godot-mcp-orbital-mech/) ([results](experiments/2026-12-11-godot-mcp-orbital-mech/results.md)) · MP4: [demo_gh.mp4](experiments/2026-12-11-godot-mcp-orbital-mech/media/demo_gh.mp4)
+
+![Orbital Mech Extraction demo](experiments/2026-12-11-godot-mcp-orbital-mech/media/demo.gif)
+
+## Recent: wasm-100k-city-sim: two Claude Code prompts → a 100,000-car 3D night city in ~60 KB of zero-crate Rust→WASM
 
 **Play it live:** https://mikestangdevs.github.io/lab/experiments/2026-12-11-wasm-100k-city-sim/src/web/
 
@@ -51,6 +61,7 @@ Full write-up, caveats, and raw logs: [experiments/2026-12-09-clone-race/results
 
 | Date | Experiment | Summary | Link |
 |---|---|---|---|
+| 2026-12-11 | godot-mcp-orbital-mech: Claude Code + Godot MCP build a 3D mech game with zero assets | Opus 5.5, 2 passes, 92 m 39 s / 151 turns / $16.06 list: ~2,700 lines GDScript, 1080p60 in-engine demo (1500/1500 frames), 32 MB Web export. 17 of 149 tool calls (11.4%) were Godot MCP. [Play live](https://mikestangdevs.github.io/lab/experiments/2026-12-11-godot-mcp-orbital-mech/src/web/) | [experiments/2026-12-11-godot-mcp-orbital-mech](experiments/2026-12-11-godot-mcp-orbital-mech/) ([results](experiments/2026-12-11-godot-mcp-orbital-mech/results.md)) |
 | 2026-12-11 | wasm-100k-city-sim: two Claude Code prompts build a 100k-car zero-crate Rust→WASM 3D night city | Opus 5.5, 2 passes (2D sim, then 3D + bloom renderer), 67 m 48 s / 141 turns / $13.61 list: 61,070-byte wasm, 0 imports, 0 crates, 9/9 tests. GB10 Chrome 1920×1000 with bloom: 57.6 FPS at 100k, 56.2 FPS at 200k. [Play live](https://mikestangdevs.github.io/lab/experiments/2026-12-11-wasm-100k-city-sim/src/web/) | [experiments/2026-12-11-wasm-100k-city-sim](experiments/2026-12-11-wasm-100k-city-sim/) ([demo](experiments/2026-12-11-wasm-100k-city-sim/media/demo.mp4)) |
 | 2026-12-10 | civic-spend-audit: Claude Code skill that audits public spending CSVs for anomalies | `/civic-spend-audit <csv>` flags threshold cliffs and split purchases, captive single-cardholder/department vendors, and weekend/holiday/round-dollar/burst patterns (anomaly ≠ fraud, individuals redacted). On City of Austin p-card data (17,199 rows, $8.31M): 33 purchases under $5,000 vs 15 over (2.2x), 221 split-pattern clusters ($832,716), 10 of 75 vendors paid by exactly one cardholder. | [experiments/2026-12-10-civic-spend-audit](experiments/2026-12-10-civic-spend-audit/) ([demo](experiments/2026-12-10-civic-spend-audit/demo.mp4)) |
 | 2026-12-09 | repo-to-artifact: Claude Code skill that turns any repo into a remixable page | `/repo-to-artifact <path-or-url>` writes a single-file interactive page with a "Make your own" button; a real `claude -p` remix rewrites it live. Demo: `wrong-nebula/sculta` to a live studio on the real `sculta.wasm` (3m42s), remixed into a parametric enclosure generator with real STL export (~6m55s). | [experiments/2026-12-09-repo-to-artifact](experiments/2026-12-09-repo-to-artifact/) ([demo](experiments/2026-12-09-repo-to-artifact/demo.mp4)) |

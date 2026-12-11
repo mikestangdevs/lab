@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/audio.gd" id="2_audio"]
+
+[node name="Main" type="Node3D" unique_id=693474052]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1150867815]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1637804804]
+
+[node name="Camera" type="Camera3D" parent="." unique_id=9488548]
+current = true
+fov = 58.0
+near = 0.15
+far = 3000.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1757785771]
+
+[node name="Audio" type="AudioStreamPlayer" parent="." unique_id=1794016425]
+script = ExtResource("2_audio")

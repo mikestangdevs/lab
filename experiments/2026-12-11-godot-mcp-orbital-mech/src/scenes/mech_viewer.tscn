@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mech_viewer.gd" id="1_mv"]
+
+[node name="root" type="Node3D" unique_id=1436336318]
+script = ExtResource("1_mv")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1821198588]
+current = true
+fov = 40.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=1690728866]
+light_energy = 2.0
+shadow_enabled = true
+
+[node name="Env" type="WorldEnvironment" parent="." unique_id=1788582223]
+
+[node name="Turntable" type="Node3D" parent="." unique_id=223916578]

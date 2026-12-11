@@ -1,0 +1,9 @@
+/home/hypermike/lab/wasm-100k-city-sim/repo/experiments/2026-12-11-godot-mcp-orbital-mech/logs/stream.jsonl.gz duration_s=1417.7 api_s=733.7 turns=56 total_cost_usd(result)=4.0086
+  usage: out=88229 think=22250 cache_read=4902958 cache_create=157883 input=84
+  modelUsage(cumulative?): out=88229 cache_read=4902958 cache_create=157883 costUSD=4.0086
+  tool calls: total=55 mcp__godot__=9 {'Bash': 29, 'ToolSearch': 2, 'mcp__godot__create_scene': 1, 'mcp__godot__add_node': 5, 'Read': 14, 'mcp__godot__run_project': 1, 'mcp__godot__get_debug_output': 1, 'mcp__godot__stop_project': 1, 'TaskStop': 1}
+/home/hypermike/lab/wasm-100k-city-sim/repo/experiments/2026-12-11-godot-mcp-orbital-mech/logs/stream2.jsonl.gz duration_s=4139.9 api_s=1927.7 turns=95 total_cost_usd(result)=16.0631
+  usage: out=138768 think=42464 cache_read=23454848 cache_create=573449 input=162
+  modelUsage(cumulative?): out=226997 cache_read=28357806 cache_create=731332 costUSD=16.0631
+  tool calls: total=94 mcp__godot__=8 {'Bash': 63, 'Read': 22, 'mcp__godot__create_scene': 1, 'mcp__godot__add_node': 4, 'mcp__godot__run_project': 1, 'mcp__godot__get_debug_output': 1, 'mcp__godot__stop_project': 1, 'Write': 1}
+SUM passes: {'output_tokens': 226997, 'cache_read_input_tokens': 28357806, 'cache_creation_input_tokens': 731332, 'input_tokens': 246, 'think': 64714, 'turns': 151, 'dur': 5557618} tools total 149 mcp godot 17

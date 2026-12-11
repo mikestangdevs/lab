@@ -1,0 +1,1 @@
+{"mcpServers":{"godot":{"command":"/home/hypermike/.local/bin/node","args":["/home/hypermike/lab/godot-mcp-orbital-mech/mcp/godot-mcp/build/index.js"],"env":{"GODOT_PATH":"/home/hypermike/lab/godot-mcp-orbital-mech/bin/Godot_v4.8-stable_linux.arm64","DEBUG":"false","DISPLAY":":77"}}}}
