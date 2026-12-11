@@ -1,0 +1,227 @@
+{
+ "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GB10 (0x00002E12)), NVIDIA)",
+ "world": {
+  "width": 11440,
+  "height": 5200,
+  "gridW": 24,
+  "gridH": 16,
+  "blockW": 480,
+  "blockH": 320,
+  "margin": 200,
+  "lanesPerDirection": 4,
+  "units": "metres"
+ },
+ "shots": {
+  "wide": {
+   "targetX": 5720,
+   "targetY": 2600,
+   "distance": 3600,
+   "pitch": 0.42,
+   "yaw": -0.5
+  },
+  "wide2": {
+   "targetX": 5720,
+   "targetY": 2600,
+   "distance": 3200,
+   "pitch": 0.42,
+   "yaw": 0
+  },
+  "mid": {
+   "targetX": 5720,
+   "targetY": 2600,
+   "distance": 2600,
+   "pitch": 0.7,
+   "yaw": 0.15
+  },
+  "street": {
+   "targetX": 5960,
+   "targetY": 2440,
+   "distance": 1200,
+   "pitch": 0.3,
+   "yaw": 0.55
+  },
+  "street2": {
+   "targetX": 5960,
+   "targetY": 2440,
+   "distance": 1350,
+   "pitch": 0.3,
+   "yaw": 0.8500000000000001
+  },
+  "wideEnd": {
+   "targetX": 5720,
+   "targetY": 2600,
+   "yaw": 1.1500000000000001,
+   "distance": 10500,
+   "pitch": 0.6
+  }
+ },
+ "marks": [
+  {
+   "n": "capture_start",
+   "t": 0.013
+  },
+  {
+   "n": "beat1",
+   "t": 0.013
+  },
+  {
+   "n": "beat2",
+   "t": 6.069
+  },
+  {
+   "n": "beat3",
+   "t": 13.718
+  },
+  {
+   "n": "allred",
+   "t": 15.964
+  },
+  {
+   "n": "greenwave",
+   "t": 17.753
+  },
+  {
+   "n": "beat4",
+   "t": 19.793
+  },
+  {
+   "n": "200k",
+   "t": 20.671
+  },
+  {
+   "n": "end",
+   "t": 25.045
+  }
+ ],
+ "metrics": [
+  {
+   "tag": "b1",
+   "t": 2.515,
+   "agents": 100000,
+   "fps": 44.5,
+   "wasmStepMs": 12.568,
+   "renderMs": 4.802,
+   "avgSpeed": 13.8,
+   "avgSpeedMps": 3.834,
+   "gridlockPct": 38.46,
+   "roadblocks": 0,
+   "wasmBytes": 61070,
+   "signalMode": "normal",
+   "simTime": 28.2,
+   "drawCalls": 18,
+   "buildings": 11195
+  },
+  {
+   "tag": "b2a",
+   "t": 10.932,
+   "agents": 100000,
+   "fps": 43.1,
+   "wasmStepMs": 10.675,
+   "renderMs": 3.733,
+   "avgSpeed": 10.69,
+   "avgSpeedMps": 2.97,
+   "gridlockPct": 46.79,
+   "roadblocks": 6,
+   "wasmBytes": 61070,
+   "signalMode": "normal",
+   "simTime": 69.2,
+   "drawCalls": 20,
+   "buildings": 11195
+  },
+  {
+   "tag": "b2b",
+   "t": 13.657,
+   "agents": 100000,
+   "fps": 34,
+   "wasmStepMs": 13.56,
+   "renderMs": 3.223,
+   "avgSpeed": 10.57,
+   "avgSpeedMps": 2.935,
+   "gridlockPct": 47.63,
+   "roadblocks": 6,
+   "wasmBytes": 61070,
+   "signalMode": "normal",
+   "simTime": 82,
+   "drawCalls": 20,
+   "buildings": 11195
+  },
+  {
+   "tag": "b3allred",
+   "t": 17.464,
+   "agents": 100000,
+   "fps": 54,
+   "wasmStepMs": 5.967,
+   "renderMs": 2.54,
+   "avgSpeed": 8.67,
+   "avgSpeedMps": 2.409,
+   "gridlockPct": 58.62,
+   "roadblocks": 6,
+   "wasmBytes": 61070,
+   "signalMode": "allred",
+   "simTime": 100.7,
+   "drawCalls": 20,
+   "buildings": 11195
+  },
+  {
+   "tag": "b3green",
+   "t": 19.755,
+   "agents": 100000,
+   "fps": 60,
+   "wasmStepMs": 5.14,
+   "renderMs": 1.992,
+   "avgSpeed": 7.96,
+   "avgSpeedMps": 2.21,
+   "gridlockPct": 61.05,
+   "roadblocks": 6,
+   "wasmBytes": 61070,
+   "signalMode": "greenwave",
+   "simTime": 109.9,
+   "drawCalls": 20,
+   "buildings": 11195
+  },
+  {
+   "tag": "b4a",
+   "t": 22.817,
+   "agents": 200000,
+   "fps": 56.1,
+   "wasmStepMs": 8.535,
+   "renderMs": 1.733,
+   "avgSpeed": 9.65,
+   "avgSpeedMps": 2.681,
+   "gridlockPct": 38.19,
+   "roadblocks": 6,
+   "wasmBytes": 61070,
+   "signalMode": "normal",
+   "simTime": 124.7,
+   "drawCalls": 20,
+   "buildings": 11195
+  },
+  {
+   "tag": "b4b",
+   "t": 25.02,
+   "agents": 200000,
+   "fps": 25.2,
+   "wasmStepMs": 12.217,
+   "renderMs": 2.053,
+   "avgSpeed": 7.06,
+   "avgSpeedMps": 1.962,
+   "gridlockPct": 48.32,
+   "roadblocks": 6,
+   "wasmBytes": 61070,
+   "signalMode": "normal",
+   "simTime": 134.9,
+   "drawCalls": 20,
+   "buildings": 11195
+  }
+ ],
+ "captureStats": {
+  "frames": 1152,
+  "seconds": 25.07,
+  "avgFps": 45.95,
+  "recording": true,
+  "mimeType": "video/webm;codecs=vp9",
+  "width": 1920,
+  "height": 1000
+ },
+ "logs": []
+}

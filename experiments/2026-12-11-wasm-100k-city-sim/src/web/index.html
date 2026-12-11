@@ -2,93 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
-<title>GRIDLOCK // 100k-agent WASM city traffic</title>
+<title>GRIDLOCK // 100k-agent WASM night city</title>
 <style>
   :root {
-    --bg: #070a11;
-    --glass: rgba(10, 16, 28, 0.62);
-    --edge: rgba(110, 170, 255, 0.16);
-    --text: #b9c7dc;
-    --dim: #5f708b;
-    --cyan: #3ef0ff;
-    --green: #39ff9c;
-    --amber: #ffb02e;
-    --red: #ff2d6f;
-    --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+    --bg: #04050a;
+    --glass: rgba(8, 12, 22, 0.58);
+    --edge: rgba(130, 180, 255, 0.18);
+    --text: #c3cfe2;
+    --dim: #6a7a94;
+    --cyan: #5ef3ff;
+    --green: #3dffa2;
+    --amber: #ffb53a;
+    --red: #ff3b5c;
+    --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   }
   html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; color: var(--text);
     font: 12px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   canvas#c { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; touch-action: none; }
   canvas#c.panning { cursor: grabbing; }
-  .glass { position: fixed; background: var(--glass); border: 1px solid var(--edge); border-radius: 10px;
+  .glass { position: fixed; background: var(--glass); border: 1px solid var(--edge); border-radius: 12px;
     backdrop-filter: blur(10px) saturate(130%); -webkit-backdrop-filter: blur(10px) saturate(130%);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04); user-select: none; }
-  #hud { top: 12px; left: 12px; padding: 10px 12px 9px; min-width: 196px; pointer-events: none; }
-  #hud h1 { margin: 0 0 6px; font: 600 10.5px/1 var(--mono); letter-spacing: 0.18em; color: var(--cyan);
-    text-shadow: 0 0 10px rgba(62,240,255,0.55); }
-  #hud h1 span { color: var(--dim); letter-spacing: 0.08em; font-weight: 500; }
-  .row { display: flex; justify-content: space-between; gap: 18px; padding: 1.5px 0; }
-  .row .k { color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; font-size: 10px; padding-top: 1px; }
-  .row .v { font: 600 12.5px/1.2 var(--mono); color: #e7f0ff; font-variant-numeric: tabular-nums; }
-  .v.good { color: var(--green); text-shadow: 0 0 8px rgba(57,255,156,0.35); }
-  .v.warn { color: var(--amber); text-shadow: 0 0 8px rgba(255,176,46,0.35); }
-  .v.bad  { color: var(--red);   text-shadow: 0 0 8px rgba(255,45,111,0.4); }
-  #spark { display: block; margin-top: 6px; width: 196px; height: 30px; }
-  .legend { display: flex; align-items: center; gap: 6px; margin-top: 6px; font: 9.5px var(--mono); color: var(--dim); }
-  .legend i { flex: 1; height: 4px; border-radius: 2px;
-    background: linear-gradient(90deg, #ff1ac0, #ff2d6f 10%, #ffb02e 40%, #19d9ff 70%, #2effa0); box-shadow: 0 0 6px rgba(62,240,255,0.25); }
-  #bar { left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 6px 8px; }
-  .grp { display: flex; gap: 2px; padding: 2px; background: rgba(0,0,0,0.25); border-radius: 7px; border: 1px solid rgba(255,255,255,0.04); }
-  .lbl { font: 600 9px/1 var(--mono); color: var(--dim); letter-spacing: 0.14em; margin: 0 2px 0 4px; }
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45); user-select: none; -webkit-user-select: none; }
+  #hud { top: 14px; left: 14px; padding: 11px 13px 11px; width: 188px; pointer-events: none; }
+  #hud h1 { margin: 0 0 8px; font: 700 10.5px/1 var(--mono); letter-spacing: 0.2em; color: var(--cyan);
+    text-shadow: 0 0 10px rgba(94,243,255,0.6); }
+  #hud h1 span { color: var(--dim); letter-spacing: 0.1em; font-weight: 500; text-shadow: none; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 2px 0; }
+  .row .k { color: var(--dim); letter-spacing: 0.12em; font: 600 9.5px/1.2 var(--mono); }
+  .row .v { font: 600 12.5px/1.2 var(--mono); color: #eef4ff; font-variant-numeric: tabular-nums; }
+  .v.good { color: var(--green); text-shadow: 0 0 8px rgba(61,255,162,0.45); }
+  .v.warn { color: var(--amber); text-shadow: 0 0 8px rgba(255,181,58,0.45); }
+  .v.bad  { color: var(--red);   text-shadow: 0 0 8px rgba(255,59,92,0.5); }
+  .meter { height: 3px; margin: 1px 0 5px; border-radius: 2px; background: rgba(255,255,255,0.07); overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; border-radius: 2px;
+    background: linear-gradient(90deg, #3dffa2, #ffb53a 45%, #ff3b5c 85%); }
+  .badge { display: inline-block; margin-top: 7px; padding: 4px 7px 4px; border-radius: 5px; font: 700 9.5px/1 var(--mono);
+    letter-spacing: 0.16em; color: var(--green); background: rgba(61,255,162,0.10); border: 1px solid rgba(61,255,162,0.28); }
+  #bar { left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 14px; }
+  .grp { display: flex; gap: 2px; padding: 2px; background: rgba(0,0,0,0.28); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); }
+  .sep { width: 1px; height: 22px; background: rgba(255,255,255,0.08); }
   button { appearance: none; border: 0; background: transparent; color: var(--text); font: 600 11px/1 var(--mono);
-    padding: 7px 9px; border-radius: 5px; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap; }
+    padding: 8px 10px; border-radius: 6px; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap; touch-action: manipulation; }
   button:hover { background: rgba(120,170,255,0.10); color: #fff; }
-  button.on { background: rgba(62,240,255,0.14); color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(62,240,255,0.35), 0 0 12px rgba(62,240,255,0.15); }
-  button.danger:hover { background: rgba(255,45,111,0.14); color: var(--red); }
+  button.on { background: rgba(94,243,255,0.15); color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(94,243,255,0.38), 0 0 14px rgba(94,243,255,0.18); }
+  button.danger { color: #ff8da0; }
+  button.danger:hover { background: rgba(255,59,92,0.15); color: var(--red); }
   button:disabled { opacity: 0.45; cursor: progress; }
-  #help { top: 12px; right: 12px; padding: 8px 10px; font: 10.5px/1.55 var(--mono); color: var(--dim); pointer-events: none; max-width: 260px; }
+  #help { top: 14px; right: 14px; padding: 9px 11px; font: 10.5px/1.6 var(--mono); color: var(--dim); pointer-events: none; white-space: nowrap; }
   #help b { color: var(--text); font-weight: 600; }
-  #err { display: none; position: fixed; inset: 0; place-items: center; color: var(--red); font: 14px var(--mono); }
-  @media (max-width: 900px) { #help { display: none; } }
+  #err { display: none; position: fixed; inset: 0; place-items: center; color: var(--red); font: 14px var(--mono); white-space: pre-wrap; padding: 40px; }
+  @media (max-width: 1100px) { #help { display: none; } }
+  @media (max-width: 760px) {
+    #bar { flex-wrap: wrap; justify-content: center; width: calc(100vw - 24px); bottom: 10px; }
+    .sep { display: none; }
+    button { padding: 8px 7px; font-size: 10.5px; }
+    #hud { transform: scale(0.9); transform-origin: top left; }
+  }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 
 <div id="hud" class="glass">
-  <h1>GRIDLOCK <span>// WASM CITY</span></h1>
-  <div class="row"><span class="k">Agents</span><span class="v" id="m-agents">–</span></div>
+  <h1>GRIDLOCK <span>// NIGHT CITY</span></h1>
+  <div class="row"><span class="k">AGENTS</span><span class="v" id="m-agents">–</span></div>
   <div class="row"><span class="k">FPS</span><span class="v" id="m-fps">–</span></div>
-  <div class="row"><span class="k">WASM step</span><span class="v" id="m-step">–</span></div>
-  <div class="row"><span class="k">Avg Speed</span><span class="v" id="m-speed">–</span></div>
-  <div class="row"><span class="k">Gridlock</span><span class="v" id="m-grid">–</span></div>
-  <div class="row"><span class="k">Roadblocks</span><span class="v" id="m-blocks">0</span></div>
-  <div class="row"><span class="k">WASM size</span><span class="v" id="m-size">–</span></div>
-  <div class="row"><span class="k">Signals</span><span class="v" id="m-mode">–</span></div>
-  <canvas id="spark" width="392" height="60"></canvas>
-  <div class="legend">STOP<i></i>FREE</div>
+  <div class="row"><span class="k">WASM STEP</span><span class="v" id="m-step">–</span></div>
+  <div class="row"><span class="k">GRIDLOCK %</span><span class="v" id="m-grid">–</span></div>
+  <div class="meter"><i id="gbar"></i></div>
+  <div class="row"><span class="k">ROADBLOCKS</span><span class="v" id="m-blocks">0</span></div>
+  <div class="row"><span class="k">WASM SIZE</span><span class="v" id="m-size">–</span></div>
+  <span class="badge">0 CRATES</span>
 </div>
 
 <div id="help" class="glass">
-  <b>Click/drag road</b> &rarr; toggle roadblocks<br>
-  <b>Right/middle drag</b>, <b>Shift+drag</b> or drag<br>
-  from a city block &rarr; pan<br>
-  <b>Wheel</b> &rarr; zoom to cursor &middot; <b>F</b> &rarr; reset view
+  <b>Click / drag a road</b> &rarr; roadblocks<br>
+  <b>Drag empty space</b> &rarr; orbit<br>
+  <b>Right / middle / Shift drag</b> &rarr; pan<br>
+  <b>Wheel</b> &rarr; zoom &middot; <b>O</b> orbit &middot; <b>F</b> reset<br>
+  <b>Touch</b> &rarr; drag pan &middot; pinch zoom/turn<br>&nbsp; &nbsp; &nbsp; two-finger tilt &middot; tap road
 </div>
 
 <div id="bar" class="glass">
-  <span class="lbl">AGENTS</span>
   <div class="grp" id="g-count">
     <button data-n="10000">10k</button><button data-n="50000">50k</button><button data-n="100000">100k</button><button data-n="200000">200k</button>
   </div>
-  <span class="lbl">SIGNALS</span>
+  <div class="sep"></div>
   <div class="grp" id="g-mode">
     <button data-m="normal">Normal</button><button data-m="greenwave">Green Wave</button><button data-m="allred">All Red</button><button data-m="chaos">Chaos</button>
   </div>
+  <div class="sep"></div>
   <div class="grp">
-    <button id="b-clear" class="danger">Clear Roadblocks</button><button id="b-view">Reset View</button>
+    <button id="b-clear" class="danger">Clear Roadblocks</button><button id="b-orbit">Orbit</button><button id="b-reset">Reset</button>
   </div>
 </div>
 

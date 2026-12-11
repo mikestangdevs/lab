@@ -415,7 +415,10 @@ pub struct Sim {
     counts: Vec<u32>,
     pub mode: SignalMode,
     pub sig: Vec<u8>, // per node: [ew, ns]
-    offsets: Vec<f32>,
+    /// Per-intersection signal offset (s) for Normal mode.
+    pub offsets: Vec<f32>,
+    /// Normal-mode signal plan.
+    pub timing: SignalTiming,
     chaos_timer: Vec<f32>,
     chaos_state: Vec<u8>,
     pub t: f64,
@@ -468,6 +471,7 @@ impl Sim {
             mode: SignalMode::Normal,
             sig: vec![0; N_NODES * 2],
             offsets,
+            timing: SignalTiming::default(),
             chaos_timer: vec![0.0; N_NODES],
             chaos_state: vec![0; N_NODES],
             t: 0.0,
@@ -487,6 +491,11 @@ impl Sim {
         sim
     }
 
+    /// Re-evaluate signal states now (after changing `timing` / `offsets`).
+    pub fn refresh_signals(&mut self) {
+        self.update_signals(0.0);
+    }
+
     pub fn set_mode(&mut self, m: SignalMode) {
         self.mode = m;
         if m == SignalMode::Chaos {
@@ -502,9 +511,9 @@ impl Sim {
         for node in 0..N_NODES {
             let (ew, ns) = match self.mode {
                 SignalMode::Normal => {
-                    // 56 s cycle: EW 24 green / 3 yellow / 1 all-red, then NS same
-                    let c = (t + self.offsets[node]).rem_euclid(56.0);
-                    phase_pair(c, 24.0, 24.0)
+                    let tm = &self.timing;
+                    let c = (t + self.offsets[node]).rem_euclid(tm.cycle());
+                    phase_pair_t(c, tm.green_ew, tm.green_ns, tm.yellow, tm.all_red)
                 }
                 SignalMode::GreenWave => {
                     // Avenues (N-S) get long, progressively offset greens so a
@@ -704,7 +713,13 @@ impl Sim {
                     let (p_hi, v_hi) = if best_k < pos.len() { pos[best_k] } else { (hi, 8.0) };
                     let p_hi = p_hi.min(hi);
                     let x = 0.5 * (p_lo + p_hi);
-                    let v = (v_hi * 0.9).min(((x + 0.0 - p_lo).max(0.0) * 0.4).min(12.0)).max(0.0);
+                    // spawn at the IDM equilibrium speed for the gap to the car
+                    // ahead (free-flowing start), capped so the car can still stop
+                    // comfortably at the stop line.
+                    let gap = p_hi - CAR_LEN - x;
+                    let v_eq = ((gap - S0) / T_HEAD).clamp(0.0, 13.0);
+                    let v_stop = (2.0 * B_COMF * (sg.len - BOX_H - x).max(0.0)).sqrt();
+                    let v = v_eq.min(v_stop).min(v_hi.max(4.0) + 4.0).max(0.0);
                     pos.insert(best_k, (x, v));
                     let i = self.n;
                     self.spawn(i, l as u32, x, v);
@@ -1047,19 +1062,46 @@ impl Sim {
     }
 }
 
+/// Normal-mode two-phase signal plan (seconds).
+#[derive(Clone, Copy, Debug)]
+pub struct SignalTiming {
+    pub green_ew: f32,
+    pub green_ns: f32,
+    pub yellow: f32,
+    pub all_red: f32,
+}
+
+impl Default for SignalTiming {
+    fn default() -> Self {
+        // Short, equal-split cycle (24 s): measured to give the least gridlock at
+        // 100k agents among the plans swept with `examples/tune.rs`.
+        SignalTiming { green_ew: 9.0, green_ns: 9.0, yellow: 2.5, all_red: 0.5 }
+    }
+}
+
+impl SignalTiming {
+    pub fn cycle(&self) -> f32 {
+        self.green_ew + self.green_ns + 2.0 * (self.yellow + self.all_red)
+    }
+}
+
 /// (ew, ns) states for a two-phase cycle position `c`: first phase green for
 /// g1, 3 s yellow, 1 s all-red, second phase green g2, 3 s yellow, 1 s all-red.
 fn phase_pair(c: f32, g1: f32, g2: f32) -> (u8, u8) {
-    let p1_end = g1 + 4.0;
+    phase_pair_t(c, g1, g2, 3.0, 1.0)
+}
+
+fn phase_pair_t(c: f32, g1: f32, g2: f32, y: f32, ar: f32) -> (u8, u8) {
+    let p1_end = g1 + y + ar;
     if c < g1 {
         (GREEN, RED)
-    } else if c < g1 + 3.0 {
+    } else if c < g1 + y {
         (YELLOW, RED)
     } else if c < p1_end {
         (RED, RED)
     } else if c < p1_end + g2 {
         (RED, GREEN)
-    } else if c < p1_end + g2 + 3.0 {
+    } else if c < p1_end + g2 + y {
         (RED, YELLOW)
     } else {
         (RED, RED)

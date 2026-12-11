@@ -71,3 +71,70 @@ HUD readings logged during the take ([`logs/recording_take.json`](logs/recording
 - The browser run seeds its PRNG from `Math.random()`, so the exact recorded traffic is not reproducible; Node benchmarks use seed 12345.
 - The Spark was shared and heavily loaded (load average 41–51), so the step times are noisy and probably pessimistic.
 - n = 1 build. This shows that one prompt can produce this; it does not show how often it would.
+
+---
+
+# Pass 2: 3D night-city renderer + free-flow tuning (2026-12-11, 11:14–11:52 CST)
+
+A fresh Claude Code session in the same folder, given [`src/PROMPT_pass2.md`](src/PROMPT_pass2.md). Rust changes were limited to spawn and signal timing.
+
+## Build
+
+| | pass 2 | pass 1 + pass 2 total |
+|---|---|---|
+| Harness / model | Claude Code 2.1.345 / `claude-opus-5-5` | |
+| Outcome | `success`, no human edits | |
+| Wall clock | 2247.59 s (`duration_ms` 2,246,210) | 4068.11 s |
+| Turns | 89 | 141 |
+| Output tokens | 149,353 (56,199 thinking) | 270,994 |
+| Input tokens | 154 + 295,300 cache-write + 16,220,864 cache-read | |
+| Cost (list price) | $8.5942488 | $13.6059252 |
+
+## Artifact
+
+- **`.wasm`:** 61,070 bytes (59.6 KB). 0 imports (no import section at all), 0 crates (`[dependencies]` empty).
+- **Tests:** 9/9 `cargo test` (one new test checks that the Normal signal plan never shows conflicting greens).
+- **Size:** 3,962 lines total.
+- **Scene:** about 11,200 instanced buildings with lit windows, about 1,900 blinking beacons, an HDR MSAA scene with a bloom chain, and 18–20 draw calls per frame.
+- **Rust diff:** Claude reports the only changes are spawn speed, signal timing and offsets, plus a refresh helper; physics untouched.
+
+## Free-flow goal: missed (Claude's own measurement, `examples/settle.rs`, 3 seeds)
+
+- **100k:** 10.8% gridlock at 10 s of sim time and 18.5% at 15 s, then it settles at about **47%** (the old plan settled at 52%).
+- **200k:** 12.8% at 10 s, then about **55%** (61% by 300 s).
+- **Signal plans:** about 25 swept; every one settled at 42–59% at 100k.
+- **All lights permanently green:** even this diagnostic build settles at about 26%. The limit is the road network and the car-following physics, which pass 2 was not allowed to change.
+- **In real time:** at the app's 5× sim speed, the free-flowing start lasts about 2–3 s.
+- **In the recorded take:** gridlock was already 31% at 1.5 s and 38.46% at 2.5 s into the capture.
+
+## 3D benchmark
+
+Claude's in-build `runBenchmark()` in headless Chromium on the GB10 (ANGLE Vulkan), 1920×1000, 4× MSAA HDR + bloom, host load average 60–77:
+- 57.6–60 FPS across 10k–200k: **57.6 FPS at 100k, 56.2 FPS at 200k**
+- in-page WASM step: 5.0 ms average at 100k, 7.2 ms at 200k
+
+I didn't re-run the 3D benchmark myself; these numbers come from Claude's final summary in `logs/claude_pass2_result.json`.
+
+## Recording: real live capture, NOT 60 fps
+
+- **Method:** the app's own `startCapture()` (WebGL canvas plus a Canvas2D HUD → `captureStream(60)` → `MediaRecorder` VP9 at 24 Mb/s) in headless Chromium on the GB10, choreographed live by Playwright ([`scripts/record3d.cjs`](scripts/record3d.cjs)).
+- **The app rendered** 1,152 frames in 25.07 s, an average of **45.95 FPS** (`getCaptureStats`). The HUD showed 25–60 FPS during the take.
+- **The encoder kept** only **553 frames over 24.89 s = 22.2 FPS**: median frame gap 37 ms, max 267 ms, 155 gaps over 50 ms. Software VP9 on a host at load average about 67 dropped the rest.
+- **Encoder test:** I tried every MediaRecorder codec on a trivial 1920×1000 2D canvas on the same host. The best was 129 frames in 4 s (about 32 FPS, `webm;codecs=h264`); VP9 was 29 frames. So true 60 FPS live capture is not reachable on this machine at this load.
+- **Frame-locked alternative:** a frame-stepped 60 FPS capture using Playwright's fake clock ([`scripts/record3d_locked.cjs`](scripts/record3d_locked.cjs)) hung on its first screenshot and was abandoned; no output.
+- **Output files:**
+  - `media/demo.mp4`: the 22.2 FPS capture placed on a 30 fps timeline (frames duplicated, not interpolated), 1920×1080, 24.93 s, 4.26 Mb/s, 13,263,296 bytes
+  - `media/demo.gif`: 640×333, 8 fps, 4,827,985 bytes
+- **Street-level beat:** the camera ends up among the towers, so cars are not visible in that beat; the All Red → Green Wave change shows only in the HUD.
+
+Take metrics ([`logs/recording3d_take.json`](logs/recording3d_take.json)):
+
+| moment | agents | HUD FPS | WASM step ms | gridlock % | roadblocks |
+|---|---|---|---|---|---|
+| beat 1 drone shot | 100,000 | 44.5 | 12.568 | 38.46 | 0 |
+| beat 2 after 6 roadblocks | 100,000 | 43.1 | 10.675 | 46.79 | 6 |
+| beat 2 +2.7 s | 100,000 | 34 | 13.56 | 47.63 | 6 |
+| beat 3 All Red | 100,000 | 54 | 5.967 | 58.62 | 6 |
+| beat 3 Green Wave | 100,000 | 60 | 5.14 | 61.05 | 6 |
+| beat 4 200k | 200,000 | 56.1 | 8.535 | 38.19 | 6 |
+| beat 4 +2.2 s | 200,000 | 25.2 | 12.217 | 48.32 | 6 |

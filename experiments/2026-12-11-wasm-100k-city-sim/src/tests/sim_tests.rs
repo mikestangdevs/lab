@@ -244,3 +244,22 @@ fn rng_is_reasonable() {
         assert!(r.below(7) < 7);
     }
 }
+
+#[test]
+fn normal_signals_never_conflict_and_cycle() {
+    let mut sim = Sim::new(5);
+    let cycle = sim.timing.cycle();
+    assert!(cycle > 10.0 && cycle < 120.0);
+    let mut seen_ew = false;
+    let mut seen_ns = false;
+    for _ in 0..(cycle * 10.0) as usize + 10 {
+        sim.step(0.1);
+        for node in 0..N_NODES {
+            let (ew, ns) = (sim.sig[node * 2], sim.sig[node * 2 + 1]);
+            assert!(ew == RED || ns == RED, "conflicting phases at node {node}: {ew}/{ns}");
+            seen_ew |= ew == GREEN;
+            seen_ns |= ns == GREEN;
+        }
+    }
+    assert!(seen_ew && seen_ns, "both axes must get green within one cycle");
+}
