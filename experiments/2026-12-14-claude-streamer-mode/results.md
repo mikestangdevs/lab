@@ -73,3 +73,7 @@ Unit tests: 25/25 pass ([logs/unit_tests.txt](logs/unit_tests.txt)). They cover 
 ## Usage note
 
 Michael's Claude Code account was already at about 98% of its weekly limit when this started (Claude Code's own banner). This run used 5 real sessions (smoke plus takes 1, 3, 4 and 5), each with about 44k context tokens, at medium effort.
+
+## Commit
+
+Experiment commit: [343c845](https://github.com/mikestangdevs/lab/commit/343c8454304b352834cda14b599a082711bfdd40) (343c8454304b352834cda14b599a082711bfdd40). Secret scan of that commit (streamer patterns + email/IP regex over every text file and the gunzipped screen logs): only FAKE keys, all in src/tests/test_redact.py and demo/project/env.FAKE. No real email or IP, and no username or home path.
