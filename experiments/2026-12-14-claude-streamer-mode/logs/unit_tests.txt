@@ -1,0 +1,30 @@
+test_credential_paths_blocked_bash_and_read (test_hooks.HookTests.test_credential_paths_blocked_bash_and_read) ... ok
+test_env_dumps_blocked (test_hooks.HookTests.test_env_dumps_blocked) ... ok
+test_env_file_redact_mode (test_hooks.HookTests.test_env_file_redact_mode) ... ok
+test_hook_process_contract (test_hooks.HookTests.test_hook_process_contract) ... ok
+test_normal_commands_allowed (test_hooks.HookTests.test_normal_commands_allowed) ... ok
+test_off_air_allows_everything_but_self_toggle (test_hooks.HookTests.test_off_air_allows_everything_but_self_toggle) ... ok
+test_distinct_counts_values_not_detectors (test_redact.CountTests.test_distinct_counts_values_not_detectors) ... ok
+test_custom_secret_without_known_prefix (test_redact.LiteralTests.test_custom_secret_without_known_prefix) ... ok
+test_env_literals_secret_values_only (test_redact.LiteralTests.test_env_literals_secret_values_only) ... ok
+test_partial_repaint_fragment_of_literal (test_redact.LiteralTests.test_partial_repaint_fragment_of_literal) ... ok
+test_bearer_token_only_token_masked (test_redact.PatternTests.test_bearer_token_only_token_masked) ... ok
+test_each_key_family_masked_same_width (test_redact.PatternTests.test_each_key_family_masked_same_width) ... ok
+test_email_and_ipv4 (test_redact.PatternTests.test_email_and_ipv4) ... ok
+test_home_path_becomes_tilde_same_width (test_redact.PatternTests.test_home_path_becomes_tilde_same_width) ... ok
+test_loopback_kept_by_default (test_redact.PatternTests.test_loopback_kept_by_default) ... ok
+test_no_false_positive_on_words (test_redact.PatternTests.test_no_false_positive_on_words) ... ok
+test_ansi_interleaved_and_chunk_split_inside_escape (test_redact.StreamingTests.test_ansi_interleaved_and_chunk_split_inside_escape) ... ok
+test_ansi_sgr_interleaved_inside_key (test_redact.StreamingTests.test_ansi_sgr_interleaved_inside_key) ... ok
+test_cursor_move_separates_tokens (test_redact.StreamingTests.test_cursor_move_separates_tokens) ... ok
+test_key_split_across_chunks_every_position (test_redact.StreamingTests.test_key_split_across_chunks_every_position) ... ok
+test_key_split_byte_by_byte (test_redact.StreamingTests.test_key_split_byte_by_byte) ... ok
+test_osc_hyperlink_with_email (test_redact.StreamingTests.test_osc_hyperlink_with_email) ... ok
+test_prefix_flushed_by_idle_then_tail_arrives (test_redact.StreamingTests.test_prefix_flushed_by_idle_then_tail_arrives) ... ok
+test_tui_rerender_redraws_masked_again (test_redact.StreamingTests.test_tui_rerender_redraws_masked_again) ... ok
+test_utf8_and_box_drawing_untouched (test_redact.StreamingTests.test_utf8_and_box_drawing_untouched) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.204s
+
+OK

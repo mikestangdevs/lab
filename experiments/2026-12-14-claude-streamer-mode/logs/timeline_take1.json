@@ -1,0 +1,99 @@
+{
+ "take": "1",
+ "size": {
+  "cols": 82,
+  "rows": 22
+ },
+ "font": 28,
+ "fps": 60,
+ "timeline": [
+  {
+   "t": 0.405,
+   "name": "page_ready",
+   "cols": 82,
+   "rows": 22
+  },
+  {
+   "t": 1.407,
+   "name": "record_start"
+  },
+  {
+   "t": 5.019,
+   "name": "launch"
+  },
+  {
+   "t": 5.068,
+   "name": "state_toggle",
+   "live": true
+  },
+  {
+   "t": 12.311,
+   "name": "prompt1"
+  },
+  {
+   "t": 15.706,
+   "name": "cat_env"
+  },
+  {
+   "t": 15.762,
+   "name": "state_env_read_allowed",
+   "detail": "cat .env && ls && python3 client.py"
+  },
+  {
+   "t": 32.654,
+   "name": "ok200"
+  },
+  {
+   "t": 34.08,
+   "name": "turn1_done",
+   "ok": true
+  },
+  {
+   "t": 40.736,
+   "name": "prompt2"
+  },
+  {
+   "t": 45.95,
+   "name": "state_block",
+   "kind": "env_dump",
+   "detail": "printenv | sort | sed -E 's/^([^=]*(KEY|TOKEN|SECRET|PASS|PWD_|AUTH|CRED|COOKIE|SESSION)[^=]*)=(.{0,4}).*/\\1=\\3\u2026[masked]"
+  },
+  {
+   "t": 49.24,
+   "name": "turn2_done",
+   "ok": true
+  },
+  {
+   "t": 53.446,
+   "name": "off_cmd"
+  },
+  {
+   "t": 53.531,
+   "name": "state_toggle",
+   "live": false
+  },
+  {
+   "t": 55.446,
+   "name": "off_done",
+   "ok": true
+  },
+  {
+   "t": 59.335,
+   "name": "on_cmd"
+  },
+  {
+   "t": 59.407,
+   "name": "state_toggle",
+   "live": true
+  },
+  {
+   "t": 61.586,
+   "name": "on_done",
+   "ok": true
+  },
+  {
+   "t": 65.501,
+   "name": "record_stop"
+  }
+ ]
+}

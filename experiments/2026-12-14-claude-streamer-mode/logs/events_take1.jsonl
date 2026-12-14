@@ -1,0 +1,5 @@
+{"t": 1797256955.242, "type": "toggle", "live": true}
+{"t": 1797256965.917, "type": "env_read_allowed", "detail": "cat .env && ls && python3 client.py"}
+{"t": 1797256996.112, "type": "block", "kind": "env_dump", "detail": "printenv | sort | sed -E 's/^([^=]*(KEY|TOKEN|SECRET|PASS|PWD_|AUTH|CRED|COOKIE|SESSION)[^=]*)=(.{0,4}).*/\\1=\\3\u2026[masked]"}
+{"t": 1797257003.692, "type": "toggle", "live": false}
+{"t": 1797257009.57, "type": "toggle", "live": true}

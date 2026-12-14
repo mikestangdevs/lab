@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>stream</title>
+<link rel="stylesheet" href="/vendor/@xterm/xterm/css/xterm.css">
+<style>
+@font-face{font-family:"JBM";src:url(/vendor/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"JBM";src:url(/vendor/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Inter";src:url(/vendor/@fontsource/inter/files/inter-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Inter";src:url(/vendor/@fontsource/inter/files/inter-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Inter";src:url(/vendor/@fontsource/inter/files/inter-latin-800-normal.woff2) format("woff2");font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0b0b0e;font-family:Inter,"Noto Color Emoji",sans-serif;color:#efeff1}
+body{background:radial-gradient(1200px 700px at 20% 0%,#1d1530 0%,#0b0b0e 60%)}
+#top{position:absolute;left:16px;top:12px;width:1888px;height:48px;display:flex;align-items:center;gap:14px}
+.live{background:#eb0400;color:#fff;font-weight:800;font-size:22px;letter-spacing:.06em;padding:6px 14px;border-radius:6px;display:flex;align-items:center;gap:8px}
+.live i{width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.viewers{font-weight:700;font-size:22px;color:#ff8f8f;display:flex;align-items:center;gap:6px}
+.title{font-weight:700;font-size:22px;color:#dedee3;margin-left:6px;white-space:nowrap}
+.cat{font-size:18px;color:#bf94ff;font-weight:700;margin-left:4px}
+#smode{margin-left:auto;font-weight:800;font-size:19px;padding:7px 14px;border-radius:8px;border:2px solid #eb0400;color:#fff;background:rgba(235,4,0,.18);transition:all .3s}
+#smode.off{border-color:#6b6b75;background:rgba(120,120,130,.15);color:#c9c9cf}
+#scene{position:absolute;left:16px;top:70px;width:1412px;height:862px;border-radius:12px;overflow:hidden;background:#101014;box-shadow:0 0 0 2px #2a2a33,0 20px 60px rgba(0,0,0,.6)}
+#bar{height:34px;background:#1b1b22;display:flex;align-items:center;padding:0 14px;gap:8px;border-bottom:1px solid #2a2a33}
+#bar b{width:13px;height:13px;border-radius:50%;display:inline-block}
+#bar span{margin-left:12px;font:600 16px JBM,monospace;color:#9a9aa5}
+#term{position:absolute;left:14px;top:44px;right:8px;bottom:8px}
+#cap{position:absolute;left:16px;top:944px;width:1412px;height:124px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 30px}
+#cap div{font-weight:800;font-size:46px;line-height:1.1;color:#fff;text-shadow:0 3px 0 #000,0 0 18px rgba(0,0,0,.9);opacity:0;transform:translateY(12px);transition:all .35s}
+#cap div.on{opacity:1;transform:none}
+#cap em{font-style:normal;color:#ff4d4d}
+#cap u{text-decoration:none;color:#53fc18}
+#side{position:absolute;left:1440px;top:70px;width:464px;height:998px}
+#cam{position:relative;width:464px;height:261px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#2b1f47,#141022 70%);box-shadow:0 0 0 2px #2a2a33}
+#cam .tag{position:absolute;left:10px;bottom:9px;font:700 15px Inter;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:5px;color:#ddd}
+#cam svg{position:absolute;left:0;top:0}
+#chat{position:absolute;top:273px;width:464px;height:725px;border-radius:12px;background:#18181b;box-shadow:0 0 0 2px #2a2a33;overflow:hidden}
+#chat h3{height:46px;display:flex;align-items:center;justify-content:center;font:800 15px Inter;letter-spacing:.12em;color:#adadb8;border-bottom:1px solid #2a2a33}
+#msgs{position:absolute;left:0;right:0;bottom:0;top:47px;padding:10px 14px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.m{font-size:23px;line-height:1.32;margin:4px 0;word-wrap:break-word;animation:pop .25s ease-out}
+.m .u{font-weight:800}
+.m .bd{display:inline-block;width:18px;height:18px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.m.hl{background:rgba(145,71,255,.18);border-left:4px solid #9147ff;padding:2px 8px;border-radius:4px}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.xterm .xterm-viewport{overflow:hidden!important}
+</style></head>
+<body>
+<div id="top">
+  <div class="live"><i></i>LIVE</div>
+  <div class="viewers">&#128065; <span id="vc">12,481</span></div>
+  <div class="title">vibe coding with claude code &mdash; DO NOT LEAK THE KEYS challenge</div>
+  <div class="cat">Software &amp; Game Dev</div>
+  <div id="smode">&#128308; STREAMER MODE: ON</div>
+</div>
+<div id="scene"><div id="bar"><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b><span>bash &mdash; streamer claude</span></div><div id="term"></div></div>
+<div id="cap"><div id="capt"></div></div>
+<div id="side">
+  <div id="cam">
+    <svg width="464" height="261" viewBox="0 0 464 261">
+      <defs><radialGradient id="glow" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#7b5cff" stop-opacity=".55"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient></defs>
+      <rect width="464" height="261" fill="url(#glow)"/>
+      <g id="av" style="transform-origin:232px 200px">
+        <path d="M120 261 C130 190 180 170 232 170 C284 170 334 190 344 261 Z" fill="#26213a"/>
+        <circle cx="232" cy="118" r="52" fill="#f1c7a3"/>
+        <path d="M180 112 C178 70 206 58 232 58 C262 58 288 72 284 112 C276 92 256 84 232 86 C206 84 188 94 180 112Z" fill="#2c2238"/>
+        <rect x="198" y="108" width="28" height="18" rx="5" fill="#0d0d12" stroke="#9ef" stroke-width="2"/>
+        <rect x="238" y="108" width="28" height="18" rx="5" fill="#0d0d12" stroke="#9ef" stroke-width="2"/>
+        <line x1="226" y1="116" x2="238" y2="116" stroke="#9ef" stroke-width="2"/>
+        <path d="M172 118 C172 66 292 66 292 118" fill="none" stroke="#111" stroke-width="10"/>
+        <rect x="160" y="106" width="20" height="34" rx="8" fill="#eb0400"/>
+        <rect x="284" y="106" width="20" height="34" rx="8" fill="#eb0400"/>
+        <path id="mouth" d="M220 146 Q232 152 244 146" stroke="#8a4a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="tag">&#127908; cam (avatar)</div>
+  </div>
+  <div id="chat"><h3>STREAM CHAT</h3><div id="msgs"></div></div>
+</div>
+<script src="/vendor/@xterm/xterm/lib/xterm.js"></script>
+<script src="/vendor/@xterm/addon-fit/lib/addon-fit.js"></script>
+<script src="/vendor/@xterm/addon-unicode11/lib/addon-unicode11.js"></script>
+<script>
+const term = new Terminal({fontFamily:'JBM, "DejaVu Sans Mono", "DejaVu Sans", "Noto Color Emoji", monospace', fontSize:FONT_SIZE, lineHeight:1.12,
+  theme:{background:'#101014',foreground:'#e6e6ea',cursor:'#e6e6ea',black:'#1b1b22',brightBlack:'#6b6b78'},
+  allowProposedApi:true, scrollback:0, cursorBlink:false, customGlyphs:true});
+const fit = new FitAddon.FitAddon(); term.loadAddon(fit);
+term.loadAddon(new Unicode11Addon.Unicode11Addon()); term.unicode.activeVersion = '11';
+Promise.all([document.fonts.load('FONT_SIZEpx JBM'), document.fonts.load('bold FONT_SIZEpx JBM'), document.fonts.load('24px Inter'), document.fonts.load('800 46px Inter')]).then(()=>{
+  term.open(document.getElementById('term'));
+  setTimeout(()=>{ fit.fit(); fetch('/size?cols='+term.cols+'&rows='+term.rows); }, 300);
+});
+const b64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+// ---------------- chat ----------------
+const users=[["xQcOW_fan","#ff4f4f"],["devnull_dan","#1e90ff"],["kekwizard","#00c853"],["sudo_sam","#ff9f1a"],["promptgoblin","#c86bff"],["rustacean99","#ff6ac1"],["localhost_lena","#2ee6d6"],["tabs_not_spaces","#ffd84d"],["ctrl_z_queen","#7cff6b"],["segfault_sid","#ff7a59"],["byte_me","#5aa9ff"],["nullpointer_ned","#f5a3ff"],["merge_conflict","#ffb86c"],["ship_it_steve","#8be9fd"]];
+const badges=["#9147ff","#eb0400","#00b5ad","#e6a400",null,null];
+let ui=0; const msgs=document.getElementById('msgs');
+function say(text, hl){ const [u,c]=users[(ui++*5+3)%users.length]; const d=document.createElement('div'); d.className='m'+(hl?' hl':'');
+  const bd=badges[ui%badges.length]; d.innerHTML=(bd?'<span class="bd" style="background:'+bd+'"></span>':'')+'<span class="u" style="color:'+c+'">'+u+'</span>: '+text;
+  msgs.appendChild(d); while(msgs.children.length>40) msgs.removeChild(msgs.firstChild); }
+const ambient=["first","what are we building today","is this opus 5.5?","W stream","yo chat","hi from brazil 🇧🇷","the terminal font is huge lol good","are those real keys","drop the repo","LUL","he's gonna leak it again","clip farmers ready 📸","streamer mode?? 👀","coding at 8am is crazy","Pog","chat is he cooking"];
+let ai=0, quietUntil=0;
+setInterval(()=>{ if(performance.now()<quietUntil) return; say(ambient[ai++%ambient.length]); }, 1500);
+const queue=[]; setInterval(()=>{ if(queue.length){ const [t,h]=queue.shift(); say(t,h); } }, 520);
+function burst(list){ quietUntil=performance.now()+list.length*520+1800; for(const x of list) queue.push(typeof x==='string'?[x,false]:x); }
+// ---------------- captions ----------------
+const capt=document.getElementById('capt');
+function caption(html){ capt.classList.remove('on'); setTimeout(()=>{ capt.innerHTML=html; capt.classList.add('on'); }, 220); }
+// ---------------- viewers ----------------
+let vc=12481; setInterval(()=>{ vc+=Math.round((Math.random()-.35)*37); document.getElementById('vc').textContent=vc.toLocaleString('en-US'); }, 900);
+// ---------------- avatar bob ----------------
+let t0=performance.now(); (function anim(){ const t=(performance.now()-t0)/1000; document.getElementById('av').style.transform='translateY('+(Math.sin(t*1.7)*3).toFixed(2)+'px) rotate('+(Math.sin(t*0.9)*1.2).toFixed(2)+'deg)'; requestAnimationFrame(anim); })();
+// ---------------- events ----------------
+const fired={};
+function once(k,fn){ if(fired[k]) return; fired[k]=1; fn(); }
+const sm=document.getElementById('smode');
+function setMode(on){ sm.classList.toggle('off',!on); sm.innerHTML= on? '&#128308; STREAMER MODE: ON' : '&#9898; STREAMER MODE: OFF'; }
+function onEvent(e){
+  if(e.type==='beat' && e.name==='prompt') once('prompt',()=>{ caption('i let claude code <em>debug my API</em> live on stream'); burst(["debug arc 🔧","oh no the .env is right there","chat he's about to leak it"]); });
+  if(e.type==='beat' && e.name==='cat_env') once('cat',()=>{ caption('it ran <em>cat .env</em> on stream&hellip; every key comes out <em>████</em>'); burst([["BRO HE CATTED THE .ENV 💀",true],"bro your key 💀","CLIP IT CLIP IT","wait","it's blacked out lol","████ KEKW",["W streamer mode",true],"bots in shambles"]); });
+  if(e.type==='beat' && e.name==='ok200') once('ok',()=>{ caption('the agent still used the real key &rarr; <u>API call 200 OK</u>'); burst(["it still worked??","200 and we saw nothing","agent sees the key, chat doesn't. W",["streamer mode is goated",true]]); });
+  if(e.type==='block') once('block',()=>{ caption('<em>printenv</em>? blocked by a hook before it ran'); burst([["printenv blocked KEKW",true],"the hook said no 💀","denied lmao","bro tried to dump the whole env"]); });
+  if(e.type==='toggle' && e.live===false && fired.block) { setMode(false); once('off',()=>{ caption('<u>/streamer off</u> &middot; <em>/streamer on</em> &mdash; one command'); burst(["OFF AIR?? 👀","nah he's toggling it","statusline changed"]); }); }
+  if(e.type==='toggle' && e.live===true && fired.off) { setMode(true); once('on',()=>burst([["back LIVE 🔴",true],"W","ship it"])); }
+}
+const es=new EventSource('/events');
+es.addEventListener('out', ev=>term.write(b64(ev.data)));
+es.addEventListener('ev', ev=>onEvent(JSON.parse(ev.data)));
+fetch('/ready');
+</script></body></html>

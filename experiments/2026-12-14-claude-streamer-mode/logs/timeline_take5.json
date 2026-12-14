@@ -1,0 +1,133 @@
+{
+ "take": "5",
+ "size": {
+  "cols": 89,
+  "rows": 20
+ },
+ "font": 26,
+ "fps": 60,
+ "timeline": [
+  {
+   "t": 1.566,
+   "name": "page_ready",
+   "cols": 89,
+   "rows": 20
+  },
+  {
+   "t": 2.578,
+   "name": "record_start"
+  },
+  {
+   "t": 7.0,
+   "name": "launch"
+  },
+  {
+   "t": 7.081,
+   "name": "state_toggle",
+   "live": true
+  },
+  {
+   "t": 14.551,
+   "name": "prompt1"
+  },
+  {
+   "t": 17.534,
+   "name": "cat_env_cmd_seen"
+  },
+  {
+   "t": 17.61,
+   "name": "state_env_read_allowed",
+   "detail": "cat .env"
+  },
+  {
+   "t": 17.711,
+   "name": "state_redact",
+   "kinds": [
+    "anthropic",
+    "openai",
+    "stripe",
+    "github",
+    "xai",
+    "literal"
+   ],
+   "distinct": 9
+  },
+  {
+   "t": 17.711,
+   "name": "beat_redacted"
+  },
+  {
+   "t": 20.32,
+   "name": "turn1_done",
+   "ok": true
+  },
+  {
+   "t": 23.826,
+   "name": "prompt_go"
+  },
+  {
+   "t": 29.144,
+   "name": "state_redact",
+   "kinds": [
+    "literal"
+   ],
+   "distinct": 10
+  },
+  {
+   "t": 31.037,
+   "name": "ok200"
+  },
+  {
+   "t": 32.332,
+   "name": "turn_go_done",
+   "ok": true
+  },
+  {
+   "t": 39.954,
+   "name": "prompt2"
+  },
+  {
+   "t": 43.349,
+   "name": "state_block",
+   "kind": "env_dump",
+   "detail": "printenv"
+  },
+  {
+   "t": 46.458,
+   "name": "turn2_done",
+   "ok": true
+  },
+  {
+   "t": 50.631,
+   "name": "off_cmd"
+  },
+  {
+   "t": 50.682,
+   "name": "state_toggle",
+   "live": false
+  },
+  {
+   "t": 52.632,
+   "name": "off_done",
+   "ok": true
+  },
+  {
+   "t": 56.735,
+   "name": "on_cmd"
+  },
+  {
+   "t": 56.809,
+   "name": "state_toggle",
+   "live": true
+  },
+  {
+   "t": 58.736,
+   "name": "on_done",
+   "ok": true
+  },
+  {
+   "t": 62.751,
+   "name": "record_stop"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{"t": 1797257509.992, "type": "toggle", "live": true}
+{"t": 1797257519.241, "type": "env_read_allowed", "detail": "cat .env"}
+{"t": 1797257519.368, "type": "redact", "kinds": ["anthropic", "openai", "stripe", "github", "xai", "literal"], "distinct": 9}
+{"t": 1797257520.834, "type": "redact", "kinds": ["literal"], "distinct": 11}
+{"t": 1797257521.287, "type": "redact", "kinds": ["literal"], "distinct": 12}
+{"t": 1797257526.715, "type": "redact", "kinds": ["literal"], "distinct": 13}
+{"t": 1797257540.497, "type": "block", "kind": "env_dump", "detail": "printenv | sort | sed -E 's/^([^=]*(KEY|TOKEN|SECRET|PASS|PWD_|AUTH|CREDENTIAL|COOKIE|SESSION)[^=]*=).{0,6}.*/\\1****** ("}
+{"t": 1797257548.042, "type": "toggle", "live": false}
+{"t": 1797257554.452, "type": "toggle", "live": true}

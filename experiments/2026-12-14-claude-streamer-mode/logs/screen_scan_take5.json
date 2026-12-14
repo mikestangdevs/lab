@@ -1,0 +1,16 @@
+{
+ "snapshots": 220,
+ "gramLen": 4,
+ "keyFragmentHits": [
+  [
+   "-dem <xai-FAKEq8> in: streamer-demo:~/lab/claude-streamer-mode/demo/project$ streamer claude --verbose",
+   2
+  ],
+  [
+   "-dem <xai-FAKEq8> in: streamer-demo:~/lab/claude-streamer-mode/demo/project$ exit",
+   1
+  ]
+ ],
+ "distinctHits": 2,
+ "maxBlocksOnScreen": 340
+}

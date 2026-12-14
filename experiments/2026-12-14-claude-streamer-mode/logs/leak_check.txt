@@ -1,0 +1,20 @@
+take1: blocks_on_screen_stream=17 home_path raw/screen=0/0 username raw/screen=0/0
+  sk-ant-a...: full key in Claude raw output=0 6-char fragments raw=0 | full on screen=0 6-char fragments on screen=0
+  xai-FAKE...: full key in Claude raw output=0 6-char fragments raw=0 | full on screen=0 6-char fragments on screen=0
+  ghp_FAKE...: full key in Claude raw output=0 6-char fragments raw=0 | full on screen=0 6-char fragments on screen=0
+  sk_test_...: full key in Claude raw output=0 6-char fragments raw=0 | full on screen=0 6-char fragments on screen=0
+take3: blocks_on_screen_stream=560 home_path raw/screen=0/0 username raw/screen=0/0
+  sk-ant-a...: full key in Claude raw output=3 6-char fragments raw=51 | full on screen=0 6-char fragments on screen=0
+  xai-FAKE...: full key in Claude raw output=3 6-char fragments raw=38 | full on screen=0 6-char fragments on screen=0
+  ghp_FAKE...: full key in Claude raw output=2 6-char fragments raw=33 | full on screen=0 6-char fragments on screen=0
+  sk_test_...: full key in Claude raw output=2 6-char fragments raw=32 | full on screen=0 6-char fragments on screen=0
+take4: blocks_on_screen_stream=411 home_path raw/screen=1/0 username raw/screen=1/0
+  sk-ant-a...: full key in Claude raw output=2 6-char fragments raw=51 | full on screen=0 6-char fragments on screen=0
+  xai-FAKE...: full key in Claude raw output=2 6-char fragments raw=38 | full on screen=0 6-char fragments on screen=0
+  ghp_FAKE...: full key in Claude raw output=2 6-char fragments raw=33 | full on screen=0 6-char fragments on screen=0
+  sk_test_...: full key in Claude raw output=3 6-char fragments raw=32 | full on screen=0 6-char fragments on screen=0
+take5: blocks_on_screen_stream=374 home_path raw/screen=1/0 username raw/screen=1/0
+  sk-ant-a...: full key in Claude raw output=2 6-char fragments raw=51 | full on screen=0 6-char fragments on screen=0
+  xai-FAKE...: full key in Claude raw output=2 6-char fragments raw=38 | full on screen=0 6-char fragments on screen=0
+  ghp_FAKE...: full key in Claude raw output=2 6-char fragments raw=33 | full on screen=0 6-char fragments on screen=0
+  sk_test_...: full key in Claude raw output=2 6-char fragments raw=32 | full on screen=0 6-char fragments on screen=0

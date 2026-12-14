@@ -1,0 +1,4 @@
+#!/bin/sh
+# streamer: launcher (stdlib-only Python 3.9+)
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m streamer "$@"

@@ -2,7 +2,15 @@
 
 Reproducible experiments on AI coding agents, models, harnesses and dev tools. Each experiment lives in `experiments/<YYYY-MM-DD>-<slug>/`. Its `README.md` is the pre-registered plan (committed before counted runs) naming the question, contenders, tasks, scoring rule and budgets. Alongside it are `results.md`, `scripts/`, `data/` (per-run outputs and compressed logs), and `shots/` or `images/`. Tool and model versions, commit SHAs and hardware are pinned so every run can be repeated. No secrets are ever committed here.
 
-## Latest: godot-mcp-orbital-mech: one Claude Code prompt + the Godot MCP → a playable 3D mech game with zero imported assets
+## Latest: claude-streamer-mode: `streamer claude` blacks out your keys on stream, while Claude Code keeps using them
+
+A small open-source streamer mode for Claude Code (Python stdlib), riding this week's xQc near-leak. It has three parts: a pty wrapper that redacts keys, `.env` values, emails, IPs and your home path on screen as same-width `████`; PreToolUse hooks that block `printenv`/`env`/`~/.ssh`/`~/.aws` reads while live; and a `/streamer on|off` toggle with a `🔴 LIVE` statusline badge. The demo is one real Claude Code 2.1.345 (Opus 5.5) take, screen-recorded at 1080p60. Claude runs `cat .env` and all 4 FAKE keys render as blocks, yet the local mock API returns **200** with the real key. Then `printenv` gets blocked by the hook, then the toggle flips. Leak check: the full keys appeared 8× in Claude's raw output and **0×** on screen (0 key fragments across about 220 rendered screen states). 25/25 unit tests.
+
+Code, install, limits: [experiments/2026-12-14-claude-streamer-mode](experiments/2026-12-14-claude-streamer-mode/) ([results](experiments/2026-12-14-claude-streamer-mode/results.md)) · MP4: [demo.mp4](experiments/2026-12-14-claude-streamer-mode/media/demo.mp4)
+
+![streamer mode demo](experiments/2026-12-14-claude-streamer-mode/media/demo.gif)
+
+## Recent: godot-mcp-orbital-mech: one Claude Code prompt + the Godot MCP → a playable 3D mech game with zero imported assets
 
 **Play it live (Web build):** https://mikestangdevs.github.io/lab/experiments/2026-12-11-godot-mcp-orbital-mech/src/web/
 
@@ -61,6 +69,7 @@ Full write-up, caveats, and raw logs: [experiments/2026-12-09-clone-race/results
 
 | Date | Experiment | Summary | Link |
 |---|---|---|---|
+| 2026-12-14 | claude-streamer-mode: pty redaction + guard hooks + /streamer toggle for Claude Code | Real 1080p60 take (Claude Code 2.1.345, Opus 5.5): `cat .env` → 4 FAKE keys rendered `████`, mock API still 200 with the real key, `printenv` blocked by a PreToolUse hook, `/streamer off/on` flips the statusline. Full keys 8× in Claude's raw output, 0× on screen. 25/25 tests. | [experiments/2026-12-14-claude-streamer-mode](experiments/2026-12-14-claude-streamer-mode/) ([demo](experiments/2026-12-14-claude-streamer-mode/media/demo.mp4)) |
 | 2026-12-11 | godot-mcp-orbital-mech: Claude Code + Godot MCP build a 3D mech game with zero assets | Opus 5.5, 2 passes, 92 m 39 s / 151 turns / $16.06 list: ~2,700 lines GDScript, 1080p60 in-engine demo (1500/1500 frames), 32 MB Web export. 17 of 149 tool calls (11.4%) were Godot MCP. [Play live](https://mikestangdevs.github.io/lab/experiments/2026-12-11-godot-mcp-orbital-mech/src/web/) | [experiments/2026-12-11-godot-mcp-orbital-mech](experiments/2026-12-11-godot-mcp-orbital-mech/) ([results](experiments/2026-12-11-godot-mcp-orbital-mech/results.md)) |
 | 2026-12-11 | wasm-100k-city-sim: two Claude Code prompts build a 100k-car zero-crate Rust→WASM 3D night city | Opus 5.5, 2 passes (2D sim, then 3D + bloom renderer), 67 m 48 s / 141 turns / $13.61 list: 61,070-byte wasm, 0 imports, 0 crates, 9/9 tests. GB10 Chrome 1920×1000 with bloom: 57.6 FPS at 100k, 56.2 FPS at 200k. [Play live](https://mikestangdevs.github.io/lab/experiments/2026-12-11-wasm-100k-city-sim/src/web/) | [experiments/2026-12-11-wasm-100k-city-sim](experiments/2026-12-11-wasm-100k-city-sim/) ([demo](experiments/2026-12-11-wasm-100k-city-sim/media/demo.mp4)) |
 | 2026-12-10 | civic-spend-audit: Claude Code skill that audits public spending CSVs for anomalies | `/civic-spend-audit <csv>` flags threshold cliffs and split purchases, captive single-cardholder/department vendors, and weekend/holiday/round-dollar/burst patterns (anomaly ≠ fraud, individuals redacted). On City of Austin p-card data (17,199 rows, $8.31M): 33 purchases under $5,000 vs 15 over (2.2x), 221 split-pattern clusters ($832,716), 10 of 75 vendors paid by exactly one cardholder. | [experiments/2026-12-10-civic-spend-audit](experiments/2026-12-10-civic-spend-audit/) ([demo](experiments/2026-12-10-civic-spend-audit/demo.mp4)) |
